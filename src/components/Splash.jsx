@@ -1,7 +1,7 @@
 // Ochilish ekrani — za'faron fonda to'q "Non" logosi, pastda Rishton lagani. ~2.2s.
 import { useEffect, useRef } from "react";
 import { View, Text, Image, Animated, StyleSheet } from "react-native";
-import { NaqshFon } from "./Naqsh";
+import { DevorNaqsh, useJoylar } from "./DevorNaqsh";
 import { C, temaStil } from "../theme";
 
 const LOGO = require("../../assets/logo-belgi.png");
@@ -10,6 +10,8 @@ const LAGAN = require("../../assets/lagan.png");
 export function Splash({ onDone }) {
   const op = useRef(new Animated.Value(0)).current;
   const sc = useRef(new Animated.Value(0.92)).current;
+
+  const { qayd, joylar } = useJoylar();
 
   useEffect(() => {
     Animated.parallel([
@@ -24,8 +26,10 @@ export function Splash({ onDone }) {
 
   return (
     <View style={styles.wrap}>
-      <NaqshFon rang={C.brandQizil} kuch={0.12} />
-      <Animated.View style={[styles.markaz, { opacity: op, transform: [{ scale: sc }] }]}>
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: op }]}>
+        <DevorNaqsh joylar={joylar} qadam={39} />
+      </Animated.View>
+      <Animated.View onLayout={qayd("logo", { pad: 10 })} style={[styles.markaz, { opacity: op, transform: [{ scale: sc }] }]}>
         <Image source={LOGO} style={styles.logo} resizeMode="contain" />
         <Text style={styles.sub}>Boshqaruv tizimi</Text>
       </Animated.View>

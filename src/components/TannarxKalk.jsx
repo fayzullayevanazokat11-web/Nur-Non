@@ -108,7 +108,7 @@ export function TannarxKalk() {
             header={
               <View style={styles.mHead}>
                 <View style={[styles.nonIkon, !r.oz && styles.nonIkonTashqi]}>
-                  <NonIkon non={non} size={24} color={r.oz ? C.accent : C.sub} />
+                  <NonIkon non={non} size={24} color={C.qizilBelgi} />
                 </View>
                 <View style={styles.flex1}>
                   <Text style={styles.nom} numberOfLines={1}>{r.nom}</Text>

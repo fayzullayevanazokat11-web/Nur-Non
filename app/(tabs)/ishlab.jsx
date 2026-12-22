@@ -346,7 +346,7 @@ export default function IshlabChiqarish() {
                     header={
                       <View style={styles.nonBosh}>
                         <View style={[styles.nonIkon, !oz && styles.nonIkonTashqi]}>
-                          <NonIkon non={non} size={28} color={oz ? C.accent : C.sub} />
+                          <NonIkon non={non} size={28} color={C.qizilBelgi} />
                         </View>
                         <View style={styles.flex1}>
                           <Text style={styles.nonNom} numberOfLines={2}>{non.nom}</Text>

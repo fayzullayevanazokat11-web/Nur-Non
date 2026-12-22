@@ -60,7 +60,7 @@ export function KunHisoboti({ h }) {
       {nonQatorlar.length > 0 && (
         <Card style={styles.card}>
           <Sarlavha icon="layers-outline" matn="Ishlab chiqarish" />
-          {nonQatorlar.map((x) => <Qator key={x.id} nom={x.nom} qiymat={x.matn} ikon={<NonIkon non={x.non} size={15} color={C.sub} />} />)}
+          {nonQatorlar.map((x) => <Qator key={x.id} nom={x.nom} qiymat={x.matn} ikon={<NonIkon non={x.non} size={15} color={C.qizilBelgi} />} />)}
         </Card>
       )}
 

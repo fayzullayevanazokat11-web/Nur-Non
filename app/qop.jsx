@@ -419,7 +419,7 @@ export default function Qop() {
             return (
               <View key={n.id} style={styles.nonRow}>
                 <View style={styles.nonHead}>
-                  <View style={styles.nonIkon}><NonIkon non={n} size={16} color={oz ? C.accent : C.sub} /></View>
+                  <View style={styles.nonIkon}><NonIkon non={n} size={16} color={C.qizilBelgi} /></View>
                   <Text style={styles.nonNom} numberOfLines={1}>{n.nom}</Text>
                   {q.boshlang > 0 && (
                     <View style={styles.boshlangPill}>

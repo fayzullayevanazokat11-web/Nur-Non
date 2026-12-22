@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { Animated, View, Text, Pressable, StyleSheet } from "react-native";
 import { BOS_KIRISH, BOS_QAYTISH } from "../logic/fizika";
 import { Lagan } from "./Lagan";
+import { DevorNaqsh, useJoylar } from "./DevorNaqsh";
 import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../store/AppData";
 import { ishKuni } from "../logic/hisob";
@@ -48,6 +49,8 @@ export function BrandHeader({ onLogo, menuOchiq = false, tepa = 0 }) {
     return () => clearInterval(id);
   }, []);
 
+  const { qayd, joylar } = useJoylar();
+
   // Bosilganda faqat yumaloq tugma prujina bilan kichrayadi — butun bar qimirlamaydi
   const bos = useRef(new Animated.Value(1)).current;
   const prujina = (to, cfg) => Animated.spring(bos, { toValue: to, ...cfg, useNativeDriver: true }).start();
@@ -64,13 +67,14 @@ export function BrandHeader({ onLogo, menuOchiq = false, tepa = 0 }) {
       onPressOut={() => prujina(1, BOS_QAYTISH)}
       style={[styles.bar, { paddingTop: tepa + 8 }]}
     >
+      <DevorNaqsh joylar={joylar} pastdan />
       <Lagan tepa={tepa} />
-      <Animated.View style={[styles.menyu, { transform: [{ scale: bos }] }]}>
+      <Animated.View onLayout={qayd("menyu", { doira: true })} style={[styles.menyu, { transform: [{ scale: bos }] }]}>
         <Ionicons name={menuOchiq ? "close" : "menu"} size={24} color={C.onQizil} />
       </Animated.View>
-      <View style={styles.flex1}>
-        <Text style={[styles.title, nomShrift(nom)]} numberOfLines={1} adjustsFontSizeToFit>{nom}</Text>
-        <Text style={styles.sub} numberOfLines={1}>{t.sana} · {t.vaqt}</Text>
+      <View style={styles.flex1} onLayout={qayd("matn", { guruh: true })}>
+        <Text onLayout={qayd("nom", { ota: "matn" })} style={[styles.title, nomShrift(nom)]} numberOfLines={1} adjustsFontSizeToFit>{nom}</Text>
+        <Text onLayout={qayd("sana", { ota: "matn", osadi: true })} style={styles.sub} numberOfLines={1}>{t.sana} · {t.vaqt}</Text>
       </View>
       {test && (
         // Test maydoni belgisi (asl tizim bilan adashtirmaslik uchun) va vaqt tezligi tugmasi:
@@ -79,6 +83,7 @@ export function BrandHeader({ onLogo, menuOchiq = false, tepa = 0 }) {
           accessibilityRole="button"
           accessibilityLabel={`Soat — vaqt tezligini almashtirish (hozir ${tezlikNomi})`}
           onPress={tezlikAlmash}
+          onLayout={qayd("test")}
           hitSlop={6}
           style={styles.test}
         >
@@ -101,8 +106,8 @@ const styles = temaStil(() => StyleSheet.create({
   },
   menyu: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.qizil, alignItems: "center", justifyContent: "center" },
   flex1: { flex: 1 },
-  title: { fontSize: 23, fontWeight: "800", color: C.onBrand, letterSpacing: -0.3 },
-  sub:   { fontSize: T.sm, color: C.onBrandSub, fontWeight: "500", marginTop: 1 },
+  title: { fontSize: 23, fontWeight: "800", color: C.onBrand, letterSpacing: -0.3, alignSelf: "flex-start" },
+  sub:   { alignSelf: "flex-start", fontSize: T.sm, color: C.onBrandSub, fontWeight: "500", marginTop: 1 },
   test:  { alignItems: "center", backgroundColor: C.onBrand, borderRadius: R.sm, paddingVertical: 5, paddingHorizontal: 9 },
   testTxt: { fontSize: 11, fontWeight: "800", color: C.brand, letterSpacing: 0.6 },
   tezlikQator: { flexDirection: "row", alignItems: "center", gap: 2, marginTop: 1 },

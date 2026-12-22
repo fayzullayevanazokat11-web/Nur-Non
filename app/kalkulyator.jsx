@@ -13,7 +13,7 @@ import { useApp } from "../src/store/AppData";
 import { Card } from "../src/components/Card";
 import { Btn } from "../src/components/Btn";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
-import { Burchak } from "../src/components/Naqsh";
+import { DevorNaqsh, useJoylar } from "../src/components/DevorNaqsh";
 import { ScrollBox, TepaJoy } from "../src/components/ScrollBox";
 import { useTiklash } from "../src/components/useTiklash";
 import { NonIkon } from "../src/components/XomashyoIkon";
@@ -65,22 +65,7 @@ export default function Kalkulyator() {
 
   // Umumiy narx paneli — sahifada sarlavha ostida; scroll qilib o'tilganda tepada qotib turadi
   // yopishqoq — tepada qotib turadigan nusxa: joriy summadan boshlanadi (har paydo bo'lganda 0 dan sanamaydi)
-  const jamiPanel = (yopishqoq) => (
-    <View style={styles.jami}>
-      <Burchak olcham={170} radius={R.lg} rang={C.brandQizil} kuch={0.18} joy={{ right: -36, bottom: -62 }} />
-      <View style={styles.flex1}>
-        <Text style={styles.jamiNom}>UMUMIY NARX</Text>
-        <AnimSon qiymat={hisob.summa} bosh={yopishqoq ? hisob.summa : 0} style={styles.jamiQiymat} numberOfLines={1} adjustsFontSizeToFit />
-        <Text style={styles.jamiDona}>{hisob.dona} dona non</Text>
-      </View>
-      {hisob.dona > 0 && (
-        <Pressable accessibilityRole="button" accessibilityLabel="Hisobni tozalash" onPress={tozala} hitSlop={8} style={({ pressed }) => [styles.tozala, pressed && styles.bosildi]}>
-          <Ionicons name="refresh" size={16} color={C.onBrand} />
-          <Text style={styles.tozalaTxt}>Tozalash</Text>
-        </Pressable>
-      )}
-    </View>
-  );
+  const jamiPanel = (yopishqoq) => <JamiPanel hisob={hisob} tozala={tozala} yopishqoq={yopishqoq} />;
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
@@ -103,7 +88,7 @@ export default function Kalkulyator() {
                 <View key={n.id} style={i > 0 && styles.chiziq}>
                 {/* Butun qator bosilsa — shu nonning raqamlari ochiladi (boshqasi yopiladi) */}
                 <Pressable accessibilityLabel={`${n.nom}: qator`} onPress={() => ochYop(n.id)} style={styles.qator}>
-                  <View style={styles.ikon}><NonIkon non={n} size={20} color={C.accent} /></View>
+                  <View style={styles.ikon}><NonIkon non={n} size={20} color={C.qizilBelgi} /></View>
                   <View style={styles.flex1}>
                     <Text style={styles.nom} numberOfLines={2}>{n.nom}</Text>
                     <Text style={styles.narx}>{formatSom(n.narx)} so'm{k > 0 ? `  ·  ${formatSom(k * (parseFloat(n.narx) || 0))}` : ""}</Text>
@@ -149,16 +134,38 @@ export default function Kalkulyator() {
   );
 }
 
+// Umumiy narx kartasi — bo'sh joyi devor naqshi bilan to'ladi (son sanalib turganda naqsh kutib turadi)
+function JamiPanel({ hisob, tozala, yopishqoq }) {
+  const { qayd, joylar } = useJoylar(350);
+  return (
+    <View style={styles.jami}>
+      <DevorNaqsh joylar={joylar} />
+      <View style={styles.flex1} onLayout={qayd("matn", { guruh: true })}>
+        <Text style={styles.jamiNom} onLayout={qayd("nom", { ota: "matn" })}>UMUMIY NARX</Text>
+        <View style={styles.jamiSon} onLayout={qayd("son", { ota: "matn" })}><AnimSon qiymat={hisob.summa} bosh={yopishqoq ? hisob.summa : 0} style={styles.jamiQiymat} numberOfLines={1} adjustsFontSizeToFit /></View>
+        <Text style={styles.jamiDona} onLayout={qayd("dona", { ota: "matn" })}>{hisob.dona} dona non</Text>
+      </View>
+      {hisob.dona > 0 && (
+        <Pressable accessibilityRole="button" accessibilityLabel="Hisobni tozalash" onLayout={qayd("tozala")} onPress={tozala} hitSlop={8} style={({ pressed }) => [styles.tozala, pressed && styles.bosildi]}>
+          <Ionicons name="refresh" size={16} color={C.onBrand} />
+          <Text style={styles.tozalaTxt}>Tozalash</Text>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
 const styles = temaStil(() => StyleSheet.create({
   safe:     { flex: 1, backgroundColor: C.brand },
   flex1:    { flex: 1 },
   tepa:     { paddingTop: S[2], paddingBottom: S[3], backgroundColor: C.bg },
   yopishgan:{ position: "absolute", left: 0, right: 0, paddingHorizontal: S[5], paddingTop: S[2], paddingBottom: S[2], backgroundColor: C.bg },
-  jami:     { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.brand, borderRadius: R.lg, paddingVertical: S[4], paddingHorizontal: S[5] },
-  jamiNom:  { fontSize: 10, fontWeight: "800", letterSpacing: 1, color: C.onBrandSub },
+  jami:     { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.brand, borderRadius: R.lg, paddingVertical: S[4], paddingHorizontal: S[5], overflow: "hidden" },
+  jamiSon:  { alignSelf: "flex-start" },
+  jamiNom:  { alignSelf: "flex-start", fontSize: 10, fontWeight: "800", letterSpacing: 1, color: C.onBrandSub },
   jamiQiymat:{ fontSize: 30, fontWeight: "800", color: C.onBrand, letterSpacing: -0.5, marginTop: 2 },
-  jamiDona: { fontSize: T.xs, fontWeight: "700", color: C.onBrandSub, marginTop: 2 },
-  tozala:   { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 8, paddingHorizontal: 12, borderRadius: R.pill, backgroundColor: "rgba(255,255,255,0.45)" },
+  jamiDona: { alignSelf: "flex-start", fontSize: T.xs, fontWeight: "700", color: C.onBrandSub, marginTop: 2 },
+  tozala:   { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 8, paddingHorizontal: 12, borderRadius: R.pill, backgroundColor: "#FFF3D9" },
   tozalaTxt:{ fontSize: T.xs, fontWeight: "800", color: C.onBrand },
   scroll:   { padding: S[5], paddingTop: S[3], paddingBottom: S[8] },
   bosh:     { fontSize: T.sm, color: C.muted },

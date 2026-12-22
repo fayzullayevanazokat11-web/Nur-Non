@@ -31,10 +31,10 @@ export const TEMALAR = {
       card: "#FFFFFF",        // kartalar — oq
       panel: "#F3E5C6",       // ichki band / chuqurroq
       border: "#E6D3AB", borderSoft: "#F1E4C8",
-      brand: "#FFC02E", onBrand: "#2A1C06", onBrandSub: "#5E4310",
+      brand: "#FFC02E", onBrand: "#2A1C06", onBrandSub: "#4A3309",
       sariq: "#FFC02E", onSariq: "#2A1C06", onSariqSub: "#5E4310",
       bugdoy: "#FAEDCF", bugdoyToq: "#F0D8A0", bugdoyChiziq: "#E8D09A", naqsh: "#DDB767",
-      qizil: "#962D14", onQizil: "#FFF3D9", qizilBelgi: "#962D14", brandQizil: "#872610",
+      qizil: "#962D14", onQizil: "#FFF3D9", qizilBelgi: "#962D14", brandQizil: "#872610", brandNaqsh: "#E59F12",
       accent: "#3B6424",      // barg yashili
       red: "#A8401B",         // qarz / xarajat / o'chirish
       text: "#2A1C06", sub: "#624E2B", muted: "#79643E",
@@ -51,10 +51,10 @@ export const TEMALAR = {
     ranglar: {
       bg: "#15110A", surface: "#1B160D", card: "#251E12", panel: "#33291A",
       border: "#4D3F27", borderSoft: "#3A2F1D",
-      brand: "#EDB02B", onBrand: "#2A1C06", onBrandSub: "#533A0C",
+      brand: "#EDB02B", onBrand: "#2A1C06", onBrandSub: "#432E08",
       sariq: "#FFC02E", onSariq: "#2A1C06", onSariqSub: "#5E4310",
       bugdoy: "#3B2F1A", bugdoyToq: "#4C3B1C", bugdoyChiziq: "#645026", naqsh: "#8A6A2C",
-      qizil: "#AE3D1B", onQizil: "#FFF3D9", qizilBelgi: "#F0935F", brandQizil: "#7A200C",
+      qizil: "#AE3D1B", onQizil: "#FFF3D9", qizilBelgi: "#EC6B42", brandQizil: "#7A200C", brandNaqsh: "#CF8E14",
       accent: "#B5CC7A", red: "#F0935F",
       text: "#FAF0DA", sub: "#DBC79D", muted: "#AD9A74",
       onAccent: "#1A2408", onAccentSub: "#3A4A18",

@@ -117,7 +117,7 @@ export function ErtalabTekshiruv({ kunYopiq, onDavomat }) {
         sezgiTuri="bos"
         style={[styles.bosh, tugallangan && styles.boshTayyor]}
       >
-        <Burchak olcham={132} radius={R.xl} rang={C.qizilBelgi} kuch={0.32} joy={{ right: 6, bottom: -66 }} />
+        <Burchak olcham={132} radius={R.xl} kuch={0.8} joy={{ right: 6, bottom: -66 }} />
         {tugallangan ? (
           <View style={styles.boshIkonTayyor}><Ionicons name="checkmark" size={20} color={C.onAccent} /></View>
         ) : (

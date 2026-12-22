@@ -108,7 +108,7 @@ export default function Optom() {
           <Text style={styles.inputLabel}>Non turlari (soni)</Text>
           {(nonlar || []).map((n) => (
             <View key={n.id} style={styles.savatRow}>
-              <NonIkon non={n} size={16} color={C.sub} />
+              <NonIkon non={n} size={16} color={C.qizilBelgi} />
               <Text style={styles.savatNom} numberOfLines={2}>{n.nom}</Text>
               <Text style={styles.savatNarx}>{formatSom(n.narx)}</Text>
               <TextInput value={forma.savat[n.id] ?? ""} onChangeText={(v) => yangilaSavat(n.id, v)} placeholder="0" placeholderTextColor={C.muted} keyboardType="numeric" style={styles.savatInput} />
