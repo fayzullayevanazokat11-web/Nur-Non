@@ -49,8 +49,8 @@ export function QopRasmBolimi({ kun }) {
       <Text style={styles.izoh}>Qoplarni rasmga oling — kunni yakunlash uchun kamida bitta rasm kerak.</Text>
 
       <View style={styles.tugmalar}>
-        <View style={styles.flex1}><Btn icon="camera-outline" onPress={() => qosh("kamera")} disabled={band}>Rasmga olish</Btn></View>
-        <View style={styles.flex1}><Btn secondary icon="images-outline" onPress={() => qosh("galereya")} disabled={band}>Galereyadan</Btn></View>
+        <View style={styles.flex1}><Btn ixcham icon="camera-outline" onPress={() => qosh("kamera")} disabled={band}>Rasmga olish</Btn></View>
+        <View style={styles.flex1}><Btn ixcham secondary icon="images-outline" onPress={() => qosh("galereya")} disabled={band}>Galereyadan</Btn></View>
       </View>
 
       {katta && (

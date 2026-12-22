@@ -149,6 +149,6 @@ const styles = temaStil(() => StyleSheet.create({
   panelBosh: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: S[2] },
   panelSarlavha: { fontSize: T.xs, fontWeight: "800", color: C.sub, letterSpacing: 0.4 },
   grid:   { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  variant:{ width: 42, height: 42, borderRadius: R.sm, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.borderSoft, backgroundColor: C.card },
+  variant:{ width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.borderSoft, backgroundColor: C.card },
   variantFaol: { backgroundColor: C.accent, borderColor: C.accent },
 }));

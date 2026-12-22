@@ -137,8 +137,9 @@ export default function Markaz() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll}>
-        <ScreenHeader eyebrow="Bosh sahifa" title="Markaz" image={require("../../assets/tabicons/markaz.png")} />
+      <ScrollBox contentContainerStyle={styles.scroll}
+        sarlavha={<ScreenHeader eyebrow="Bugun ishlab chiqarildi" title={`${formatSom(stats.jamiNon)} dona`} subtitle={`${stats.jamiQop} qop un ishlatildi`} />}
+      >
 
         {/* Kechki eslatma — standart: kechqurun kun yakunlanmagan bo'lsa doim ko'rinadi */}
         <KechkiEslatma korinadi={!locked && kechqurunmi()} />
@@ -152,13 +153,13 @@ export default function Markaz() {
         <DavomatKarta ochKaliti={davomatOch || null} onOchildi={() => ertalabKorildi("davomat")} />
 
 
-        {/* PUL OQIMI — Qarzlar / Optom / Karta / Xarajat bitta kartada, ustunlarga bo'lingan */}
+        {/* PUL OQIMI — Qarzlar / Optom / Karta / Xarajat: 2×2 katak */}
         <KorsatkichQatori
           items={[
-            { label: "Qarzlar", image: ICONS.qarz, qiymat: qarz.summa ? ixcham(qarz.summa) : "0", birlik: qarz.kishi ? `${qarz.kishi} kishi` : "so'm", soni: qarz.kishi, onPress: () => router.push("/qarzlar") },
-            { label: "Optom", image: ICONS.optom, qiymat: optom.summa ? ixcham(optom.summa) : "0", birlik: optom.soni ? `${optom.soni} ta · bugun` : "bugun", onPress: () => router.push("/optom") },
-            { label: "Karta", image: ICONS.karta, qiymat: karta.summa ? ixcham(karta.summa) : "0", birlik: karta.soni ? `${karta.soni} ta · bugun` : "bugun", onPress: () => router.push("/karta") },
-            { label: "Xarajat", image: ICONS.xarajat, accessibilityLabel: "Kunlik qo'shimcha xarajatlar", qiymat: xarajatBugun ? ixcham(xarajatBugun) : "0", birlik: xarajatSoni ? `${xarajatSoni} ta · bugun` : "bugun", onPress: () => router.push("/xarajat") },
+            { label: "Qarzlar", rang: "bugdoy", image: ICONS.qarz, qiymat: qarz.summa ? ixcham(qarz.summa) : "0", birlik: qarz.kishi ? `${qarz.kishi} kishi` : "so'm", soni: qarz.kishi, onPress: () => router.push("/qarzlar") },
+            { label: "Optom", rang: "yashil", image: ICONS.optom, qiymat: optom.summa ? ixcham(optom.summa) : "0", birlik: optom.soni ? `${optom.soni} ta · bugun` : "bugun", onPress: () => router.push("/optom") },
+            { label: "Karta", rang: "sariq", image: ICONS.karta, qiymat: karta.summa ? ixcham(karta.summa) : "0", birlik: karta.soni ? `${karta.soni} ta · bugun` : "bugun", onPress: () => router.push("/karta") },
+            { label: "Xarajat", rang: "bugdoy", image: ICONS.xarajat, accessibilityLabel: "Kunlik qo'shimcha xarajatlar", qiymat: xarajatBugun ? ixcham(xarajatBugun) : "0", birlik: xarajatSoni ? `${xarajatSoni} ta · bugun` : "bugun", onPress: () => router.push("/xarajat") },
           ]}
         />
 
@@ -167,6 +168,7 @@ export default function Markaz() {
           <GuruhQator
             key="qop"
             image={ICONS.qop}
+            rang="sariq"
             nom="Kunlik qop hisobi"
             izoh={locked ? "Kun yakunlangan · hisobot va PDF" : `${stats.jamiBoshlang > 0 ? `${stats.jamiBoshlang} tonggi · ` : ""}${stats.jamiQop} qop · ${stats.jamiNon} dona ishlab`}
             onPress={() => router.push("/qop")}
@@ -194,6 +196,7 @@ export default function Markaz() {
           <GuruhQator
             key="tarix"
             icon="stats-chart-outline"
+            rang="yashil"
             accessibilityLabel="Hisobotlar tarixi"
             nom="Statistika va tarix"
             izoh={`${(hisobotlarTarixi || []).length} ta hisobot · 30 kun`}
@@ -229,7 +232,7 @@ const soatMatni = (ms) => { const d = new Date(ms || Date.now()); return `${ikki
 const styles = temaStil(() => StyleSheet.create({
   davomatEslatma: { flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.accent + "12", borderWidth: 1, borderColor: C.accent + "2E", borderRadius: R.md, paddingVertical: S[3], paddingHorizontal: S[3], marginBottom: S[4] },
   davomatEslatmaTxt: { flex: 1, fontSize: T.sm, fontWeight: "700", color: C.text, lineHeight: 19 },
-  safe:      { flex: 1, backgroundColor: C.bg },
+  safe:      { flex: 1, backgroundColor: C.brand },
   scroll:    { padding: S[5], paddingBottom: S[8] },
   statsRow:  { flexDirection: "row", gap: S[2], marginBottom: S[3] },
   boshKarta: { marginBottom: S[4], paddingVertical: S[4] },
@@ -263,7 +266,7 @@ const styles = temaStil(() => StyleSheet.create({
   // 4 ta kichik tugma — bitta qatorda
   miniQator: { flexDirection: "row", gap: S[2], marginBottom: S[3] },
   miniTile:  { alignItems: "center", backgroundColor: C.card, borderRadius: R.md, paddingVertical: S[3], paddingHorizontal: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft },
-  miniIcon:  { width: 40, height: 40, borderRadius: R.sm, alignItems: "center", justifyContent: "center" },
+  miniIcon:  { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
   miniIconImg:{ width: 22, height: 22 },
   miniSoni:  { position: "absolute", top: -5, right: -7, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, backgroundColor: C.accent, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: C.card },
   miniSoniTxt:{ fontSize: 10, fontWeight: "800", color: C.onAccent },
@@ -276,7 +279,7 @@ const styles = temaStil(() => StyleSheet.create({
   yakunIzoh: { fontSize: 11, color: C.sub, marginTop: 2 },
   yakunBtn:  { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 7, paddingHorizontal: 11, borderRadius: R.pill, borderWidth: 1, borderColor: C.accent + "66", backgroundColor: C.surface },
   yakunBtnTxt:{ fontSize: T.xs, fontWeight: "800", color: C.accent },
-  navIcon:   { width: 40, height: 40, borderRadius: R.md, alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  navIcon:   { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", overflow: "hidden" },
   navIconImg:{ width: 24, height: 24, tintColor: C.accent },
 
   // Vertikal nav tugmalari (Qop hisobi, Xarajatlar)

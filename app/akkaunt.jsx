@@ -169,8 +169,9 @@ export default function Akkaunt() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <SahifaSarlavha eyebrow="AKKAUNT" title="Akkaunt va ma'lumotlar" subtitle="Internetsiz — matn yoki fayl orqali" icon="person-circle-outline" />
+      <ScrollBox contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled"
+        sarlavha={<SahifaSarlavha eyebrow="AKKAUNT" title="Akkaunt va ma'lumotlar" subtitle="Internetsiz — matn yoki fayl orqali" />}
+      >
 
         {xabar ? (
           <View style={[styles.xabar, xabar.xato && styles.xabarXato]}>
@@ -220,8 +221,8 @@ export default function Akkaunt() {
             )) : <Text style={styles.hint}>Hozircha asosan sozlamalar bor</Text>}
           </View>
           <View style={styles.btnRow}>
-            <View style={styles.btnYarim}><Btn icon="copy-outline" onPress={nusxaOl}>Nusxa olish</Btn></View>
-            <View style={styles.btnYarim}><Btn icon="share-social-outline" secondary onPress={ulash}>Ulashish</Btn></View>
+            <View style={styles.btnYarim}><Btn ixcham icon="copy-outline" onPress={nusxaOl}>Nusxa olish</Btn></View>
+            <View style={styles.btnYarim}><Btn ixcham icon="share-social-outline" secondary onPress={ulash}>Ulashish</Btn></View>
           </View>
           <Btn icon="document-text-outline" secondary onPress={faylYubor}>Fayl qilib yuborish</Btn>
           <Text style={styles.hint}>Ma'lumot ko'p bo'lsa fayl qulayroq: Telegram kabi ilovalar uzun matnni bo'lib yuboradi.</Text>
@@ -254,8 +255,8 @@ export default function Akkaunt() {
             />
           )}
           <View style={styles.btnRow}>
-            <View style={styles.btnYarim}><Btn icon="clipboard-outline" secondary onPress={qoy}>Qo'yish</Btn></View>
-            <View style={styles.btnYarim}><Btn icon="folder-open-outline" secondary onPress={fayldan}>Fayldan</Btn></View>
+            <View style={styles.btnYarim}><Btn ixcham icon="clipboard-outline" secondary onPress={qoy}>Qo'yish</Btn></View>
+            <View style={styles.btnYarim}><Btn ixcham icon="folder-open-outline" secondary onPress={fayldan}>Fayldan</Btn></View>
           </View>
 
           {tahlil && !tahlil.ok ? (
@@ -335,7 +336,7 @@ export default function Akkaunt() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
 

@@ -32,7 +32,7 @@ export function DavomatKarta({ ochKaliti, onOchildi, style }) {
           <View style={styles.boshIkon}><Ionicons name="people-outline" size={20} color={C.accent} /></View>
           <View style={styles.flex1}>
             <Text style={styles.boshNom}>Bugungi davomat</Text>
-            <Text style={[styles.boshIzoh, keldi === 0 && { color: C.red }]} numberOfLines={1}>
+            <Text style={[styles.boshIzoh, keldi === 0 && { color: C.red }]} numberOfLines={2}>
               {keldi === 0 ? `0/${hammaAktiv.length} keldi — belgilanmagan, haq hisoblanmayapti` : `${keldi}/${hammaAktiv.length} keldi`}
             </Text>
           </View>
@@ -267,7 +267,7 @@ const styles = temaStil(() => StyleSheet.create({
   izohInput: { marginTop: 6, borderWidth: 1, borderColor: C.borderSoft, borderRadius: R.sm, paddingVertical: 7, paddingHorizontal: 10, fontSize: 12, color: C.text, backgroundColor: C.surface },
   flex1:     { flex: 1 },
   bosh:      { flexDirection: "row", alignItems: "center", gap: S[3] },
-  boshIkon:  { width: 40, height: 40, borderRadius: R.sm, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  boshIkon:  { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   boshNom:   { fontSize: T.md, fontWeight: "800", color: C.text },
   boshIzoh:  { fontSize: 11, fontWeight: "600", color: C.muted, marginTop: 2 },
   davomatSoni:{ fontSize: T.xs, fontWeight: "800", color: C.accent },

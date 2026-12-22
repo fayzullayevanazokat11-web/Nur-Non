@@ -192,8 +192,9 @@ export default function Ombor() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll}>
-        <ScreenHeader eyebrow="Zaxira" title="Ombor hisoboti" subtitle={`${setSoni} ta set kiritilgan`} image={require("../../assets/tabicons/ombor.png")} />
+      <ScrollBox contentContainerStyle={styles.scroll}
+        sarlavha={<ScreenHeader eyebrow="Zaxira" title="Ombor hisoboti" subtitle={`${setSoni} ta set kiritilgan`} />}
+      >
         <ErtalabQadamBelgisi qadam="ombor" matn="Zaxira va so'rovnomalarni tekshiring, so'ng «Tayyor»" />
 
         <Card accent>
@@ -314,7 +315,7 @@ export default function Ombor() {
             );
           })}
           <View style={styles.qoshActions}>
-            <Btn color={C.blue} onPress={saqla}>{rejim === "yangila" ? "Qoldiqni yangilash" : "Saqlash"}</Btn>
+            <Btn onPress={saqla}>{rejim === "yangila" ? "Qoldiqni yangilash" : "Saqlash"}</Btn>
           </View>
         </ExpandableCard>
 
@@ -397,7 +398,7 @@ const styles = temaStil(() => StyleSheet.create({
   rejimFaol:{ backgroundColor: C.accent },
   rejimTxt: { fontSize: 12, fontWeight: "800", color: C.sub },
   rejimTxtFaol:{ color: C.onAccent },
-  safe:      { flex: 1, backgroundColor: C.bg },
+  safe:      { flex: 1, backgroundColor: C.brand },
   scroll:    { padding: S[5], paddingBottom: S[8] },
   gap10:     { height: S[3] },
   nollaQator:{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: S[3], paddingTop: S[3], borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.accent + "33" },
@@ -425,7 +426,7 @@ const styles = temaStil(() => StyleSheet.create({
   sorov:     { marginBottom: S[3] },
   sorovHead: { flexDirection: "row", alignItems: "flex-start", marginBottom: S[3] },
   sorovManba:{ fontSize: T.md, fontWeight: "800", color: C.text },
-  radBtn:    { width: 36, height: 36, borderRadius: R.md, alignItems: "center", justifyContent: "center", backgroundColor: C.red + "12" },
+  radBtn:    { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: C.red + "12" },
   radBtnPressed: { opacity: 0.6, transform: [{ scale: 0.94 }] },
   radImg:    { width: 18, height: 18, tintColor: C.red },
   sorovList: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft, paddingTop: S[3], marginBottom: S[3] },

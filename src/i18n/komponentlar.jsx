@@ -13,15 +13,35 @@ import { hammasiniYoz } from "../logic/kechikkan";
 const ogirBola = (c, til) =>
   typeof c === "string" ? ogir(c, til) : Array.isArray(c) ? c.map((x) => ogirBola(x, til)) : c;
 
+// Butun ilova shrifti — Rubik (o'zbek kirill harflari bilan). Uslubdagi fontWeight shu yerda shrift fayliga
+// aylantiriladi: Android'da maxsus shriftning qalinligi faqat alohida fayl orqali to'g'ri chiqadi.
+// Qalinlik yozilmagan bo'lsa — oddiy; matn ichidagi Text uchun qalinlik doim yozilishi kerak.
+const OILA = { 400: "Rubik_400Regular", 500: "Rubik_500Medium", 600: "Rubik_600SemiBold", 700: "Rubik_700Bold" };
+const uslubKesh = new WeakMap(); // o'zgarmas uslub obyekti uchun natija bir marta hisoblanadi
+function shriftHisobla(style) {
+  const s = StyleSheet.flatten(style) || {};
+  if (s.fontFamily) return style;
+  const w = s.fontWeight === "bold" ? 700 : parseInt(s.fontWeight, 10) || 400;
+  // Rubik yo'g'onroq shrift: 700 → SemiBold, 800/900 → Bold
+  const oila = w >= 800 ? OILA[700] : w >= 600 ? OILA[600] : w >= 500 ? OILA[500] : OILA[400];
+  return [style, { fontFamily: oila, fontWeight: "normal", fontStyle: "normal" }];
+}
+export function shriftli(style) {
+  if (!style || typeof style !== "object" || Array.isArray(style)) return shriftHisobla(style);
+  let n = uslubKesh.get(style);
+  if (!n) { n = shriftHisobla(style); uslubKesh.set(style, n); }
+  return n;
+}
+
 export const Text = forwardRef(function Text(props, ref) {
   const til = useTil();
-  return <RNText ref={ref} {...props}>{ogirBola(props.children, til)}</RNText>;
+  return <RNText ref={ref} {...props} style={shriftli(props.style)}>{ogirBola(props.children, til)}</RNText>;
 });
 
 // Faqat placeholder o'giriladi — kiritilgan qiymat (value) foydalanuvchi ma'lumoti, tegilmaydi
 export const TextInput = forwardRef(function TextInput(props, ref) {
   const til = useTil();
-  return <RNTextInput ref={ref} {...props} placeholder={ogir(props.placeholder, til)} />;
+  return <RNTextInput ref={ref} {...props} style={shriftli(props.style)} placeholder={ogir(props.placeholder, til)} />;
 });
 
 // Pressable — bosilganda yengil tebranish va BOSISH ANIMATSIYASI (ilovadagi barcha tugmalar uchun).

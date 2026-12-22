@@ -1,69 +1,52 @@
-// Yagona sahifa sarlavhasi — barcha bo'limlarda bir xil ko'rinish:
-//   [← Markaz]                          (faqat ichki sahifalarda)
-//   [ikonka]  EYEBROW
-//             Sarlavha
-//             izoh
-// Paydo bo'lganda silliq ko'tariladi; orqaga tugmasi bosilganda yumshoq kichrayadi.
-import { View, Text, Image, Pressable, StyleSheet } from "react-native";
+// Yagona sahifa tepasi — barcha bo'limlarda bir xil: chetdan chetgacha to'q yashil rang, pastki burchaklari yumaloq,
+// o'ng chetida Rishton lagani. ScrollBox'ning `sarlavha` qismiga beriladi (kontent bilan birga suriladi).
+//   (←)  EYEBROW            ← yumaloq oq orqaga tugmasi — faqat ichki sahifalarda
+//        Sarlavha
+//        katta qiymat       ← ixtiyoriy (masalan, jami qarz)
+//        izoh
+// Bo'lim (tab) sahifalarida tepasida suzuvchi bar turadi — uning ostidan boshlanib, bitta butun ko'rinadi.
+import { useContext } from "react";
+import { View, Text, Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { C, T, S, R, temaStil } from "../theme";
+import { Lagan } from "./Lagan";
+import { TepaJoy } from "./ScrollBox";
+import { C, T, S, temaStil } from "../theme";
 
 const orqagaQayt = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
-export function SahifaSarlavha({ eyebrow, title, subtitle, icon, image, ton = "accent", orqaga = "Markaz", style }) {
-  const rang = C[ton] || C.accent;
-
-
-
+export function SahifaSarlavha({ eyebrow, title, qiymat, birlik, subtitle, orqaga = true }) {
+  const tepaJoy = useContext(TepaJoy);
   return (
-    <View style={[styles.wrap, style]}>
+    <View style={[styles.wrap, { paddingTop: tepaJoy > 0 ? tepaJoy + 2 : S[3] }]}>
+      <Lagan />
       {orqaga ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Orqaga"
-          onPress={orqagaQayt}
-          sezgiTuri="otish"
-          hitSlop={8}
-          style={styles.backWrap}
-        >
-          {/* Bosish animatsiyasi — umumiy prujina (Pressable o'rami), boshqa tugmalar bilan bir xil */}
-          <View style={styles.backBtn}>
-            <Ionicons name="chevron-back" size={20} color={C.text} />
-            <Text style={styles.backTxt}>{orqaga}</Text>
-          </View>
+        <Pressable accessibilityRole="button" accessibilityLabel="Orqaga" onPress={orqagaQayt} sezgiTuri="otish" hitSlop={10} style={styles.orqaga}>
+          <Ionicons name="arrow-back" size={22} color={C.brand} />
         </Pressable>
       ) : null}
-
-      {/* Alohida kirish animatsiyasi yo'q — sahifa o'zi fade bilan ochiladi (ustma-ust animatsiya miltillatardi) */}
-      <View style={styles.titleRow}>
-        {image || icon ? (
-          <View style={[styles.iconBox, { backgroundColor: rang + "14" }]}>
-            {image
-              ? <Image source={image} style={[styles.img, { tintColor: rang }]} resizeMode="contain" />
-              : <Ionicons name={icon} size={22} color={rang} />}
-          </View>
+      <View style={styles.matn}>
+        {eyebrow ? <Text style={styles.eyebrow}>{String(eyebrow).toUpperCase()}</Text> : null}
+        <Text style={qiymat != null ? styles.titleKichik : styles.title}>{title}</Text>
+        {qiymat != null ? (
+          <Text style={styles.qiymat} numberOfLines={1} adjustsFontSizeToFit>
+            {qiymat}{birlik ? <Text style={styles.birlik}> {birlik}</Text> : null}
+          </Text>
         ) : null}
-        <View style={styles.flex1}>
-          {eyebrow ? <Text style={styles.eyebrow}>{String(eyebrow).toUpperCase()}</Text> : null}
-          <Text style={styles.title}>{title}</Text>
-          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        </View>
+        {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
       </View>
     </View>
   );
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  wrap:     { marginBottom: S[5] },
-  backWrap: { alignSelf: "flex-start", marginBottom: S[3] },
-  backBtn:  { flexDirection: "row", alignItems: "center", gap: 4 },
-  backTxt:  { fontSize: T.sm, color: C.sub, fontWeight: "600" },
-  titleRow: { flexDirection: "row", alignItems: "center", gap: S[3] },
-  iconBox:  { width: 44, height: 44, borderRadius: R.md, alignItems: "center", justifyContent: "center" },
-  img:      { width: 24, height: 24 },
-  flex1:    { flex: 1 },
-  eyebrow:  { fontSize: 11, color: C.muted, fontWeight: "700", letterSpacing: 1.8 },
-  title:    { fontSize: T.xl, color: C.text, fontWeight: "800", letterSpacing: -0.6, marginTop: 2 },
-  subtitle: { fontSize: T.sm, color: C.sub, fontWeight: "500", marginTop: 3 },
+  wrap:     { backgroundColor: C.brand, borderBottomLeftRadius: 32, borderBottomRightRadius: 32, paddingHorizontal: S[5], paddingBottom: S[6], overflow: "hidden", minHeight: 150 },
+  orqaga:   { width: 44, height: 44, borderRadius: 22, backgroundColor: C.onBrand, alignItems: "center", justifyContent: "center", marginBottom: S[4] },
+  matn:     { marginRight: 124 }, // naqsh ustiga yozuv chiqmaydi
+  eyebrow:  { fontSize: 11, color: C.onBrandSub, fontWeight: "600", letterSpacing: 1.2 },
+  title:    { fontSize: T.xl, lineHeight: 34, color: C.onBrand, fontWeight: "800", letterSpacing: -0.4, marginTop: 4 },
+  titleKichik:{ fontSize: T.md, color: C.onBrand, fontWeight: "600", marginTop: 4 },
+  qiymat:   { fontSize: 30, color: C.onBrand, fontWeight: "800", letterSpacing: -0.6, marginTop: 4 },
+  birlik:   { fontSize: T.md, color: C.onBrandSub, fontWeight: "600" },
+  subtitle: { fontSize: T.sm, lineHeight: 18, color: C.onBrandSub, fontWeight: "500", marginTop: 5 },
 }));

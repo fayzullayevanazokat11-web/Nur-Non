@@ -42,8 +42,9 @@ export default function Tarix() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll}>
-        <SahifaSarlavha eyebrow="HISOBOTLAR TARIXI" title="Statistika" subtitle={`30 kun davomida saqlanadi · ${(hisobotlarTarixi || []).length} ta`} icon="stats-chart-outline" />
+      <ScrollBox contentContainerStyle={styles.scroll}
+        sarlavha={<SahifaSarlavha eyebrow="HISOBOTLAR TARIXI" title="Statistika" subtitle={`30 kun davomida saqlanadi · ${(hisobotlarTarixi || []).length} ta`} />}
+      >
 
         {((hisobotlarTarixi || []).length > 0 || Object.keys(oylikArxiv || {}).length > 0) && <StatistikaM hisobotlar={hisobotlarTarixi || BOSH} nonlar={nonlar} arxiv={oylikArxiv} akkaunt={akkauntNomi} />}
 
@@ -62,7 +63,7 @@ export default function Tarix() {
         ) : korinadigan.length === 0 ? (
           <Text style={styles.topilmadi}>«{qidiruv.trim()}» bo'yicha hisobot topilmadi</Text>
         ) : (
-          <Guruh>{korinadigan.map((h) => {
+          <Guruh alohida>{korinadigan.map((h) => {
             const tahlil = tahlillar.get(h.id) || kunTahlili(h, hisobotlarTarixi);
             const daromad = parseFloat(h.daromad) || 0;
             const ishchiHaq = parseFloat(h.ishchiHaq) || 0;
@@ -73,14 +74,14 @@ export default function Tarix() {
                 ichki
                 header={
                   <View style={styles.mHead}>
-                    <Text style={[styles.itemIsm, styles.flex1]} numberOfLines={1}>{sanaChiroyli(h.sana)}</Text>
+                    <Text style={[styles.itemIsm, styles.flex1]} numberOfLines={2}>{sanaChiroyli(h.sana)}</Text>
                     {tahlil && (
                       <View style={[styles.belgi, tahlil.past ? styles.belgiPast : styles.belgiYaxshi]}>
                         <Ionicons name={tahlil.past ? "trending-down" : "trending-up"} size={11} color={tahlil.past ? C.red : C.accent} />
                         <Text style={[styles.belgiTxt, { color: tahlil.past ? C.red : C.accent }]}>{tahlil.foiz > 0 ? "+" : ""}{tahlil.foiz}%</Text>
                       </View>
                     )}
-                    <Text style={[styles.itemSumma, { color: (h.sofFoyda || 0) >= 0 ? C.green : C.red }]} numberOfLines={1}>{formatSom(h.sofFoyda)} so'm</Text>
+                    <Text style={[styles.itemSumma, { color: (h.sofFoyda || 0) >= 0 ? C.green : C.red }]} numberOfLines={1}>{formatSom(h.sofFoyda)}</Text>
                   </View>
                 }
               >
@@ -157,7 +158,7 @@ const styles = temaStil(() => StyleSheet.create({
   tahlilPast:{ backgroundColor: C.red + "0D" },
   tahlilBosh:{ fontSize: T.sm, fontWeight: "800", color: C.text },
   tahlilMatn:{ fontSize: T.xs, color: C.sub, marginTop: 3, lineHeight: 17 },
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
   bosh:     { fontSize: T.sm, color: C.muted },

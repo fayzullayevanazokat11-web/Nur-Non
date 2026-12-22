@@ -23,6 +23,15 @@ import { Tanishuv } from "../src/components/Tanishuv";
 import { KunOtishi } from "../src/components/KunOtishi";
 import { C, TEMALAR, useTema, setTema, temaQorongi, temaAlmashtiruvchi } from "../src/theme";
 
+// APK ichida shriftlar app.json (expo-font) orqali tayyor turadi; bu — faqat brauzerda ochilganda kerak
+const SHRIFTLAR = {
+  ...Ionicons.font,
+  Rubik_400Regular: require("../assets/fonts/Rubik_400Regular.ttf"),
+  Rubik_500Medium: require("../assets/fonts/Rubik_500Medium.ttf"),
+  Rubik_600SemiBold: require("../assets/fonts/Rubik_600SemiBold.ttf"),
+  Rubik_700Bold: require("../assets/fonts/Rubik_700Bold.ttf"),
+};
+
 // Mavzu almashish pardasi: eski fon rangida yopiladi → mavzu almashadi →
 // rang yangisiga silliq o'tadi → parda ochiladi
 function TemaPardasi() {
@@ -82,7 +91,7 @@ function OrqagaTugmasi() {
 
 export default function RootLayout() {
   const [splash, setSplash] = useState(true);
-  useFonts(Ionicons.font); // best-effort; render'ni bloklamaydi
+  useFonts(SHRIFTLAR); // best-effort; render'ni bloklamaydi
   const tema = useTema();
   // Test maydoni ochilganda/yopilganda butun ma'lumot qatlami qayta o'rnatiladi (boshqa kalitlar bilan)
   const { avlod } = useRejim();
@@ -106,7 +115,8 @@ export default function RootLayout() {
       <ErrorBoundary>
         <AppDataProvider key={avlod}>
           <View style={[styles.ildiz, { backgroundColor: C.bg }]}>
-            <StatusBar style={splash || temaQorongi() ? "light" : "dark"} />
+            {/* Hamma sahifaning tepasi to'q yashil rangda — status bar yozuvlari oq */}
+            <StatusBar style="light" />
             <ThemeProvider value={navTema}>
               <Stack key={`${tema}-${avlod}`} screenOptions={{ headerShown: false, animation: "fade", contentStyle: { backgroundColor: C.bg } }}>
                 <Stack.Screen name="(tabs)" />

@@ -76,8 +76,9 @@ export default function Karta() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <SahifaSarlavha eyebrow="KARTA TO'LOVLARI" title="Karta orqali" subtitle={`${formatSom(karta.summa)} so'm · ${karta.soni} ta`} image={require("../assets/icons/karta.png")} />
+      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled"
+        sarlavha={<SahifaSarlavha eyebrow="KARTA TO'LOVLARI" title="Karta orqali" qiymat={formatSom(karta.summa)} birlik="so'm" subtitle={`${karta.soni} ta to'lov`} />}
+      >
 
         {/* INLINE FORMA — Markaz>Karta'ga kirish bilan darrov ko'rinadi */}
         <YakunIzoh />
@@ -124,7 +125,7 @@ export default function Karta() {
           )}
 
           <View style={styles.formActions}>
-            <Btn color={C.accent} onPress={saqla}>{tahrirId ? "Yangilash" : "Saqlash"}</Btn>
+            <Btn onPress={saqla}>{tahrirId ? "Yangilash" : "Saqlash"}</Btn>
             {tahrirId && <Btn secondary onPress={tozala}>Bekor</Btn>}
           </View>
         </Card>
@@ -139,7 +140,7 @@ export default function Karta() {
         {(kartalar || []).length === 0 ? (
           <BoshHolat icon="card-outline" sarlavha="Hali karta to'lovi yo'q" matn="Mijoz karta orqali to'lasa — yuqoridagi formaga summani yozib «Saqlash»ni bosing." />
         ) : (
-          <Guruh>{[...kartalar].reverse().map((k) => (
+          <Guruh alohida>{[...kartalar].reverse().map((k) => (
               <ExpandableCard
                 key={k.id}
                 ichki
@@ -171,7 +172,7 @@ export default function Karta() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
   bosh:     { fontSize: T.sm, color: C.muted },

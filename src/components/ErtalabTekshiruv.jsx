@@ -16,6 +16,7 @@ import { TashqiKirim, tashqiNonlar } from "./TashqiKirim";
 import { bugunSana } from "../logic/hisob";
 import { Bosma } from "./Bosma";
 import { Btn } from "./Btn";
+import { Halqa } from "./Halqa";
 import { sezgi } from "../logic/sezgi";
 import { markazga } from "../logic/yol";
 import { C, T, S, R, temaStil } from "../theme";
@@ -115,19 +116,23 @@ export function ErtalabTekshiruv({ kunYopiq, onDavomat }) {
         sezgiTuri="bos"
         style={[styles.bosh, tugallangan && styles.boshTayyor]}
       >
-        <View style={[styles.boshIkon, tugallangan && styles.boshIkonTayyor]}>
-          <Ionicons name={tugallangan ? "checkmark" : "sunny-outline"} size={tugallangan ? 20 : 22} color={tugallangan ? C.onAccent : C.onAccent} />
-        </View>
+        {tugallangan ? (
+          <View style={styles.boshIkonTayyor}><Ionicons name="checkmark" size={20} color={C.onAccent} /></View>
+        ) : (
+          <Halqa ulush={qadamlar.length ? bajarildi / qadamlar.length : 0} olcham={46} rang={C.onSariq} iz={C.onSariq + "2E"}>
+            <Text style={styles.halqaSoni}>{bajarildi}/{qadamlar.length}</Text>
+          </Halqa>
+        )}
         <View style={styles.flex1}>
           <Text style={[styles.boshNom, tugallangan && styles.boshNomTayyor]}>{tugallangan ? "Kunlik vazifa bajarilgan" : "Kunlik vazifa"}</Text>
           <Text style={[styles.boshIzoh, tugallangan && styles.boshIzohTayyor]} numberOfLines={1}>
             {tugallangan
               ? (!kunYopiq && ikkinchi.length ? `2-mahal ${ikkinchi.join(", ")} hali yozilmagan` : "Ko'rish va tahrirlash uchun bosing")
-              : `Bajarildi · ${bajarildi}/${qadamlar.length}`}
+              : bajarildi < qadamlar.length ? `${qadamlar.length - bajarildi} ta qadam qoldi` : "Hammasi belgilandi — tasdiqlang"}
           </Text>
         </View>
         {tugallangan && <Text style={styles.tayyorSoat}>{soat(ertalab.tugallandi)}</Text>}
-        <Ionicons name={ertalabPanel ? "chevron-up" : "chevron-down"} size={18} color={tugallangan ? C.sub : C.onAccentSub} />
+        <Ionicons name={ertalabPanel ? "chevron-up" : "chevron-down"} size={18} color={tugallangan ? C.sub : C.onSariq} />
       </Bosma>
 
       {ertalabPanel && (
@@ -217,10 +222,10 @@ export function ErtalabQadamBelgisi({ qadam, matn }) {
 const styles = temaStil(() => StyleSheet.create({
   flex1:     { flex: 1 },
   wrap:      { marginBottom: S[4] },
-  bosh:      { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.accent, borderRadius: R.lg, paddingVertical: S[3], paddingHorizontal: S[4] },
-  boshIkon:  { width: 40, height: 40, borderRadius: R.md, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.16)" },
-  boshNom:   { fontSize: T.md, fontWeight: "800", color: C.onAccent },
-  boshIzoh:  { fontSize: 11, fontWeight: "600", color: C.onAccentSub, marginTop: 2 },
+  bosh:      { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.sariq, borderRadius: R.xl, paddingVertical: S[3], paddingHorizontal: S[4] },
+  halqaSoni: { fontSize: 12, fontWeight: "800", color: C.onSariq },
+  boshNom:   { fontSize: T.md, fontWeight: "800", color: C.onSariq },
+  boshIzoh:  { fontSize: T.xs, fontWeight: "500", color: C.onSariqSub, marginTop: 2 },
   panel:     { marginTop: S[2], backgroundColor: C.card, borderRadius: R.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft, paddingHorizontal: S[4], paddingTop: S[1], paddingBottom: S[4] },
   qadam:     { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[2] },
   qadamChiziq:{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },
@@ -232,8 +237,8 @@ const styles = temaStil(() => StyleSheet.create({
   qadamOk:   { color: C.sub },
   qadamIzoh: { fontSize: 11, color: C.muted, marginTop: 1 },
   tugma:     { marginTop: S[3] },
-  boshTayyor:{ backgroundColor: C.accent + "12", borderWidth: 1, borderColor: C.accent + "2E" },
-  boshIkonTayyor:{ backgroundColor: C.accent, width: 32, height: 32, borderRadius: 16 },
+  boshTayyor:{ backgroundColor: C.accentBg, borderWidth: 1, borderColor: C.accentBorder },
+  boshIkonTayyor:{ backgroundColor: C.accent, width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   boshNomTayyor:{ color: C.text, fontSize: T.sm },
   boshIzohTayyor:{ color: C.sub },
   belgiYopiq:{ borderStyle: "dashed", opacity: 0.6 },

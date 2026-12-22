@@ -34,8 +34,9 @@ export default function Pdflar() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll}>
-        <SahifaSarlavha eyebrow="ARXIV" title="PDFlar arxivi" subtitle={`Oxirgi 30 kun · ${royxat.length} ta hisobot`} icon="document-text-outline" />
+      <ScrollBox contentContainerStyle={styles.scroll}
+        sarlavha={<SahifaSarlavha eyebrow="ARXIV" title="PDFlar arxivi" subtitle={`Oxirgi 30 kun · ${royxat.length} ta hisobot`} />}
+      >
 
         {royxat.length === 0 ? (
           <Card>
@@ -81,7 +82,7 @@ export default function Pdflar() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
   bosh:     { alignItems: "center", gap: S[2], paddingVertical: S[3] },
@@ -89,7 +90,7 @@ const styles = temaStil(() => StyleSheet.create({
   royxat:   { paddingVertical: S[1] },
   qator:    { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[3] },
   chiziq:   { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },
-  ikon:     { width: 40, height: 40, borderRadius: R.md, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  ikon:     { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   nom:      { fontSize: T.sm, fontWeight: "800", color: C.text },
   izoh:     { fontSize: 11, color: C.muted, marginTop: 2 },
   pastIzoh: { fontSize: 11, color: C.muted, textAlign: "center", marginTop: S[4] },

@@ -2,14 +2,15 @@
 // yaxlit kartada ingichka ajratgichlar bilan turadi (sozlamalar ro'yxatidek).
 //   <Guruh sarlavha="HISOB-KITOB" icon=".." soni="3 ta">  — tepada kichik bo'lim sarlavhasi
 //   <GuruhQator icon|image nom izoh qiymat onPress />      — bosiladigan qator (o'q bilan)
-//   <KorsatkichQatori items=[...] />                       — bir kartada ustunlarga bo'lingan ko'rsatkichlar
+//   <Guruh alohida>                                        — har bola o'z oq kartasida (qarzdorlar kabi ro'yxatlar)
+//   <KorsatkichQatori items=[...] />                       — 4 ta: 2×2 katak; kamroq: bir kartada ustunlar
 // ExpandableCard `ichki` bilan Guruh ichida ham ishlaydi (o'z ramkasi va soyasisiz).
 import { Children, Fragment, isValidElement } from "react";
 import { View, Text, Image, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Card } from "./Card";
 import { Bosma } from "./Bosma";
-import { C, T, S, R, temaStil } from "../theme";
+import { C, T, S, R, doira, temaStil } from "../theme";
 
 export function GuruhSarlavha({ nom, icon, tint, soni, style }) {
   const rang = tint || C.sub;
@@ -22,26 +23,29 @@ export function GuruhSarlavha({ nom, icon, tint, soni, style }) {
   );
 }
 
-export function Guruh({ sarlavha, icon, tint, soni, izoh, children, style }) {
+export function Guruh({ sarlavha, icon, tint, soni, izoh, alohida = false, children, style }) {
   const bolalar = Children.toArray(children).filter((b) => isValidElement(b));
   if (!bolalar.length) return null;
   return (
     <View style={[styles.wrap, style]}>
       {sarlavha ? <GuruhSarlavha nom={sarlavha} icon={icon} tint={tint} soni={soni} /> : null}
       {izoh ? <Text style={styles.izoh}>{izoh}</Text> : null}
-      <Card animate={false} style={styles.karta}>
+      {alohida ? bolalar.map((b, i) => (
+        <Card key={b.key ?? i} animate={false} style={[styles.karta, styles.kartaAlohida]}>{b}</Card>
+      )) : <Card animate={false} style={styles.karta}>
         {bolalar.map((b, i) => (
           <Fragment key={b.key ?? i}>
             {i > 0 && <View style={styles.ajrat} />}
             {b}
           </Fragment>
         ))}
-      </Card>
+      </Card>}
     </View>
   );
 }
 
-export function GuruhQator({ icon, image, nom, izoh, qiymat, onPress, accessibilityLabel, ogoh, chap }) {
+export function GuruhQator({ rang, icon, image, nom, izoh, qiymat, onPress, accessibilityLabel, ogoh, chap }) {
+  const [fon, belgi] = doira(rang);
   return (
     <Bosma
       accessibilityRole="button"
@@ -51,10 +55,10 @@ export function GuruhQator({ icon, image, nom, izoh, qiymat, onPress, accessibil
       style={styles.qator}
     >
       {chap || (
-        <View style={styles.ikon}>
+        <View style={[styles.ikon, { backgroundColor: fon }]}>
           {image
-            ? <Image source={image} style={styles.ikonRasm} resizeMode="contain" />
-            : <Ionicons name={icon} size={20} color={C.accent} />}
+            ? <Image source={image} style={[styles.ikonRasm, { tintColor: belgi }]} resizeMode="contain" />
+            : <Ionicons name={icon} size={20} color={belgi} />}
         </View>
       )}
       <View style={styles.flex1}>
@@ -67,18 +71,25 @@ export function GuruhQator({ icon, image, nom, izoh, qiymat, onPress, accessibil
   );
 }
 
-// Bir kartada ustunlar: [{ label, qiymat, birlik, icon|image, tint, soni, onPress, accessibilityLabel }]
-// 4 tadan ko'p bo'lmasa — bitta qatorda; 4 ta bo'lsa ixcham (tik: ikonka, nom, qiymat — markazda),
-// tor ekranda ham yozuvlar kesilmasligi uchun
+// Ko'rsatkichlar: [{ label, qiymat, birlik, icon|image, tint, rang, soni, onPress, accessibilityLabel }]
+// 4 ta bo'lsa — 2×2 alohida kartalar (rangli doira ikonka, katta qiymat); kamroq bo'lsa — bitta kartada ustunlar
 export function KorsatkichQatori({ items, style }) {
-  const ixcham = items.length >= 4;
+  if (items.length === 4) {
+    return (
+      <View style={[styles.katak, style]}>
+        {[items.slice(0, 2), items.slice(2)].map((q) => (
+          <View key={q[0].label} style={styles.katakQator}>{q.map((it) => <Katak key={it.label} it={it} />)}</View>
+        ))}
+      </View>
+    );
+  }
   return (
     <Card animate={false} style={[styles.korKarta, style]}>
       <View style={styles.korQator}>
         {items.map((it, i) => (
           <Fragment key={it.label}>
             {i > 0 && <View style={styles.korAjrat} />}
-            <KorsatkichUstun it={it} ixcham={ixcham} />
+            <KorsatkichUstun it={it} />
           </Fragment>
         ))}
       </View>
@@ -86,36 +97,35 @@ export function KorsatkichQatori({ items, style }) {
   );
 }
 
-function KorsatkichUstun({ it, ixcham }) {
-  const ikon = it.image
-    ? <Image source={it.image} style={[ixcham ? styles.korRasmKatta : styles.korRasm, { tintColor: it.tint || C.accent }]} resizeMode="contain" />
-    : it.icon ? <Ionicons name={it.icon} size={ixcham ? 20 : 15} color={it.tint || C.accent} /> : null;
-  const nishon = it.soni > 0 ? <View style={[styles.korSoni, ixcham && styles.korSoniUst]}><Text style={styles.korSoniTxt}>{it.soni}</Text></View> : null;
-  const ichi = ixcham ? (
-    <>
-      <View>{ikon}{nishon}</View>
-      <Text style={styles.korLabelIx} numberOfLines={1}>{it.label}</Text>
-      <Text style={styles.korQiymatIx} numberOfLines={1} adjustsFontSizeToFit>{it.qiymat}</Text>
-      {it.birlik ? <Text style={styles.korBirlikIx} numberOfLines={1}>{it.birlik}</Text> : null}
-    </>
-  ) : (
-    <>
+function Katak({ it }) {
+  const [fon, belgi] = doira(it.rang);
+  return (
+    <Bosma accessibilityRole="button" accessibilityLabel={it.accessibilityLabel || it.label} onPress={it.onPress} kichrayish={0.96} tashqi={styles.flex1} style={styles.katakKarta}>
+      <View style={styles.katakUst}>
+        <View style={[styles.ikon, { backgroundColor: fon }]}>
+          {it.image
+            ? <Image source={it.image} style={[styles.ikonRasm, { tintColor: belgi }]} resizeMode="contain" />
+            : <Ionicons name={it.icon} size={20} color={belgi} />}
+        </View>
+        {it.soni > 0 ? <View style={styles.katakSoni}><Text style={styles.katakSoniTxt}>{it.soni}</Text></View> : null}
+      </View>
+      <Text style={styles.katakNom} numberOfLines={1}>{it.label}</Text>
+      <Text style={styles.katakQiymat} numberOfLines={1} adjustsFontSizeToFit>{it.qiymat}</Text>
+      {it.birlik ? <Text style={styles.katakBirlik} numberOfLines={1}>{it.birlik}</Text> : null}
+    </Bosma>
+  );
+}
+
+function KorsatkichUstun({ it }) {
+  return (
+    <View style={[styles.flex1, styles.korUstun]}>
       <View style={styles.korUst}>
-        {ikon}
+        {it.icon ? <Ionicons name={it.icon} size={15} color={it.tint || C.accent} /> : null}
         <Text style={styles.korLabel} numberOfLines={1}>{it.label}</Text>
-        {nishon}
       </View>
       <Text style={styles.korQiymat} numberOfLines={1} adjustsFontSizeToFit>{it.qiymat}</Text>
       {it.birlik ? <Text style={styles.korBirlik} numberOfLines={1}>{it.birlik}</Text> : null}
-    </>
-  );
-  const uslub = ixcham ? styles.korUstunIx : styles.korUstun;
-  return it.onPress ? (
-    <Bosma accessibilityRole="button" accessibilityLabel={it.accessibilityLabel || it.label} onPress={it.onPress} kichrayish={0.95} tashqi={styles.flex1} style={uslub}>
-      {ichi}
-    </Bosma>
-  ) : (
-    <View style={[styles.flex1, uslub]}>{ichi}</View>
+    </View>
   );
 }
 
@@ -126,10 +136,11 @@ const styles = temaStil(() => StyleSheet.create({
   sarSoni:  { fontSize: T.xs, fontWeight: "700" },
   izoh:     { fontSize: 11, color: C.muted, marginTop: -4, marginBottom: S[2], paddingHorizontal: S[1] },
   karta:    { padding: 0, overflow: "hidden" },
+  kartaAlohida: { marginBottom: S[2] + 2 },
   ajrat:    { height: StyleSheet.hairlineWidth, backgroundColor: C.borderSoft, marginLeft: S[4] },
   qator:    { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[3], paddingHorizontal: S[4], minHeight: 64 },
-  ikon:     { width: 40, height: 40, borderRadius: R.sm, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
-  ikonRasm: { width: 22, height: 22, tintColor: C.accent },
+  ikon:     { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  ikonRasm: { width: 22, height: 22 },
   flex1:    { flex: 1 },
   nom:      { fontSize: T.md, fontWeight: "800", color: C.text, letterSpacing: -0.2 },
   qIzoh:    { fontSize: 11, color: C.muted, fontWeight: "600", marginTop: 2 },
@@ -137,20 +148,19 @@ const styles = temaStil(() => StyleSheet.create({
 
   korKarta: { padding: 0, marginBottom: S[4], overflow: "hidden" },
   korQator: { flexDirection: "row" },
-  // Ixcham (4 ta bir qatorda): markazda tik joylashuv
-  korUstunIx:{ alignItems: "center", paddingVertical: S[3], paddingHorizontal: 4, gap: 3 },
-  korRasmKatta:{ width: 22, height: 22 },
-  korSoniUst:{ position: "absolute", top: -6, right: -10, borderWidth: 1.5, borderColor: C.card },
-  korLabelIx:{ fontSize: 9, color: C.muted, fontWeight: "800", letterSpacing: 0.3, textTransform: "uppercase", marginTop: 2 },
-  korQiymatIx:{ fontSize: 16, fontWeight: "800", color: C.text, letterSpacing: -0.3 },
-  korBirlikIx:{ fontSize: 9, color: C.muted, fontWeight: "600" },
-  korUstun: { paddingVertical: S[3], paddingHorizontal: S[4] },
+  katak:    { gap: S[3], marginBottom: S[5] },
+  katakQator:{ flexDirection: "row", gap: S[3] },
+  katakKarta:{ backgroundColor: C.card, borderRadius: R.lg, borderWidth: 1, borderColor: C.borderSoft, padding: S[4] },
+  katakUst: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", marginBottom: S[3] },
+  katakNom: { fontSize: T.sm, color: C.sub, fontWeight: "600" },
+  katakQiymat:{ fontSize: 22, fontWeight: "800", color: C.text, letterSpacing: -0.4, marginTop: 2 },
+  katakBirlik:{ fontSize: T.xs, color: C.muted, fontWeight: "500", marginTop: 2 },
+  katakSoni:{ minWidth: 24, height: 24, paddingHorizontal: 7, borderRadius: 12, backgroundColor: C.sariq, alignItems: "center", justifyContent: "center" },
+  katakSoniTxt:{ fontSize: 12, fontWeight: "700", color: C.onSariq },
+  korUstun: { paddingVertical: S[3], paddingHorizontal: S[3] },
   korAjrat: { width: StyleSheet.hairlineWidth, backgroundColor: C.borderSoft, marginVertical: S[3] },
   korUst:   { flexDirection: "row", alignItems: "center", gap: 4 },
-  korRasm:  { width: 16, height: 16 },
-  korLabel: { flexShrink: 1, fontSize: 10, color: C.muted, fontWeight: "800", letterSpacing: 0.4, textTransform: "uppercase" },
-  korSoni:  { minWidth: 16, height: 16, paddingHorizontal: 4, borderRadius: 8, backgroundColor: C.accent, alignItems: "center", justifyContent: "center" },
-  korSoniTxt:{ fontSize: 9, fontWeight: "800", color: C.onAccent },
+  korLabel: { flexShrink: 1, fontSize: 10, color: C.muted, fontWeight: "700", letterSpacing: 0, textTransform: "uppercase" },
   korQiymat:{ fontSize: 20, fontWeight: "800", color: C.text, letterSpacing: -0.3, marginTop: S[2] },
   korBirlik:{ fontSize: 10, color: C.muted, fontWeight: "600", marginTop: 1 },
 }));

@@ -224,7 +224,7 @@ const styles = temaStil(() => StyleSheet.create({
   ingQator: { flexDirection: "row", alignItems: "center", paddingVertical: 4, paddingLeft: S[4] },
   ingNom:   { flex: 1, fontSize: T.xs, color: C.muted },
   ingV:     { width: 78, textAlign: "right", fontSize: T.xs, color: C.sub },
-  nonIkon:  { width: 40, height: 40, borderRadius: R.sm, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "16", borderWidth: 1, borderColor: C.accent + "26" },
+  nonIkon:  { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "16", borderWidth: 1, borderColor: C.accent + "26" },
   nonIkonTashqi: { backgroundColor: C.panel, borderColor: C.borderSoft },
   narxNomQ: { flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 1 },
   jV:       { width: 78, textAlign: "right", fontSize: T.sm, color: C.text, fontWeight: "600" },

@@ -101,8 +101,9 @@ export default function Ochirilganlar() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll}>
-        <SahifaSarlavha eyebrow="TARIXDAGILAR" title="Salbiy o'zgarishlar" subtitle={`O'chirish, nollash, haydash · 7 kun · ${royxat.length} ta`} icon="archive-outline" />
+      <ScrollBox contentContainerStyle={styles.scroll}
+        sarlavha={<SahifaSarlavha eyebrow="TARIXDAGILAR" title="Salbiy o'zgarishlar" subtitle={`O'chirish, nollash, haydash · 7 kun · ${royxat.length} ta`} />}
+      >
 
         {xabar ? (
           <View style={styles.xabar}>
@@ -174,7 +175,7 @@ export default function Ochirilganlar() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
   bosh:     { fontSize: T.sm, color: C.muted, lineHeight: 20 },
@@ -190,12 +191,12 @@ const styles = temaStil(() => StyleSheet.create({
 
   item:     { marginBottom: S[3] },
   itemRow:  { flexDirection: "row", alignItems: "flex-start", gap: S[3] },
-  itemIcon: { width: 38, height: 38, borderRadius: R.md, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  itemIcon: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   itemTur:  { fontSize: 11, color: C.muted, fontWeight: "800", letterSpacing: 0.8, textTransform: "uppercase" },
   itemNom:  { fontSize: T.md, color: C.text, fontWeight: "700", marginTop: 2 },
   itemMeta: { fontSize: T.xs, color: C.sub, marginTop: 4 },
   actions:  { flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: S[3], marginTop: S[3], paddingTop: S[3], borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },
-  delBtn:   { width: 38, height: 38, borderRadius: R.md, alignItems: "center", justifyContent: "center", backgroundColor: C.red + "12" },
+  delBtn:   { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: C.red + "12" },
   delImg:   { width: 18, height: 18, tintColor: C.red },
   qaytarBtn:{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: C.accent, borderRadius: R.pill, paddingVertical: 9, paddingHorizontal: 16 },
   qaytarTxt:{ fontSize: T.sm, fontWeight: "800", color: C.onAccent },

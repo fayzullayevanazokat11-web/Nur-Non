@@ -1,7 +1,7 @@
-// Suzuvchi barlar (tepa banner, pastki panel, menyu) foni — soya yo'q, yarim shaffof rang qatlami.
+// Suzuvchi menyu foni — soya yo'q, yarim shaffof rang qatlami.
 // iOS'da ortidagi kontent haqiqiy xiralashadi (BlurView yengil ishlaydi). Android'da real vaqt blur
 // (dimezisBlurView) har kadrda ekranni qayta chizadi va sahifa almashganda titratadi — shuning uchun
-// u yerda faqat rang qatlami; xiralikni barlar ortidagi XiraZona beradi.
+// u yerda faqat rang qatlami; deyarli shaffofmas rang yetarli.
 import { View, StyleSheet, Platform } from "react-native";
 import { BlurView } from "expo-blur";
 import { temaQorongi } from "../theme";

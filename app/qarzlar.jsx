@@ -18,6 +18,7 @@ import { DateField } from "../src/components/DateField";
 import { NonIkon } from "../src/components/XomashyoIkon";
 import { VaqtField, hozirgiSoat } from "../src/components/VaqtField";
 import { ScrollBox } from "../src/components/ScrollBox";
+import { Avatar } from "../src/components/Avatar";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
 import { YakunIzoh } from "../src/components/YakunIzoh";
 import { C, T, S, R, temaStil } from "../src/theme";
@@ -151,8 +152,9 @@ export default function Qarzlar() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <SahifaSarlavha eyebrow="QARZLAR" title="Qarzdorlar" subtitle={`${formatSom(qarz.summa)} so'm · ${qarz.kishi} qarzdor`} image={require("../assets/icons/qarz.png")} ton="red" />
+      <ScrollBox contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled"
+        sarlavha={<SahifaSarlavha eyebrow="QARZLAR" title="Jami qarz" qiymat={formatSom(qarz.summa)} birlik="so'm" subtitle={`${qarz.kishi} qarzdor`} />}
+      >
 
         {/* INLINE FORMA */}
         <YakunIzoh />
@@ -185,7 +187,7 @@ export default function Qarzlar() {
           {(nonlar || []).map((n) => (
             <View key={n.id} style={styles.savatRow}>
               <NonIkon non={n} size={16} color={C.sub} />
-              <Text style={styles.savatNom} numberOfLines={1}>{n.nom}</Text>
+              <Text style={styles.savatNom} numberOfLines={2}>{n.nom}</Text>
               <Text style={styles.savatNarx}>{formatSom(n.narx)}</Text>
               <TextInput value={forma.savat[n.id] ?? ""} onChangeText={(v) => yangilaSavat(n.id, v)} placeholder="0" placeholderTextColor={C.muted} keyboardType="numeric" style={styles.savatInput} />
             </View>
@@ -208,7 +210,7 @@ export default function Qarzlar() {
           )}
 
           <View style={styles.formActions}>
-            <Btn color={C.accent} onPress={() => saqla()}>Saqlash</Btn>
+            <Btn onPress={() => saqla()}>Saqlash</Btn>
           </View>
         </Card>
 
@@ -226,7 +228,7 @@ export default function Qarzlar() {
             ? <Card><Text style={styles.bosh}>Topilmadi</Text></Card>
             : <BoshHolat icon="receipt-outline" sarlavha="Hali qarz yo'q" matn="Nonni qarzga bersangiz — yuqoridagi formadan yozing. To'lovlar shu yerda kuzatiladi." />
         ) : (
-          <Guruh>{korinadi.map((g) => {
+          <Guruh alohida>{korinadi.map((g) => {
             const kun = g.qoldiq > 0 ? kunOtdi(g.enEskiFaol) : 0;
             const tarix = tarixlar.get(g.kalit) || qarzdorTarixi(g);
             return (
@@ -235,14 +237,15 @@ export default function Qarzlar() {
                 ichki
                 header={
                   <View style={styles.mHead}>
+                    <Avatar name={g.ism} size={42} />
                     <View style={styles.flex1}>
-                      <Text style={styles.itemIsm} numberOfLines={1}>{g.ism}</Text>
-                      <Text style={styles.itemSana} numberOfLines={1}>
+                      <Text style={styles.itemIsm} numberOfLines={2}>{g.ism}</Text>
+                      <Text style={styles.itemSana} numberOfLines={2}>
                         {g.qoldiq > 0 ? `${g.qarzlar.filter((q) => qarzQoldiq(q) > 0).length} ta ochiq qarz · ${kun > 0 ? `${kun} kundan beri` : "bugun"}` : "To'liq to'langan"}
                       </Text>
                     </View>
                     <Text style={[styles.itemSumma, { color: g.qoldiq > 0 ? C.red : C.muted }]} numberOfLines={1}>
-                      {g.qoldiq > 0 ? `${formatSom(g.qoldiq)} so'm` : "✓"}
+                      {g.qoldiq > 0 ? formatSom(g.qoldiq) : "✓"}
                     </Text>
                   </View>
                 }
@@ -316,7 +319,7 @@ export default function Qarzlar() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
   bosh:     { fontSize: T.sm, color: C.muted },
@@ -330,7 +333,7 @@ const styles = temaStil(() => StyleSheet.create({
   hint:     { fontSize: 11, color: C.muted, marginTop: 5, fontStyle: "italic" },
   savatRow: { flexDirection: "row", alignItems: "center", gap: S[2], marginBottom: S[2] },
   savatNom: { flex: 1, fontSize: T.sm, color: C.text },
-  savatNarx:{ fontSize: T.xs, color: C.muted, width: 70, textAlign: "right" },
+  savatNarx:{ fontSize: T.xs, color: C.muted, width: 52, textAlign: "right" },
   savatInput:{ width: 70, borderWidth: 1, borderColor: C.border, borderRadius: R.sm, paddingVertical: 8, paddingHorizontal: 10, fontSize: T.sm, color: C.text, backgroundColor: C.surface, textAlign: "right" },
   preview:  { marginTop: S[4], backgroundColor: C.accent + "0D", borderWidth: 1, borderColor: C.accent + "2E", borderRadius: R.md, padding: S[3] },
   previewRow:{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: S[1] },
@@ -343,7 +346,7 @@ const styles = temaStil(() => StyleSheet.create({
   secCount: { fontSize: T.sm, color: C.sub, fontWeight: "700" },
 
   item:     { marginBottom: S[3] },
-  mHead:    { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: S[2] },
+  mHead:    { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: S[3] },
   itemIsm:  { fontSize: T.md, fontWeight: "700", color: C.text },
   itemIzoh: { fontSize: T.sm, color: C.sub, marginTop: 2 },
   itemSana: { fontSize: T.xs, color: C.muted, marginTop: 2 },
@@ -361,9 +364,9 @@ const styles = temaStil(() => StyleSheet.create({
   taklifTxt:{ fontSize: T.xs, fontWeight: "700", color: C.sub },
 
   xulosa:   { flexDirection: "row", gap: S[2], marginBottom: S[3] },
-  xulosaQ:  { flex: 1, backgroundColor: C.surface, borderRadius: R.sm, paddingVertical: S[2], paddingHorizontal: S[3], borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft },
+  xulosaQ:  { flex: 1, backgroundColor: C.surface, borderRadius: R.sm, paddingVertical: S[2], paddingHorizontal: 10, borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft },
   xulosaL:  { fontSize: 11, color: C.muted, fontWeight: "700" },
-  xulosaV:  { fontSize: T.md, color: C.text, fontWeight: "800", marginTop: 2 },
+  xulosaV:  { fontSize: T.sm, color: C.text, fontWeight: "800", marginTop: 2 },
   tolovBox: { flexDirection: "row", gap: S[2], alignItems: "center" },
   tolovBtn: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.accent, borderRadius: R.md, paddingVertical: 12, paddingHorizontal: 14 },
   tolovBtnTxt:{ fontSize: T.sm, fontWeight: "800", color: C.onAccent },

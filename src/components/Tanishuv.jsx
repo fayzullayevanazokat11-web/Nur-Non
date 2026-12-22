@@ -4,15 +4,16 @@
 // Qadamlar orasida tugmalar yoki chapga-o'ngga surish bilan o'tiladi.
 import { useEffect, useRef, useState } from "react";
 import { View, Text, Image, Pressable, TextInput, Animated, Easing, PanResponder, Platform, StyleSheet, BackHandler } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../store/AppData";
 import usePersistedState from "../store/usePersistedState";
 import { ruxsatSora, ruxsatHolati, ESLATMA_SOAT } from "../logic/bildirishnoma";
 import { tanishuvTugadi } from "../logic/tanishuvSignal";
-import { C, T, S, R, temaStil } from "../theme";
+import { C, T, S, R, temaStil, temaQorongi } from "../theme";
 
-const LOGO = require("../../assets/logo-tight.png");
+const LOGO = require("../../assets/logo-belgi.png");
 const TAB_IKON = {
   markaz: require("../../assets/tabicons/markaz.png"),
   ishlab: require("../../assets/tabicons/ishlab.png"),
@@ -128,6 +129,8 @@ export function Tanishuv() {
 
   return (
     <Animated.View style={[styles.fon, { opacity: fon }]}>
+      {/* Bu ekran foni och — status bar yozuvlari mavzuga qarab */}
+      <StatusBar style={temaQorongi() ? "light" : "dark"} />
       <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
         <View style={styles.tepa}>
           <Text style={styles.qadamSon}>{i + 1} / {QADAMLAR.length}</Text>
@@ -251,7 +254,7 @@ export function Tanishuv() {
           )}
           <Pressable accessibilityRole="button" onPress={asosiy} style={({ pressed }) => [styles.btn, pressed && styles.bosildi]}>
             <Text style={styles.btnTxt}>{asosiyMatn}</Text>
-            <Ionicons name={oxirgi ? (ruxsat ? "checkmark" : "notifications-outline") : "arrow-forward"} size={18} color={C.onAccent} />
+            <Ionicons name={oxirgi ? (ruxsat ? "checkmark" : "notifications-outline") : "arrow-forward"} size={18} color={C.onSariq} />
           </Pressable>
         </View>
         {oxirgi && !ruxsat && (
@@ -302,8 +305,8 @@ const styles = temaStil(() => StyleSheet.create({
   otkazTxt:{ fontSize: T.sm, color: C.sub, fontWeight: "700" },
   markaz:  { flex: 1, justifyContent: "center" },
   kontent: { alignItems: "center" },
-  logoQuti:{ width: 104, height: 104, borderRadius: 32, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", marginBottom: S[6], borderWidth: 1, borderColor: C.accent + "33" },
-  logo:    { width: 72, height: 72 },
+  logoQuti:{ width: 104, height: 104, borderRadius: 32, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", marginBottom: S[6], borderWidth: 1, borderColor: C.border },
+  logo:    { width: 72, height: 72, tintColor: "#27491F" },
   icon:    { width: 92, height: 92, borderRadius: 30, backgroundColor: C.accent + "14", alignItems: "center", justifyContent: "center", marginBottom: S[5] },
   sarlavha:{ fontSize: T.xl, fontWeight: "800", color: C.text, textAlign: "center", letterSpacing: -0.5 },
   matn:    { fontSize: T.md, color: C.sub, textAlign: "center", lineHeight: 23, marginTop: S[3] },
@@ -320,7 +323,7 @@ const styles = temaStil(() => StyleSheet.create({
   bandMatn:{ fontSize: T.xs, color: C.sub, marginTop: 2, lineHeight: 17 },
   bolimlar:{ flexDirection: "row", gap: S[2], marginTop: S[5], alignSelf: "stretch" },
   bolim:   { flex: 1, alignItems: "center", backgroundColor: C.card, borderRadius: R.md, borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft, paddingVertical: S[3], paddingHorizontal: 4 },
-  bolimIkon:{ width: 38, height: 38, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  bolimIkon:{ width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   bolimRasm:{ width: 22, height: 22, tintColor: C.accent },
   bolimNom:{ fontSize: T.xs, fontWeight: "800", color: C.text, marginTop: 6 },
   bolimMatn:{ fontSize: 10, color: C.muted, textAlign: "center", marginTop: 2, lineHeight: 13 },
@@ -332,9 +335,9 @@ const styles = temaStil(() => StyleSheet.create({
   nuqtaOtgan:{ backgroundColor: C.accent + "66" },
   nuqtaFaol:{ width: 24, backgroundColor: C.accent },
   tugmalar:{ flexDirection: "row", gap: S[2] },
-  orqaga:  { width: 52, alignItems: "center", justifyContent: "center", borderRadius: R.md, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
-  btn:     { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: S[2], backgroundColor: C.accent, borderRadius: R.md, paddingVertical: 15 },
-  btnTxt:  { fontSize: T.md, fontWeight: "800", color: C.onAccent },
+  orqaga:  { width: 52, alignItems: "center", justifyContent: "center", borderRadius: R.pill, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
+  btn:     { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: S[2], backgroundColor: C.sariq, borderRadius: R.pill, paddingVertical: 15 },
+  btnTxt:  { fontSize: T.md, fontWeight: "800", color: C.onSariq },
   bosildi: { opacity: 0.85, transform: [{ scale: 0.98 }] },
   keyin:   { alignSelf: "center", paddingVertical: S[3], marginTop: S[1] },
   keyinTxt:{ fontSize: T.sm, color: C.sub, fontWeight: "700" },

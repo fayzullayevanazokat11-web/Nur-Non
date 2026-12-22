@@ -327,8 +327,9 @@ export default function Qop() {
   if (yakunlangan) {
     return (
       <SafeAreaView style={styles.safe} edges={["top"]}>
-        <ScrollBox contentContainerStyle={styles.scroll}>
-          <SahifaSarlavha eyebrow="KUNLIK HISOB" title="Kunlik qop hisobi" subtitle="Bugungi kun yakunlangan" image={require("../assets/icons/qop.png")} />
+        <ScrollBox contentContainerStyle={styles.scroll}
+          sarlavha={<SahifaSarlavha eyebrow="KUNLIK HISOB" title="Kunlik qop hisobi" subtitle="Bugungi kun yakunlangan" />}
+        >
           {yakunHisoboti ? <KunHisoboti h={yakunHisoboti} /> : (
             <Card><Text style={styles.rowLabel}>Bugungi hisobot topilmadi.</Text></Card>
           )}
@@ -339,8 +340,9 @@ export default function Qop() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll}>
-        <SahifaSarlavha eyebrow="KUNLIK HISOB" title="Kunlik qop hisobi" subtitle={`${stats.jamiQop} qop · ${stats.jamiNon} dona ishlab`} image={require("../assets/icons/qop.png")} />
+      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll}
+        sarlavha={<SahifaSarlavha eyebrow="KUNLIK HISOB" title="Kunlik qop hisobi" subtitle={`${stats.jamiQop} qop · ${stats.jamiNon} dona ishlab`} />}
+      >
 
         {/* Qadamlar: Qop → Sut → Rasm → Yakunlash (bosilsa — o'sha bo'limga) */}
         <View style={styles.qadamlar}>
@@ -576,7 +578,7 @@ const styles = temaStil(() => StyleSheet.create({
   qadamNomFaol:{ color: C.text },
   qadamChiziq:{ position: "absolute", top: 14, left: "50%", right: "-50%", height: 2, backgroundColor: C.borderSoft, marginLeft: 18, marginRight: 18 },
   qadamChiziqOk:{ backgroundColor: C.accent },
-  safe: { flex: 1, backgroundColor: C.bg },
+  safe: { flex: 1, backgroundColor: C.brand },
   scroll: { padding: S[5], paddingBottom: S[8] },
   flex1: { flex: 1 },
   card: { marginBottom: S[4] },
@@ -592,7 +594,7 @@ const styles = temaStil(() => StyleSheet.create({
   nonRow: { marginBottom: S[3], paddingBottom: S[3], borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.borderSoft },
   nonHead: { flexDirection: "row", alignItems: "center", gap: S[2], marginBottom: 6, flexWrap: "wrap" },
   nonNom: { fontSize: T.md, fontWeight: "700", color: C.text },
-  nonIkon: { width: 28, height: 28, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  nonIkon: { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   boshlangPill: { flexDirection: "row", alignItems: "center", paddingHorizontal: 8, paddingVertical: 2, borderRadius: R.pill, backgroundColor: C.accent + "14" },
   boshlangTxt: { fontSize: 11, color: C.accent, fontWeight: "700" },
   inputs: { flexDirection: "row", gap: S[2] },

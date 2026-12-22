@@ -88,8 +88,9 @@ export default function Xarajat() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <SahifaSarlavha eyebrow="QO'SHIMCHA XARAJATLAR" title="Kunlik xarajatlar" subtitle={`Bugun: ${formatSom(bugungiJami)} so'm · Jami: ${formatSom(jami7Kun)} so'm`} image={require("../assets/icons/xarajat.png")} />
+      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled"
+        sarlavha={<SahifaSarlavha eyebrow="KUNLIK XARAJATLAR" title="Bugun" qiymat={formatSom(bugungiJami)} birlik="so'm" subtitle={`Jami: ${formatSom(jami7Kun)} so'm`} />}
+      >
 
         {/* INLINE FORMA */}
         <YakunIzoh />
@@ -112,7 +113,7 @@ export default function Xarajat() {
           <TextInput value={forma.izoh} onChangeText={(v) => yangila("izoh", v)} placeholder="Masalan: Elektr, gaz, yo'l haqi, tamir..." placeholderTextColor={C.muted} multiline style={[styles.input, styles.inputMulti]} />
 
           <View style={styles.formActions}>
-            <Btn color={C.accent} onPress={saqla}>{tahrirId ? "Yangilash" : "Saqlash"}</Btn>
+            <Btn onPress={saqla}>{tahrirId ? "Yangilash" : "Saqlash"}</Btn>
             {tahrirId && <Btn secondary onPress={tozala}>Bekor</Btn>}
           </View>
         </Card>
@@ -127,7 +128,7 @@ export default function Xarajat() {
         {royxat.length === 0 ? (
           <BoshHolat icon="cash-outline" sarlavha="Hali xarajat yo'q" matn="Gaz, yo'l haqi, ta'mir kabi kunlik xarajatlarni yuqoridagi formadan yozing — sof foydadan ayriladi." />
         ) : (
-          <Guruh>{royxat.map((x) => (
+          <Guruh alohida>{royxat.map((x) => (
               <ExpandableCard
                 key={x.id}
                 ichki
@@ -162,7 +163,7 @@ export default function Xarajat() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
   bosh:     { fontSize: T.sm, color: C.muted },

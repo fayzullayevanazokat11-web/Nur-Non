@@ -5,7 +5,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { withLayoutContext } from "expo-router";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { View, Text, Image, Pressable, Animated, Easing, StyleSheet, Keyboard, PanResponder, LayoutAnimation, AppState, ScrollView, useWindowDimensions } from "react-native";
+import { View, Text, Pressable, Animated, Easing, StyleSheet, Keyboard, PanResponder, LayoutAnimation, AppState, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { C, temaStil, temaQorongi } from "../../src/theme";
 import { useTil } from "../../src/i18n/til";
@@ -13,7 +13,6 @@ import { ogir } from "../../src/i18n/translit";
 import { tabBosildi, PastkiJoy, TepaJoy } from "../../src/components/ScrollBox";
 import { BrandHeader } from "../../src/components/BrandHeader";
 import { SuzuvchiFon } from "../../src/components/SuzuvchiFon";
-import { XiraZona } from "../../src/components/XiraZona";
 import { MarkazMenyu } from "../../src/components/MarkazMenyu";
 import { useSafeAreaInsets as useInsets } from "react-native-safe-area-context";
 import { rezina, PRUJINA, PRUJINA_YUMSHOQ } from "../../src/logic/fizika";
@@ -29,17 +28,16 @@ const ICONS = {
   ombor: require("../../assets/tabicons/ombor.png"),
 };
 
-// Telegram uslubi: panel ekran chetlaridan ajralgan yumaloq "orol", tanlangan bo'lim
-// ikonka+yozuvni o'rab turgan yumaloq fon bilan belgilanadi (fon bo'lim kengligiga moslashadi).
-const ICHKI = 5; // panel ichki chegarasi
+// Panel ekran pastiga yopishgan, tepa burchaklari yumaloq; tanlangan bo'lim ikonka+yozuvni o'rab turgan
+// to'q yashil rangli yumaloq fon bilan belgilanadi.
+const ICHKI = 8; // panel ichki chegarasi
 const PARDA_KUCHI = 0.8; // menyu ochiqligida orqa fon qorayishi (C.overlay ustiga ko'paytiriladi)
 
 // Yuqori suzuvchi bar balandligini sahifalarga yetkazish uchun
 const TepaOlchovQoy = createContext(() => {});
 
-// Yuqori bar — pastki panel kabi kontent ustida suzadi (soya bilan): nonvoyxona nomi, joriy bo'lim
-// nomi va vaqt. Bosilsa menyu ochiladi; bo'lim almashganda yoki dasturdan chiqilganda yopiladi.
-function TepaPanel({ state, descriptors }) {
+// Yuqori bar — ekran tepasida, kontent ustida doim turadi: nonvoyxona nomi, sana va vaqt. Bosilsa menyu ochiladi; bo'lim almashganda yoki dasturdan chiqilganda yopiladi.
+function TepaPanel({ state }) {
   const insets = useSafeAreaInsets();
   const olchovQoy = useContext(TepaOlchovQoy);
   const { height: ekranH } = useWindowDimensions();
@@ -60,18 +58,14 @@ function TepaPanel({ state, descriptors }) {
   useEffect(() => {
     Animated.timing(parda, { toValue: menu ? PARDA_KUCHI : 0, duration: menu ? 220 : 160, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
   }, [menu, parda]);
-  const route = state.routes[state.index];
-  const sahifa = descriptors[route.key]?.options?.title;
   return (
     <>
-    {/* Bar ortidagi xira zona — tagidan o'tayotgan kontent fonga singib ketadi */}
-    <XiraZona joy="tepa" qattiq={insets.top + 8 + barH} otish={32} />
     <Animated.View pointerEvents={menu ? "auto" : "none"} style={[StyleSheet.absoluteFill, styles.parda, { opacity: parda }]}>
       <Pressable testID="menyu-parda" accessibilityRole="button" accessibilityLabel="Menyuni yopish" accessibilityElementsHidden={!menu} importantForAccessibility={menu ? "auto" : "no-hide-descendants"} sezgiTuri={false} onPress={() => setMenu(false)} style={StyleSheet.absoluteFill} />
     </Animated.View>
-    <View pointerEvents="box-none" style={[styles.tepaTashqi, { top: insets.top + 8 }]}>
-      <View onLayout={(e) => { olchovQoy(e.nativeEvent.layout.height); setBarH(e.nativeEvent.layout.height); }}>
-        <BrandHeader onLogo={almash} menuOchiq={menu} sahifa={sahifa} suzuvchi />
+    <View pointerEvents="box-none" style={styles.tepaTashqi}>
+      <View onLayout={(e) => { const h = e.nativeEvent.layout.height - insets.top; olchovQoy(h); setBarH(h); }}>
+        <BrandHeader onLogo={almash} menuOchiq={menu} tepa={insets.top} />
       </View>
       {menu && (
         // Menyu ham suzadi; ekranga sig'masa — ichida scroll (pastki panelgacha)
@@ -97,7 +91,6 @@ function TepaPanel({ state, descriptors }) {
 function PastkiPanel({ state, descriptors, navigation }) {
   const insets = useSafeAreaInsets();
   const [kenglik, setKenglik] = useState(0);
-  const [pastH, setPastH] = useState(0); // pastki panel (pastki bo'shliq bilan) balandligi — xira zona uchun
   // Klaviatura ochiq bo'lsa panel yashirinadi — formalarga ko'proq joy qoladi
   const [klaviatura, setKlaviatura] = useState(false);
   useEffect(() => {
@@ -195,11 +188,9 @@ function PastkiPanel({ state, descriptors, navigation }) {
 
   return (
     <>
-    {!klaviatura && <XiraZona joy="past" qattiq={pastH} otish={32} />}
     {!klaviatura && (
-    <View pointerEvents="box-none" onLayout={(e) => setPastH(e.nativeEvent.layout.height)} style={[styles.tashqi, { paddingBottom: 8 + insets.bottom }]}>
+    <View style={[styles.tashqi, { paddingBottom: insets.bottom }]}>
     <View ref={barRef} style={styles.bar} onLayout={(e) => { setKenglik(e.nativeEvent.layout.width); olchash(); }} {...surish.panHandlers}>
-      <SuzuvchiFon rang={C.card + (temaQorongi() ? "C8" : "B3")} radius={36} />
       {kenglik > 0 && (
         <Animated.View pointerEvents="none" style={[styles.pillQuti, { transform: [{ translateX: pillX }] }]}>
           <Animated.View testID="tab-indikator" style={[styles.pill, { width: pillW }]} />
@@ -212,6 +203,9 @@ function PastkiPanel({ state, descriptors, navigation }) {
         const faollik = soni > 1
           ? idx.interpolate({ inputRange: kirishlar, outputRange: kirishlar.map((j) => (j === i ? 1 : 0)), extrapolate: "clamp" })
           : 1;
+        const oddiy = soni > 1
+          ? idx.interpolate({ inputRange: kirishlar, outputRange: kirishlar.map((j) => (j === i ? 0 : 1)), extrapolate: "clamp" })
+          : 0;
         const onPress = () => {
           const ev = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
           if (!tanlangan && !ev.defaultPrevented) {
@@ -234,14 +228,18 @@ function PastkiPanel({ state, descriptors, navigation }) {
             style={styles.item}
           >
             <View style={styles.iconBox}>
-              <Image source={ICONS[route.name]} style={[styles.icon, { tintColor: C.muted }]} resizeMode="contain" />
+              <Animated.Image source={ICONS[route.name]} style={[styles.icon, { tintColor: C.muted, opacity: oddiy }]} resizeMode="contain" />
               <Animated.Image
                 source={ICONS[route.name]}
-                style={[styles.icon, styles.iconUst, { tintColor: C.accent, opacity: faollik }]}
+                style={[styles.icon, styles.iconUst, { tintColor: C.onBrand, opacity: faollik }]}
                 resizeMode="contain"
               />
             </View>
-            <Text numberOfLines={1} style={[styles.label, { color: tanlangan ? C.accent : C.muted }]}>{nom}</Text>
+            {/* Yozuv ham indikator bilan birga silliq oqaradi (ikki qatlam — native driver) */}
+            <View style={styles.labelQuti}>
+              <Animated.View style={{ opacity: oddiy }}><Text numberOfLines={1} style={[styles.label, { color: C.muted }]}>{nom}</Text></Animated.View>
+              <Animated.View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.labelUst, { opacity: faollik }]}><Text numberOfLines={1} style={[styles.label, { color: C.onBrand }]}>{nom}</Text></Animated.View>
+            </View>
           </Pressable>
         );
       })}
@@ -249,7 +247,7 @@ function PastkiPanel({ state, descriptors, navigation }) {
     </View>
     )}
     {/* Pastki paneldan keyin chiziladi — menyu ochilganda parda pastki panelni ham qoraytiradi */}
-    <TepaPanel state={state} descriptors={descriptors} />
+    <TepaPanel state={state} />
     </>
   );
 }
@@ -262,8 +260,8 @@ export default function TabsLayout() {
   const [tepaH, setTepaH] = useState(0);
   return (
     <TepaOlchovQoy.Provider value={(h) => setTepaH((p) => (Math.abs(p - h) > 0.5 ? h : p))}>
-    <TepaJoy.Provider value={tepaH ? tepaH + 20 : 0 /* + xira zona yumshoq qismi */}>
-    <PastkiJoy.Provider value={104 + insets.bottom /* + xira zona yumshoq qismi */}>
+    <TepaJoy.Provider value={tepaH || 0}>
+    <PastkiJoy.Provider value={72 + insets.bottom}>
     <SwipeTabs
       tabBarPosition="bottom"
       tabBar={(props) => <PastkiPanel {...props} />}
@@ -281,22 +279,23 @@ export default function TabsLayout() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  // Panel kontent ustida suzadi: orqasida fon yo'q, kartalar uning ostidan ko'rinib turadi
-  tepaTashqi:{ position: "absolute", left: 20, right: 20 },
+  tepaTashqi:{ position: "absolute", left: 0, right: 0, top: 0 },
   parda:   { backgroundColor: C.overlay },
-  // Soya (elevation) yo'q — barlar kabi orqa fon xiralashadi; chegarani ingichka chiziq beradi
-  tepaMenyu:{ marginTop: 10, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, overflow: "hidden" },
-  tepaMenyuScroll:{ borderRadius: 22, overflow: "hidden" },
-  tashqi:  { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 12 },
-  bar:     {
-    // Soya yo'q — fon SuzuvchiFon (ortidagi kontent xiralashadi)
-    flexDirection: "row", borderRadius: 36, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, padding: ICHKI,
+  // Soya (elevation) yo'q; chegarani ingichka chiziq beradi
+  tepaMenyu:{ marginTop: 10, marginHorizontal: 16, borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, overflow: "hidden" },
+  tepaMenyuScroll:{ borderRadius: 24, overflow: "hidden" },
+  tashqi:  {
+    position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: C.bar,
+    borderTopLeftRadius: 28, borderTopRightRadius: 28, borderWidth: 1, borderBottomWidth: 0, borderColor: C.borderSoft,
   },
+  bar:     { flexDirection: "row", padding: ICHKI, paddingHorizontal: 12 },
   pillQuti:{ position: "absolute", top: ICHKI, bottom: ICHKI, left: 0 },
-  pill:    { flex: 1, borderRadius: 30, backgroundColor: C.accent + "1C" },
-  item:    { flexGrow: 1, flexShrink: 1, flexBasis: "auto", alignItems: "center", paddingTop: 7, paddingBottom: 6, paddingHorizontal: 4 },
-  iconBox: { width: 26, height: 26 },
-  icon:    { width: 26, height: 26 },
+  pill:    { flex: 1, borderRadius: 22, backgroundColor: C.brand },
+  item:    { flexGrow: 1, flexShrink: 1, flexBasis: "auto", alignItems: "center", paddingTop: 7, paddingBottom: 7, paddingHorizontal: 4 },
+  iconBox: { width: 24, height: 24 },
+  icon:    { width: 24, height: 24 },
   iconUst: { position: "absolute", top: 0, left: 0 },
-  label:   { fontSize: 12, fontWeight: "700", letterSpacing: 0.2, marginTop: 4 },
+  labelQuti:{ marginTop: 3 },
+  labelUst:{ ...StyleSheet.absoluteFillObject },
+  label:   { fontSize: 12, fontWeight: "600", textAlign: "center" },
 }));

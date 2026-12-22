@@ -109,7 +109,7 @@ export function TestMaydoni({ onYop }) {
 const styles = temaStil(() => StyleSheet.create({
   wrap:      { paddingVertical: S[3], paddingHorizontal: S[4] },
   bosh:      { flexDirection: "row", alignItems: "center", gap: S[3] },
-  icon:      { width: 40, height: 40, borderRadius: R.md, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  icon:      { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   iconTest:  { backgroundColor: C.accent },
   flex1:     { flex: 1 },
   label:     { fontSize: T.md, fontWeight: "800", color: C.text },

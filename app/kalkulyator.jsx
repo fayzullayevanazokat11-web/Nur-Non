@@ -73,7 +73,7 @@ export default function Kalkulyator() {
       </View>
       {hisob.dona > 0 && (
         <Pressable accessibilityRole="button" accessibilityLabel="Hisobni tozalash" onPress={tozala} hitSlop={8} style={({ pressed }) => [styles.tozala, pressed && styles.bosildi]}>
-          <Ionicons name="refresh" size={16} color={C.onAccent} />
+          <Ionicons name="refresh" size={16} color={C.onBrand} />
           <Text style={styles.tozalaTxt}>Tozalash</Text>
         </Pressable>
       )}
@@ -82,8 +82,9 @@ export default function Kalkulyator() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll} onScroll={(e) => setYopishgan(e.nativeEvent.contentOffset.y > jamiY - tepaJoy)}>
-        <SahifaSarlavha eyebrow="TEZ HISOB" title="Non kalkulyatori" image={require("../assets/tabicons/kalkulyator.png")} />
+      <ScrollBox contentContainerStyle={styles.scroll} onScroll={(_, y) => setYopishgan(y > jamiY - tepaJoy)}
+        sarlavha={<SahifaSarlavha eyebrow="TEZ HISOB" title="Non kalkulyatori" />}
+      >
         {/* Umumiy narx — scroll qilinganda tepada yopishib turadi */}
         <View style={styles.tepa} onLayout={(e) => setJamiY(e.nativeEvent.layout.y)}>
           {jamiPanel(false)}
@@ -102,7 +103,7 @@ export default function Kalkulyator() {
                 <Pressable accessibilityLabel={`${n.nom}: qator`} onPress={() => ochYop(n.id)} style={styles.qator}>
                   <View style={styles.ikon}><NonIkon non={n} size={20} color={C.accent} /></View>
                   <View style={styles.flex1}>
-                    <Text style={styles.nom} numberOfLines={1}>{n.nom}</Text>
+                    <Text style={styles.nom} numberOfLines={2}>{n.nom}</Text>
                     <Text style={styles.narx}>{formatSom(n.narx)} so'm{k > 0 ? `  ·  ${formatSom(k * (parseFloat(n.narx) || 0))}` : ""}</Text>
                   </View>
                   <Pressable accessibilityRole="button" accessibilityLabel={`${n.nom}: soni`} accessibilityState={{ expanded: faol }} onPress={() => ochYop(n.id)} style={[styles.input, k > 0 && styles.inputFaol, faol && styles.inputOchiq]}>
@@ -135,8 +136,8 @@ export default function Kalkulyator() {
           <View style={styles.amallar}>
             <Text style={styles.amalNom}>Hisobni yozib qo'yish</Text>
             <View style={styles.amalQator}>
-              <View style={styles.flex1}><Btn icon="receipt-outline" onPress={() => otkaz("qarz")} sezgiTuri="otish">Qarzga</Btn></View>
-              <View style={styles.flex1}><Btn secondary icon="storefront-outline" onPress={() => otkaz("optom")} sezgiTuri="otish">Optomga</Btn></View>
+              <View style={styles.flex1}><Btn ixcham icon="receipt-outline" onPress={() => otkaz("qarz")} sezgiTuri="otish">Qarzga</Btn></View>
+              <View style={styles.flex1}><Btn ixcham secondary icon="storefront-outline" onPress={() => otkaz("optom")} sezgiTuri="otish">Optomga</Btn></View>
             </View>
           </View>
         )}
@@ -147,22 +148,22 @@ export default function Kalkulyator() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   flex1:    { flex: 1 },
   tepa:     { paddingTop: S[2], paddingBottom: S[3], backgroundColor: C.bg },
   yopishgan:{ position: "absolute", left: 0, right: 0, paddingHorizontal: S[5], paddingTop: S[2], paddingBottom: S[2], backgroundColor: C.bg },
-  jami:     { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.accent, borderRadius: R.lg, paddingVertical: S[4], paddingHorizontal: S[5] },
-  jamiNom:  { fontSize: 10, fontWeight: "800", letterSpacing: 1, color: C.onAccentSub },
-  jamiQiymat:{ fontSize: 30, fontWeight: "800", color: C.onAccent, letterSpacing: -0.5, marginTop: 2 },
-  jamiDona: { fontSize: T.xs, fontWeight: "700", color: C.onAccentSub, marginTop: 2 },
+  jami:     { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.brand, borderRadius: R.lg, paddingVertical: S[4], paddingHorizontal: S[5] },
+  jamiNom:  { fontSize: 10, fontWeight: "800", letterSpacing: 1, color: C.onBrandSub },
+  jamiQiymat:{ fontSize: 30, fontWeight: "800", color: C.onBrand, letterSpacing: -0.5, marginTop: 2 },
+  jamiDona: { fontSize: T.xs, fontWeight: "700", color: C.onBrandSub, marginTop: 2 },
   tozala:   { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 8, paddingHorizontal: 12, borderRadius: R.pill, backgroundColor: "rgba(255,255,255,0.18)" },
-  tozalaTxt:{ fontSize: T.xs, fontWeight: "800", color: C.onAccent },
+  tozalaTxt:{ fontSize: T.xs, fontWeight: "800", color: C.onBrand },
   scroll:   { padding: S[5], paddingTop: S[3], paddingBottom: S[8] },
   bosh:     { fontSize: T.sm, color: C.muted },
   royxat:   { paddingVertical: S[2], paddingHorizontal: S[4] },
   qator:    { flexDirection: "row", alignItems: "center", gap: S[2], paddingVertical: S[3] },
   chiziq:   { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },
-  ikon:     { width: 36, height: 36, borderRadius: R.sm, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  ikon:     { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   nom:      { fontSize: T.sm, fontWeight: "800", color: C.text },
   narx:     { fontSize: 11, color: C.muted, marginTop: 2, fontWeight: "600" },
   qadam:    { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },

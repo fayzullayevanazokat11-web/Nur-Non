@@ -272,7 +272,7 @@ const styles = temaStil(() => StyleSheet.create({
   unitTxt:    { fontSize: T.md, fontWeight: "700", color: C.sub },
   unitTxtActive: { color: C.onAccent },
   ikonlar:    { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  ikonBtn:    { width: 42, height: 42, borderRadius: R.sm, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.borderSoft, backgroundColor: C.surface },
+  ikonBtn:    { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.borderSoft, backgroundColor: C.surface },
   ikonBtnActive:{ backgroundColor: C.accent, borderColor: C.accent },
   natija:     { flexDirection: "row", alignItems: "center", gap: 6, marginTop: S[3], backgroundColor: C.accent + "12", borderRadius: R.sm, paddingVertical: S[2], paddingHorizontal: S[3] },
   natijaTxt:  { fontSize: T.sm, color: C.text },

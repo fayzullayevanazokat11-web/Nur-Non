@@ -143,8 +143,9 @@ export default function Xodimlar() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <ScreenHeader eyebrow="Jamoa" title="Xodimlar" image={require("../../assets/tabicons/xodimlar.png")} />
+      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled"
+        sarlavha={<ScreenHeader eyebrow="Jamoa" title="Xodimlar" subtitle={`${aktiv.length} nafar ishlayapti`} />}
+      >
 
         <KorsatkichQatori
           items={[
@@ -404,7 +405,7 @@ function KartaWrap({ w, ochTahrir, ochir, haydash, tatildanQaytar, qaytarish, ta
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:      { flex: 1, backgroundColor: C.bg },
+  safe:      { flex: 1, backgroundColor: C.brand },
   scroll:    { padding: S[5], paddingBottom: S[8] },
   statsRow:  { flexDirection: "row", gap: S[2], marginBottom: S[4] },
   statTile:  { flex: 1, paddingVertical: S[3], paddingHorizontal: S[3] },

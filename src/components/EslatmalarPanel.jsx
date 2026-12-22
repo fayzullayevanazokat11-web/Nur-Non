@@ -83,7 +83,7 @@ const styles = temaStil(() => StyleSheet.create({
   row:      { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[3], paddingHorizontal: S[4] },
   rowBorder:{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },
   pressed:  { opacity: 0.7 },
-  icon:     { width: 34, height: 34, borderRadius: R.sm, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  icon:     { width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   flex1:    { flex: 1 },
   matn:     { fontSize: T.sm, fontWeight: "800", color: C.text },
   izoh:     { fontSize: T.xs, color: C.sub, marginTop: 2 },

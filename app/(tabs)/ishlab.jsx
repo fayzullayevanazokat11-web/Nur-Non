@@ -227,8 +227,9 @@ export default function IshlabChiqarish() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <ScreenHeader eyebrow="Assortiment" title="Ishlab chiqarish" subtitle={`${nonlar.length} xil non · ${aktivIshchi} aktiv xodim`} image={require("../../assets/tabicons/ishlab.png")} />
+      <ScrollBox ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled"
+        sarlavha={<ScreenHeader eyebrow="Assortiment" title="Ishlab chiqarish" subtitle={`${nonlar.length} xil non · ${aktivIshchi} aktiv xodim`} />}
+      >
 
         <View style={styles.segment}>
           <Pressable style={[styles.seg, tab === "assortiment" && styles.segActive]} onPress={() => tabTanla("assortiment")}>
@@ -348,7 +349,7 @@ export default function IshlabChiqarish() {
                           <NonIkon non={non} size={28} color={oz ? C.accent : C.sub} />
                         </View>
                         <View style={styles.flex1}>
-                          <Text style={styles.nonNom} numberOfLines={1}>{non.nom}</Text>
+                          <Text style={styles.nonNom} numberOfLines={2}>{non.nom}</Text>
                           <View style={styles.nonMeta}>
                             <View style={[styles.chip, oz ? styles.chipOz : styles.chipTashqi]}>
                               <Text style={[styles.chipTxt, { color: oz ? C.accent : C.sub }]}>{oz ? "O'zimizniki" : "Tashqaridan"}</Text>
@@ -423,11 +424,11 @@ function Row({ label, value, valueColor = C.text, bold = false, last = false }) 
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:      { flex: 1, backgroundColor: C.bg },
+  safe:      { flex: 1, backgroundColor: C.brand },
   scroll:    { padding: S[5], paddingBottom: S[8] },
   gap14:     { height: S[4] },
   segment:   { flexDirection: "row", gap: S[1], backgroundColor: C.panel, borderRadius: R.lg, padding: 5 },
-  seg:       { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 12, borderRadius: R.md },
+  seg:       { flexGrow: 1, flexShrink: 1, flexBasis: "auto", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, paddingVertical: 12, paddingHorizontal: 6, borderRadius: R.md },
   segActive: { backgroundColor: C.accent },
   segTxt:    { fontSize: T.sm, fontWeight: "700", color: C.sub },
   segTxtActive: { color: C.onAccent },
@@ -472,7 +473,7 @@ const styles = temaStil(() => StyleSheet.create({
   flex1:     { flex: 1 },
   // Non kartasi sarlavhasi — ikonka, nom, belgi, narx va dona foydasi
   nonBosh:   { flexDirection: "row", alignItems: "center", gap: S[3] },
-  nonIkon:   { width: 46, height: 46, borderRadius: R.md, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "16", borderWidth: 1, borderColor: C.accent + "26" },
+  nonIkon:   { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "16", borderWidth: 1, borderColor: C.accent + "26" },
   nonIkonTashqi: { backgroundColor: C.panel, borderColor: C.borderSoft },
   nonNom:    { fontSize: T.md + 1, fontWeight: "800", color: C.text, letterSpacing: -0.2 },
   nonMeta:   { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4, flexWrap: "wrap" },

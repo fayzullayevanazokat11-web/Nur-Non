@@ -4,7 +4,7 @@
 //   • Tarixdagilar — o'chirilgan narsalar (7 kun), qaytarish mumkin
 //   • PDFlar arxivi — kunlik hisobot PDF'lari (30 kun)
 //   • Yozuv — Lotin / Кирилл (butun ilova matni darhol o'zgaradi)
-//   • Dizayn — mavzu tanlovi (Non — yorug', Tun — qorong'i, Avto — telefon sozlamasiga qarab)
+//   • Dizayn — mavzu tanlovi (Atlas — yorug', Tun — qorong'i, Avto — telefon sozlamasiga qarab)
 // Menyu FAQAT logotip bosilganda ochiladi; boshqa bo'limga o'tilganda, dasturdan
 // chiqilganda yoki dizayn almashganda yopiladi.
 import { PRUJINA, PRUJINA_YUMSHOQ } from "../logic/fizika";
@@ -205,11 +205,12 @@ export function MarkazMenyu({ onYop }) {
               style={({ pressed }) => [styles.tema, pressed && styles.temaPressed]}
             >
               <View style={[styles.namuna, { backgroundColor: t.ranglar.card, borderColor: tanlangan ? C.accent : C.border }, tanlangan && styles.namunaTanlangan]}>
-                {/* Avto — yarmi Non, yarmi Tun */}
+                {/* Avto — yarmi Atlas, yarmi Tun */}
                 {t.avto && <View style={[styles.avtoYarim, { backgroundColor: TEMALAR.tun.ranglar.card }]} />}
-                <View style={[styles.namunaBar, { backgroundColor: t.ranglar.accent }]} />
+                <View style={[styles.namunaBar, { backgroundColor: t.ranglar.brand }]} />
                 <View style={styles.namunaQator}>
-                  <View style={[styles.namunaNuqta, { backgroundColor: t.ranglar.text }]} />
+                  <View style={[styles.namunaNuqta, { backgroundColor: t.ranglar.sariq }]} />
+                  <View style={[styles.namunaNuqta, { backgroundColor: t.ranglar.accent }]} />
                   <View style={[styles.namunaChiziq, { backgroundColor: t.ranglar.muted }]} />
                 </View>
                 {tanlangan && (
@@ -249,7 +250,7 @@ const styles = temaStil(() => StyleSheet.create({
   wrap:      { overflow: "hidden" },
   row:       { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[3], paddingHorizontal: S[4] },
   rowPressed:{ opacity: 0.75 },
-  icon:      { width: 40, height: 40, borderRadius: R.md, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  icon:      { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
   flex1:     { flex: 1 },
   label:     { fontSize: T.md, fontWeight: "800", color: C.text },
   sub:       { fontSize: T.xs, color: C.sub, marginTop: 2 },

@@ -7,6 +7,7 @@
 import { kalit, tikMs, getTezlik } from "../store/rejim";
 import { useEffect, useRef, useState } from "react";
 import { View, Text, Pressable, Animated, Easing, StyleSheet, AppState, BackHandler } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { markazga, markazdan } from "../logic/yol";
@@ -18,7 +19,7 @@ import { sanaChiroyli } from "../logic/davr";
 import { ixcham as ixchamSon } from "./Statistika";
 import { kunXulosasi, ertalabSalomi } from "../logic/kunGaplari";
 import { sezgi } from "../logic/sezgi";
-import { C, T, S, R, temaStil } from "../theme";
+import { C, T, S, R, temaStil, temaQorongi } from "../theme";
 
 const KALIT = "nurnon:kunOtishi";
 const ikki = (n) => String(n).padStart(2, "0");
@@ -145,6 +146,8 @@ export function KunOtishi() {
 
   return (
     <Animated.View testID="kun-otishi" style={[styles.fon, { opacity: a }]} needsOffscreenAlphaCompositing>
+      {/* Bu ekran foni och — status bar yozuvlari mavzuga qarab */}
+      <StatusBar style={temaQorongi() ? "light" : "dark"} />
       <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
         <View style={styles.markaz}>
           <Animated.View style={[styles.kontent, kirish]}>
@@ -182,7 +185,7 @@ export function KunOtishi() {
         <Animated.View style={[styles.tugmalar, { transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }]}>
           {tekshiruvKerak && (
             <Pressable accessibilityRole="button" onPress={kunniBoshla} sezgiTuri="otish" style={({ pressed }) => [styles.btn, pressed && styles.bosildi]}>
-              <Ionicons name="sunny-outline" size={18} color={C.onAccent} />
+              <Ionicons name="sunny-outline" size={18} color={C.onSariq} />
               <Text style={styles.btnTxt}>Kunni boshlash</Text>
             </Pressable>
           )}
@@ -192,7 +195,7 @@ export function KunOtishi() {
             sezgiTuri="otish"
             style={({ pressed }) => [tekshiruvKerak ? styles.btn2 : styles.btn, pressed && styles.bosildi]}
           >
-            <Ionicons name="home-outline" size={18} color={tekshiruvKerak ? C.accent : C.onAccent} />
+            <Ionicons name="home-outline" size={18} color={tekshiruvKerak ? C.accent : C.onSariq} />
             <Text style={tekshiruvKerak ? styles.btn2Txt : styles.btnTxt}>Markazga qaytish</Text>
           </Pressable>
           {ekran.tur === "xulosa" && ekran.xulosa.h && (
@@ -253,9 +256,9 @@ const styles = temaStil(() => StyleSheet.create({
   kechaSarlavha:{ fontSize: T.md, fontWeight: "800", color: C.text, marginTop: S[2] },
   kechaMatn:{ fontSize: T.sm, color: C.sub, marginTop: 4, lineHeight: 19 },
   tugmalar: { gap: S[2] },
-  btn:      { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: S[2], backgroundColor: C.accent, borderRadius: R.md, paddingVertical: 15 },
-  btnTxt:   { fontSize: T.md, fontWeight: "800", color: C.onAccent },
-  btn2:     { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: S[2], borderRadius: R.md, paddingVertical: 14, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
+  btn:      { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: S[2], backgroundColor: C.sariq, borderRadius: R.pill, paddingVertical: 15 },
+  btnTxt:   { fontSize: T.md, fontWeight: "800", color: C.onSariq },
+  btn2:     { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: S[2], borderRadius: R.pill, paddingVertical: 14, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   btn2Txt:  { fontSize: T.md, fontWeight: "800", color: C.accent },
   bosildi:  { opacity: 0.85, transform: [{ scale: 0.98 }] },
   link:     { alignSelf: "center", paddingVertical: S[2] },

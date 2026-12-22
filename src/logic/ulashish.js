@@ -18,27 +18,27 @@ const son = (x) => parseFloat(x) || 0;
 const USLUB = `
   @page { size: A4; margin: 10mm; }
   * { box-sizing: border-box; }
-  body { font-family: -apple-system, Roboto, "Segoe UI", Arial, sans-serif; color: #3A2412; margin: 0; padding: 8px; background: #fff; }
+  body { font-family: -apple-system, Roboto, "Segoe UI", Arial, sans-serif; color: #1D1E14; margin: 0; padding: 8px; background: #fff; }
   /* Qop rasmlari — har biri alohida sahifada, sahifani to'ldiradi (A4: 277mm balandlik, 190mm en) */
   .rasmSahifa { page-break-before: always; break-before: page; height: 272mm; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
   .rasmSahifa img { width: 100%; height: 262mm; object-fit: contain; }
-  .rasmSahifa .rt { font-size: 11px; color: #86643F; font-weight: 700; margin-top: 6px; text-align: center; }
-  .bosh { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #A05F27; padding-bottom: 12px; margin-bottom: 18px; }
-  .brend { font-size: 22px; font-weight: 800; color: #A05F27; }
-  .akk { font-size: 13px; color: #86643F; margin-top: 2px; }
-  .sana { font-size: 13px; color: #86643F; text-align: right; }
+  .rasmSahifa .rt { font-size: 11px; color: #57563F; font-weight: 700; margin-top: 6px; text-align: center; }
+  .bosh { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #27491F; padding-bottom: 12px; margin-bottom: 18px; }
+  .brend { font-size: 22px; font-weight: 800; color: #27491F; }
+  .akk { font-size: 13px; color: #57563F; margin-top: 2px; }
+  .sana { font-size: 13px; color: #57563F; text-align: right; }
   h1 { font-size: 18px; margin: 0 0 4px; }
   .katta { display: flex; gap: 10px; margin: 14px 0 18px; }
-  .plitka { flex: 1; background: #FCF4E4; border: 1px solid #F3E5CB; border-radius: 12px; padding: 10px 12px; }
-  .plitka .l { font-size: 11px; color: #86643F; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .plitka { flex: 1; background: #FAF7EE; border: 1px solid #EDE7D6; border-radius: 12px; padding: 10px 12px; }
+  .plitka .l { font-size: 11px; color: #57563F; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
   .plitka .v { font-size: 18px; font-weight: 800; margin-top: 3px; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
-  th { text-align: left; font-size: 11px; color: #86643F; text-transform: uppercase; letter-spacing: .5px; padding: 6px 4px; border-bottom: 1px solid #EBD5AE; }
-  td { padding: 7px 4px; border-bottom: 1px solid #F7ECDA; }
+  th { text-align: left; font-size: 11px; color: #57563F; text-transform: uppercase; letter-spacing: .5px; padding: 6px 4px; border-bottom: 1px solid #E1D9C2; }
+  td { padding: 7px 4px; border-bottom: 1px solid #EDE7D6; }
   td.r, th.r { text-align: right; }
-  .jami td { font-weight: 800; border-bottom: none; border-top: 2px solid #EBD5AE; }
-  .bolim { font-size: 12px; font-weight: 800; color: #86643F; letter-spacing: 1px; margin: 18px 0 6px; text-transform: uppercase; }
-  .izoh { font-size: 11px; color: #B0916A; margin-top: 18px; }
+  .jami td { font-weight: 800; border-bottom: none; border-top: 2px solid #E1D9C2; }
+  .bolim { font-size: 12px; font-weight: 800; color: #57563F; letter-spacing: 1px; margin: 18px 0 6px; text-transform: uppercase; }
+  .izoh { font-size: 11px; color: #6C6952; margin-top: 18px; }
 `;
 
 function sahifa({ sarlavha, davr, akkaunt, ichi, oxiri = "" }) {

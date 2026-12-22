@@ -1,6 +1,6 @@
-// Xodim avatari — bosh harflar (initials) tinti doirada.
+// Ism avatari — bosh harflar rangli doirada; rang ismga bog'liq (bitta odamda doim bir xil).
 import { View, Text, StyleSheet } from "react-native";
-import { C, R, temaStil } from "../theme";
+import { doira, temaStil } from "../theme";
 
 function initials(name = "") {
   const parts = String(name).trim().split(/\s+/).filter(Boolean);
@@ -9,15 +9,19 @@ function initials(name = "") {
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
+const TURLAR = ["bugdoy", "yashil", "sariq", "och"];
+const turi = (n = "") => TURLAR[[...String(n)].reduce((s, c) => s + c.charCodeAt(0), 0) % TURLAR.length];
+
 export function Avatar({ name, size = 44 }) {
+  const [fon, rang] = doira(turi(name));
   return (
-    <View style={[styles.wrap, { width: size, height: size, borderRadius: R.md }]}>
-      <Text style={styles.txt}>{initials(name)}</Text>
+    <View style={[styles.wrap, { width: size, height: size, borderRadius: size / 2, backgroundColor: fon }]}>
+      <Text style={[styles.txt, { color: rang, fontSize: size > 42 ? 16 : 14 }]}>{initials(name)}</Text>
     </View>
   );
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  wrap: { backgroundColor: C.accent + "16", alignItems: "center", justifyContent: "center" },
-  txt:  { color: C.accent, fontWeight: "800", fontSize: 16, letterSpacing: 0.3 },
+  wrap: { alignItems: "center", justifyContent: "center" },
+  txt:  { fontWeight: "800", letterSpacing: 0.3 },
 }));

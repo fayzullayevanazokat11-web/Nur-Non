@@ -83,8 +83,9 @@ export default function Optom() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
-      <ScrollBox contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <SahifaSarlavha eyebrow="OPTOM SAVDOLAR" title="Ulgurji savdo" subtitle={`${formatSom(optom.summa)} so'm · ${optom.soni} ta`} image={require("../assets/icons/optom.png")} />
+      <ScrollBox contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled"
+        sarlavha={<SahifaSarlavha eyebrow="OPTOM SAVDOLAR" title="Ulgurji savdo" qiymat={formatSom(optom.summa)} birlik="so'm" subtitle={`${optom.soni} ta savdo`} />}
+      >
 
         {/* INLINE FORMA */}
         <YakunIzoh />
@@ -107,7 +108,7 @@ export default function Optom() {
           {(nonlar || []).map((n) => (
             <View key={n.id} style={styles.savatRow}>
               <NonIkon non={n} size={16} color={C.sub} />
-              <Text style={styles.savatNom} numberOfLines={1}>{n.nom}</Text>
+              <Text style={styles.savatNom} numberOfLines={2}>{n.nom}</Text>
               <Text style={styles.savatNarx}>{formatSom(n.narx)}</Text>
               <TextInput value={forma.savat[n.id] ?? ""} onChangeText={(v) => yangilaSavat(n.id, v)} placeholder="0" placeholderTextColor={C.muted} keyboardType="numeric" style={styles.savatInput} />
             </View>
@@ -132,7 +133,7 @@ export default function Optom() {
           )}
 
           <View style={styles.formActions}>
-            <Btn color={C.accent} onPress={saqla}>Saqlash</Btn>
+            <Btn onPress={saqla}>Saqlash</Btn>
           </View>
         </Card>
 
@@ -146,7 +147,7 @@ export default function Optom() {
         {(optomlar || []).length === 0 ? (
           <BoshHolat icon="storefront-outline" sarlavha="Hali optom savdo yo'q" matn="Do'kon yoki ulgurji xaridorga non bersangiz — yuqoridagi formadan yozing." />
         ) : (
-          <Guruh>{[...optomlar].reverse().map((o) => (
+          <Guruh alohida>{[...optomlar].reverse().map((o) => (
               <ExpandableCard
                 key={o.id}
                 ichki
@@ -181,7 +182,7 @@ export default function Optom() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  safe:     { flex: 1, backgroundColor: C.bg },
+  safe:     { flex: 1, backgroundColor: C.brand },
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
   bosh:     { fontSize: T.sm, color: C.muted },
@@ -195,7 +196,7 @@ const styles = temaStil(() => StyleSheet.create({
   hint:     { fontSize: 11, color: C.muted, marginTop: 5, fontStyle: "italic" },
   savatRow: { flexDirection: "row", alignItems: "center", gap: S[2], marginBottom: S[2] },
   savatNom: { flex: 1, fontSize: T.sm, color: C.text },
-  savatNarx:{ fontSize: T.xs, color: C.muted, width: 70, textAlign: "right" },
+  savatNarx:{ fontSize: T.xs, color: C.muted, width: 52, textAlign: "right" },
   savatInput:{ width: 70, borderWidth: 1, borderColor: C.border, borderRadius: R.sm, paddingVertical: 8, paddingHorizontal: 10, fontSize: T.sm, color: C.text, backgroundColor: C.surface, textAlign: "right" },
   preview:  { marginTop: S[4], backgroundColor: C.accent + "0D", borderWidth: 1, borderColor: C.accent + "2E", borderRadius: R.md, padding: S[3] },
   previewRow:{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: S[1] },

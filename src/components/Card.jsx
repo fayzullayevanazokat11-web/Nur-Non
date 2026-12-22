@@ -14,7 +14,7 @@ export function Card({ children, danger = false, accent = false, animate = false
     ? { backgroundColor: C.dangerBg, borderColor: C.dangerBorder }
     : accent
     ? { backgroundColor: C.accentBg, borderColor: C.accentBorder }
-    : { backgroundColor: C.card, borderColor: C.border };
+    : { backgroundColor: C.card, borderColor: C.borderSoft };
 
   if (!animate) {
     return <View style={[styles.base, variant, style]}>{children}</View>;
@@ -39,7 +39,7 @@ function AnimatedCard({ variant, style, children }) {
 const styles = temaStil(() => StyleSheet.create({
   base: {
     borderRadius: R.lg,
-    borderWidth: 1.5,
+    borderWidth: 1,
     padding: S[5],
     ...shadow,
   },

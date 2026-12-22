@@ -1,9 +1,10 @@
-// Splash ekran — "Non" logo rasmi, bir xil (oq) fonda. Ochilganda ~2.2s.
+// Ochilish ekrani — to'q yashil fonda oq "Non" logosi, pastda Rishton lagani. ~2.2s.
 import { useEffect, useRef } from "react";
 import { View, Text, Image, Animated, StyleSheet } from "react-native";
 import { C, temaStil } from "../theme";
 
-const LOGO = require("../../assets/splash-logo.jpg");
+const LOGO = require("../../assets/logo-belgi.png");
+const LAGAN = require("../../assets/lagan.png");
 
 export function Splash({ onDone }) {
   const op = useRef(new Animated.Value(0)).current;
@@ -22,9 +23,12 @@ export function Splash({ onDone }) {
 
   return (
     <View style={styles.wrap}>
-      <Animated.View style={{ opacity: op, transform: [{ scale: sc }], alignItems: "center" }}>
+      <Animated.View style={[styles.markaz, { opacity: op, transform: [{ scale: sc }] }]}>
         <Image source={LOGO} style={styles.logo} resizeMode="contain" />
         <Text style={styles.sub}>Boshqaruv tizimi</Text>
+      </Animated.View>
+      <Animated.View style={[styles.lagan, { opacity: op }]}>
+        <Image source={LAGAN} style={styles.laganRasm} resizeMode="contain" />
       </Animated.View>
     </View>
   );
@@ -33,11 +37,15 @@ export function Splash({ onDone }) {
 const styles = temaStil(() => StyleSheet.create({
   wrap: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "#FFFFFF",   // bir xil (oq) fon — logo bilan mos
+    backgroundColor: C.brand,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
     zIndex: 999,
   },
-  logo: { width: 300, height: 220 },
-  sub: { fontSize: 14, color: C.accent, marginTop: -6, letterSpacing: 1.5, fontWeight: "700" },
+  markaz: { alignItems: "center", marginBottom: 120 },
+  logo:   { width: 210, height: 77, tintColor: C.onBrand },
+  sub:    { fontSize: 15, color: C.sariq, marginTop: 14, letterSpacing: 1.2, fontWeight: "600" },
+  lagan:  { position: "absolute", bottom: -170, alignSelf: "center" },
+  laganRasm: { width: 340, height: 340 },
 }));

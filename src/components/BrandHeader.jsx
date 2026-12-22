@@ -1,20 +1,18 @@
-// Brend sarlavhasi — har bir asosiy bo'lim tepasida: jigarrang banner + "Non" logotipi,
-// nonvoyxona (profil) nomi (kiritilmagan bo'lsa "Nur-Non") va ostida joriy bo'lim nomi.
-// O'ng chetda joriy sana va vaqt (har 30s yangilanadi).
-// Butun banner bosilganda menyu (Akkaunt, Tarixdagilar, PDFlar, yozuv, dizayn...) ochiladi/yopiladi.
+// Brend bari — asosiy bo'limlar tepasida doim turadi: oq yumaloq menyu tugmasi, nonvoyxona (profil) nomi
+// (kiritilmagan bo'lsa "Nur-Non") va ostida joriy sana-vaqt (har 30s yangilanadi). Foni — to'q yashil rang va lagan naqshi;
+// ostidagi sahifa sarlavhasi (SahifaSarlavha) bilan bitta butun ko'rinadi, scroll qilinganda ixcham bar bo'lib qoladi.
+// Butun bar bosilganda menyu (Akkaunt, Tarixdagilar, PDFlar, yozuv, dizayn...) ochiladi/yopiladi.
 import { tikMs, useRejim, TEZLIKLAR, tezlikQoy } from "../store/rejim";
 import { sezgi } from "../logic/sezgi";
-import { useEffect, useState } from "react";
-import { View, Text, Image, Pressable, StyleSheet, LayoutAnimation, AppState } from "react-native";
-import { MarkazMenyu } from "./MarkazMenyu";
-import { SuzuvchiFon } from "./SuzuvchiFon";
-import { useTiklash } from "./useTiklash";
+import { useEffect, useRef, useState } from "react";
+import { Animated, View, Text, Pressable, StyleSheet } from "react-native";
+import { BOS_KIRISH, BOS_QAYTISH } from "../logic/fizika";
+import { Lagan } from "./Lagan";
 import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../store/AppData";
 import { ishKuni } from "../logic/hisob";
-import { C, T, S, R, shadow, temaStil, temaQorongi } from "../theme";
+import { C, T, S, R, temaStil } from "../theme";
 
-const LOGO = require("../../assets/logo-tight.png");
 const OYLAR = ["Yan", "Fev", "Mar", "Apr", "May", "Iyun", "Iyul", "Avg", "Sen", "Okt", "Noy", "Dek"];
 const ikki = (n) => String(n).padStart(2, "0");
 
@@ -28,30 +26,10 @@ function hozir() {
   };
 }
 
-// Bo'lim tepasidagi bar + uning menyusi (boshqa bo'limga o'tganda yoki dasturdan chiqilganda yopiladi)
-export function SahifaBari({ sahifa }) {
-  const [menu, setMenu] = useState(false);
-  const almash = () => {
-    LayoutAnimation.configureNext(LayoutAnimation.create(220, LayoutAnimation.Types.easeInEaseOut, LayoutAnimation.Properties.opacity));
-    setMenu((m) => !m);
-  };
-  useTiklash(() => setMenu(false));
-  useEffect(() => {
-    const sub = AppState.addEventListener("change", (h) => { if (h !== "active") setMenu(false); });
-    return () => sub.remove();
-  }, []);
-  return (
-    <>
-      <BrandHeader onLogo={almash} menuOchiq={menu} sahifa={sahifa} />
-      {menu && <MarkazMenyu onYop={() => setMenu(false)} />}
-    </>
-  );
-}
-
 // Uzun nonvoyxona nomi to'liq sig'ishi uchun shrift kichrayadi
-const nomShrift = (nom) => (nom.length <= 10 ? null : nom.length <= 14 ? { fontSize: 22 } : nom.length <= 18 ? { fontSize: 19 } : { fontSize: 16 });
+const nomShrift = (nom) => (nom.length <= 10 ? null : nom.length <= 14 ? { fontSize: 21 } : nom.length <= 18 ? { fontSize: 18 } : { fontSize: 16 });
 
-export function BrandHeader({ onLogo, menuOchiq = false, sahifa, suzuvchi = false }) {
+export function BrandHeader({ onLogo, menuOchiq = false, tepa = 0 }) {
   const { akkauntNomi } = useApp();
   const nom = (akkauntNomi || "").trim() || "Nur-Non";
   const { rejim, tezlik } = useRejim();
@@ -70,118 +48,63 @@ export function BrandHeader({ onLogo, menuOchiq = false, sahifa, suzuvchi = fals
     return () => clearInterval(id);
   }, []);
 
+  // Bosilganda faqat yumaloq tugma prujina bilan kichrayadi — butun bar qimirlamaydi
+  const bos = useRef(new Animated.Value(1)).current;
+  const prujina = (to, cfg) => Animated.spring(bos, { toValue: to, ...cfg, useNativeDriver: true }).start();
+
   return (
-    // Butun banner bosiladi (faqat logotip emas) — Nur-Non menyusi ochiladi/yopiladi
     <Pressable
       accessibilityLabel="Menyu"
       accessibilityRole="button"
       accessibilityState={{ expanded: menuOchiq }}
       onPress={onLogo}
       disabled={!onLogo}
-      style={({ pressed }) => [styles.banner, suzuvchi && styles.suzuvchi, pressed && styles.bannerPressed]}
+      animatsiya={false}
+      onPressIn={() => prujina(0.9, BOS_KIRISH)}
+      onPressOut={() => prujina(1, BOS_QAYTISH)}
+      style={[styles.bar, { paddingTop: tepa + 8 }]}
     >
-      {suzuvchi && <SuzuvchiFon rang={C.accent + "E6"} radius={R.xl} kuch={45} />}
-      <View style={styles.tile}>
-        <Image source={LOGO} style={styles.logo} resizeMode="contain" />
-        {onLogo ? (
-          <View style={styles.tileBadge}>
-            <Ionicons name={menuOchiq ? "chevron-up" : "chevron-down"} size={11} color={C.onAccent} />
-          </View>
-        ) : null}
-      </View>
+      <Lagan tepa={tepa} />
+      <Animated.View style={[styles.menyu, { transform: [{ scale: bos }] }]}>
+        <Ionicons name={menuOchiq ? "close" : "menu"} size={24} color={C.brand} />
+      </Animated.View>
       <View style={styles.flex1}>
-        {/* Nonvoyxona (profil) nomi — faqat shu yerda; ostida joriy bo'lim nomi */}
         <Text style={[styles.title, nomShrift(nom)]} numberOfLines={1} adjustsFontSizeToFit>{nom}</Text>
-        <View style={styles.subQator}>
-          {/* Test maydonida — doim ko'rinadigan belgi (asl tizim bilan adashtirmaslik uchun) */}
-          {test && (
-            <View style={styles.testBelgi}>
-              <Text style={styles.testTxt}>TEST</Text>
-            </View>
-          )}
-          <Text style={[styles.sub, styles.flexShrink]} numberOfLines={1}>{sahifa || "Boshqaruv tizimi"}</Text>
-        </View>
+        <Text style={styles.sub} numberOfLines={1}>{t.sana} · {t.vaqt}</Text>
       </View>
-      {test ? (
-        // Test maydonida soat — vaqt tezligi tugmasi: bosilganda 1× → 60× → Ultra → 1× (faqat testda)
+      {test && (
+        // Test maydoni belgisi (asl tizim bilan adashtirmaslik uchun) va vaqt tezligi tugmasi:
+        // bosilganda 1× → 60× → Ultra → 1×
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Soat — vaqt tezligini almashtirish (hozir ${tezlikNomi})`}
           onPress={tezlikAlmash}
           hitSlop={6}
-          style={({ pressed }) => [styles.clock, styles.clockTest, pressed && { opacity: 0.75 }]}
+          style={styles.test}
         >
-          <View style={styles.clockRow}>
-            <Ionicons name="time-outline" size={12} color={C.onAccent} />
-            <Text style={styles.clockTime}>{t.vaqt}</Text>
-          </View>
-          <Text style={styles.clockDate}>{t.sana}</Text>
+          <Text style={styles.testTxt}>TEST</Text>
           <View style={styles.tezlikQator}>
-            <Ionicons name={tezlik > 1 ? "play-forward" : "play"} size={9} color={C.accent} />
+            <Ionicons name={tezlik > 1 ? "play-forward" : "play"} size={10} color={C.onSariq} />
             <Text style={styles.tezlikTxt}>{tezlikNomi}</Text>
           </View>
         </Pressable>
-      ) : (
-        <View style={styles.clock}>
-          <View style={styles.clockRow}>
-            <Ionicons name="time-outline" size={12} color={C.onAccent} />
-            <Text style={styles.clockTime}>{t.vaqt}</Text>
-          </View>
-          <Text style={styles.clockDate}>{t.sana}</Text>
-        </View>
       )}
     </Pressable>
   );
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  // Suzuvchi (kontent ustida turadigan) bar — soya yo'q; foni yarim shaffof, ortidagi kontent xiralashadi
-  suzuvchi: { marginBottom: 0, backgroundColor: "transparent", shadowOpacity: 0, elevation: 0 },
-  bannerPressed: { opacity: 0.92, transform: [{ scale: 0.985 }] },
-  banner: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: S[3],
-    backgroundColor: C.accent,
-    borderRadius: R.xl,
-    paddingVertical: S[4],
-    paddingHorizontal: S[4],
-    marginBottom: S[6],
-    ...shadow,
+  bar: {
+    flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.brand,
+    paddingBottom: 12, paddingLeft: S[5], paddingRight: 124,
+    borderBottomLeftRadius: 28, borderBottomRightRadius: 28, overflow: "hidden",
   },
-  tile: {
-    width: 58,
-    height: 58,
-    borderRadius: 16,
-    backgroundColor: "#FFFFFF",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  tileBadge: {
-    position: "absolute", right: -4, bottom: -4, width: 20, height: 20, borderRadius: 10,
-    backgroundColor: C.accent, borderWidth: 2, borderColor: "#FFFFFF", alignItems: "center", justifyContent: "center",
-  },
-  logo:  { width: 50, height: 50 },
+  menyu: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.onBrand, alignItems: "center", justifyContent: "center" },
   flex1: { flex: 1 },
-  title: { fontSize: 23, fontWeight: "800", color: C.onAccent, letterSpacing: -0.3 },
-  sub:   { fontSize: T.sm, color: C.onAccentSub, marginTop: 2, fontWeight: "500" },
-  subQator: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2 },
-  flexShrink: { flexShrink: 1, marginTop: 0 },
-  testBelgi: { backgroundColor: "#FFFFFF", borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1 },
-  testTxt:   { fontSize: 10, fontWeight: "900", color: C.accent, letterSpacing: 0.6 },
-  akkRow:{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 },
-  akk:   { marginTop: 0, fontWeight: "700", flexShrink: 1 },
-  clock: {
-    alignItems: "flex-end",
-    paddingHorizontal: S[3],
-    paddingVertical: 6,
-    borderRadius: R.md,
-    backgroundColor: C.onAccent + "1F",
-  },
-  clockTest: { borderWidth: 1, borderColor: "#FFFFFF66" },
-  tezlikQator: { flexDirection: "row", alignItems: "center", gap: 2, marginTop: 3, backgroundColor: "#FFFFFF", borderRadius: 5, paddingHorizontal: 5, paddingVertical: 1 },
-  tezlikTxt: { fontSize: 9, fontWeight: "900", color: C.accent, letterSpacing: 0.3 },
-  clockRow:  { flexDirection: "row", alignItems: "center", gap: 3 },
-  clockTime: { fontSize: T.md, color: C.onAccent, fontWeight: "800", letterSpacing: 0.3 },
-  clockDate: { fontSize: 10, color: C.onAccentSub, fontWeight: "700", marginTop: 1, letterSpacing: 0.4 },
+  title: { fontSize: 23, fontWeight: "800", color: C.onBrand, letterSpacing: -0.3 },
+  sub:   { fontSize: T.sm, color: C.onBrandSub, fontWeight: "500", marginTop: 1 },
+  test:  { alignItems: "center", backgroundColor: C.sariq, borderRadius: R.sm, paddingVertical: 5, paddingHorizontal: 9 },
+  testTxt: { fontSize: 11, fontWeight: "800", color: C.onSariq, letterSpacing: 0.6 },
+  tezlikQator: { flexDirection: "row", alignItems: "center", gap: 2, marginTop: 1 },
+  tezlikTxt: { fontSize: 10, fontWeight: "700", color: C.onSariq },
 }));
