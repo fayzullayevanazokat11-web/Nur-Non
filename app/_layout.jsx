@@ -25,7 +25,7 @@ import { C, TEMALAR, useTema, setTema, temaQorongi, temaAlmashtiruvchi } from ".
 
 // Mavzu almashish pardasi: eski fon rangida yopiladi → mavzu almashadi →
 // rang yangisiga silliq o'tadi → parda ochiladi
-function useTemaParda() {
+function TemaPardasi() {
   const [parda, setParda] = useState(null); // { eski, yangi }
   const ochiq = useRef(new Animated.Value(0)).current;
   const rang = useRef(new Animated.Value(0)).current;
@@ -58,14 +58,9 @@ function useTemaParda() {
   );
 }
 
-export default function RootLayout() {
-  const [splash, setSplash] = useState(true);
-  useFonts(Ionicons.font); // best-effort; render'ni bloklamaydi
-  const tema = useTema();
-  // Test maydoni ochilganda/yopilganda butun ma'lumot qatlami qayta o'rnatiladi (boshqa kalitlar bilan)
-  const { avlod } = useRejim();
-  const parda = useTemaParda();
-
+// Alohida komponent: joriy yo'l (usePathname) har sahifa almashganda o'zgaradi. U ildizda o'qilsa, har o'tish va
+// qaytishda AppDataProvider va barcha ochiq sahifalar animatsiya paytida qayta chizilib, ilova turtinardi.
+function OrqagaTugmasi() {
   // Telefonning "Orqaga" tugmasi dasturdan chiqarib yubormaydi: avval oxirgi ochilgan
   // sahifa yopiladi, keyin boshqa bo'limdan Markazga qaytiladi, Markazda esa hech narsa
   // bo'lmaydi (dastur ochiq qoladi).
@@ -82,6 +77,15 @@ export default function RootLayout() {
     });
     return () => sub.remove();
   }, []);
+  return null;
+}
+
+export default function RootLayout() {
+  const [splash, setSplash] = useState(true);
+  useFonts(Ionicons.font); // best-effort; render'ni bloklamaydi
+  const tema = useTema();
+  // Test maydoni ochilganda/yopilganda butun ma'lumot qatlami qayta o'rnatiladi (boshqa kalitlar bilan)
+  const { avlod } = useRejim();
 
   // Oyna (root view) foni ham mavzu rangida: sahifalar almashganda ikki ekran bir-biriga
   // o'tib turgan lahzada ostidagi fon ko'rinadi — u qora bo'lsa ekran qorayib ketardi.
@@ -122,7 +126,8 @@ export default function RootLayout() {
             <Xabarcha />
             <Tanishuv />
             <KunOtishi />
-            {parda}
+            <TemaPardasi />
+            <OrqagaTugmasi />
           </View>
           {splash && <Splash onDone={() => setSplash(false)} />}
         </AppDataProvider>

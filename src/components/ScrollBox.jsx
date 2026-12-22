@@ -6,6 +6,7 @@
 import { createContext, forwardRef, useContext, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { View, ScrollView, Animated, Easing, StyleSheet } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
+import { useTiklash } from "./useTiklash";
 
 // Pastki paneldagi bo'lim bosilgan vaqt (surib o'tishda kontent allaqachon ko'rinib turadi)
 let oxirgiTabBosish = 0;
@@ -43,10 +44,7 @@ export const ScrollBox = forwardRef(function ScrollBox(
   const pastkiJoy = useContext(PastkiJoy);
   const tepaJoy = useContext(TepaJoy);
   // Sahifadan chiqilganda scroll boshiga qaytadi (qaytib kelinganda sahifa sukut holatida)
-  useEffect(() => {
-    if (!navigation?.addListener) return undefined;
-    return navigation.addListener("blur", () => ref.current?.scrollTo({ y: 0, animated: false }));
-  }, [navigation]);
+  useTiklash(() => ref.current?.scrollTo({ y: 0, animated: false }));
   useEffect(() => {
     if (!navigation?.addListener) return undefined;
     return navigation.addListener("focus", () => { if (Date.now() - oxirgiTabBosish < 600) korsat(); });

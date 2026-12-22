@@ -39,13 +39,15 @@ export default function Markaz() {
     ozIshlabQoplar, tashqariSonlar, sotilmaganNon, mahsulotNarxlari,
     hisobotlarTarixi, braklar, sutKirimi,
     boshlangichQoldiq, qoldaYaroqsiz, kunlikXarajatlar, oxirgiYakunlashVaqti,
-    lockedDayStats, yakunBekor, yakunBekorMumkinmi, kunYakuniniBekor, setErtalabYonalish, ertalabKorildi,
+    lockedDayStats, yakunBekor, yakunBekorMumkinmi, kunYakuniniBekor, ertalabYonalish, setErtalabYonalish, ertalabKorildi,
   } = useApp();
 
   // Har 30 soniyada tick — ish kuni tugaganda (tunda 03:00) lock va sana ko'rsatkichlari
   // o'z-o'zidan yangilanishi uchun. Foydalanuvchi tegmasa ham Markaz tetik turadi.
   // Markazga qaytilgach ertalabgi qadam bannerlari ("Tayyor") boshqa sahifalarda qolib ketmasin
-  useFocusEffect(useCallback(() => { setErtalabYonalish(null); }, []));
+  // (faqat banner bor bo'lsa — aks holda har qaytishda umumiy ma'lumot qatlami bekorga qayta chizilardi)
+  const yonalishRef = useRef(ertalabYonalish); yonalishRef.current = ertalabYonalish;
+  useFocusEffect(useCallback(() => { if (yonalishRef.current) setErtalabYonalish(null); }, []));
 
   const [davomatOch, setDavomatOch] = useState(0); // Kunlik vazifadan bosilganda davomat kartasi ochiladi
   // Tick faqat ko'rinadigan narsa o'zgarganda yangilanadi (ish kuni, kechki payt, muhr muddati) — har 30 s

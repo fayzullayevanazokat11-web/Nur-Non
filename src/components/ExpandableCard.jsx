@@ -8,11 +8,11 @@
 // `id` + `yopKartalar({ qoldir: id })` — ma'lum kartani yopilishdan saqlaydi
 // (masalan, Tahrirlash bosilganda tahrir formasi ochiq qolishi kerak).
 // `ochKaliti` — qiymati o'zgarib rost bo'lsa karta o'zi ochiladi (tahrir rejimi uchun).
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Animated, View, Pressable, Easing, StyleSheet, LayoutAnimation, Platform, UIManager, AppState } from "react-native";
-import { NavigationContext } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import { Card } from "./Card";
+import { useTiklash } from "./useTiklash";
 import { C, R, S, ANIM, temaStil } from "../theme";
 
 if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -50,7 +50,6 @@ export function ExpandableCard({ header, children, defaultOpen = false, ochKalit
   openRef.current = open;
   const rot = useRef(new Animated.Value(open ? 1 : 0)).current;
   const press = useRef(new Animated.Value(0)).current;
-  const navigation = useContext(NavigationContext); // navigatordan tashqarida — undefined
 
   useEffect(() => {
     Animated.timing(rot, {
@@ -77,10 +76,7 @@ export function ExpandableCard({ header, children, defaultOpen = false, ochKalit
   }, []);
 
   // 2) Ekran fokusni yo'qotsa (boshqa tab/sahifa ochilsa) — yopiladi
-  useEffect(() => {
-    if (!navigation?.addListener) return undefined;
-    return navigation.addListener("blur", () => { if (openRef.current) setOpen(false); });
-  }, [navigation]);
+  useTiklash(() => { if (openRef.current) setOpen(false); });
 
   // Tahrir rejimi: kalit yangi rost qiymatga o'zgarsa — ochiladi
   useEffect(() => {
