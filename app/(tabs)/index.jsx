@@ -280,7 +280,7 @@ const styles = temaStil(() => StyleSheet.create({
   yakunBtn:  { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 7, paddingHorizontal: 11, borderRadius: R.pill, borderWidth: 1, borderColor: C.bugdoyChiziq, backgroundColor: C.surface },
   yakunBtnTxt:{ fontSize: T.xs, fontWeight: "800", color: C.accent },
   navIcon:   { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", overflow: "hidden" },
-  navIconImg:{ width: 24, height: 24, tintColor: C.accent },
+  navIconImg:{ width: 24, height: 24, tintColor: C.qizilBelgi },
 
   // Vertikal nav tugmalari (Qop hisobi, Xarajatlar)
   xarajatBtn: { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.card, borderRadius: R.lg, padding: S[4], borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft, marginTop: S[1], marginBottom: S[3] },

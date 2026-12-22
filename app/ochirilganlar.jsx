@@ -140,7 +140,7 @@ export default function Ochirilganlar() {
             return (
               <Card key={y.id} style={styles.item}>
                 <View style={styles.itemRow}>
-                  <View style={styles.itemIcon}><Ionicons name={tur.icon} size={18} color={C.accent} /></View>
+                  <View style={styles.itemIcon}><Ionicons name={tur.icon} size={18} color={C.qizilBelgi} /></View>
                   <View style={styles.flex1}>
                     <Text style={styles.itemTur}>{tur.nom}</Text>
                     <Text style={styles.itemNom} numberOfLines={2}>{tavsif}</Text>

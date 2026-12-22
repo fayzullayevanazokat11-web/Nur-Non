@@ -13,6 +13,7 @@ import { useApp } from "../src/store/AppData";
 import { Card } from "../src/components/Card";
 import { Btn } from "../src/components/Btn";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
+import { Burchak } from "../src/components/Naqsh";
 import { ScrollBox, TepaJoy } from "../src/components/ScrollBox";
 import { useTiklash } from "../src/components/useTiklash";
 import { NonIkon } from "../src/components/XomashyoIkon";
@@ -66,6 +67,7 @@ export default function Kalkulyator() {
   // yopishqoq — tepada qotib turadigan nusxa: joriy summadan boshlanadi (har paydo bo'lganda 0 dan sanamaydi)
   const jamiPanel = (yopishqoq) => (
     <View style={styles.jami}>
+      <Burchak olcham={170} radius={R.lg} rang={C.brandQizil} kuch={0.18} joy={{ right: -36, bottom: -62 }} />
       <View style={styles.flex1}>
         <Text style={styles.jamiNom}>UMUMIY NARX</Text>
         <AnimSon qiymat={hisob.summa} bosh={yopishqoq ? hisob.summa : 0} style={styles.jamiQiymat} numberOfLines={1} adjustsFontSizeToFit />

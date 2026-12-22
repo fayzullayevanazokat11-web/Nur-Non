@@ -64,7 +64,7 @@ export default function Pdflar() {
                   onPress={() => och(h)}
                   style={({ pressed }) => [styles.qator, i > 0 && styles.chiziq, pressed && { opacity: 0.75 }]}
                 >
-                  <View style={styles.ikon}><Ionicons name="document-text" size={20} color={C.accent} /></View>
+                  <View style={styles.ikon}><Ionicons name="document-text" size={20} color={C.qizilBelgi} /></View>
                   <View style={styles.flex1}>
                     <Text style={styles.nom}>{sanaChiroyli(h.sana)}</Text>
                     <Text style={styles.izoh} numberOfLines={1}>{tayyorlanmoqda ? "PDF tayyorlanmoqda…" : izoh}</Text>

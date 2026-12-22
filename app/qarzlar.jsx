@@ -21,6 +21,7 @@ import { ScrollBox } from "../src/components/ScrollBox";
 import { Avatar } from "../src/components/Avatar";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
 import { YakunIzoh } from "../src/components/YakunIzoh";
+import { NaqshChiziq } from "../src/components/Naqsh";
 import { C, T, S, R, temaStil } from "../src/theme";
 import { formatSom, qarzJami, donaFoyda, bugunSana, sonOl } from "../src/logic/hisob";
 import { Qidiruv, qidiruvMos } from "../src/components/Qidiruv";
@@ -216,8 +217,9 @@ export default function Qarzlar() {
 
         {/* QARZDORLAR */}
         <View style={styles.secHead}>
-          <Ionicons name="people-outline" size={13} color={C.sub} />
+          <Ionicons name="people-outline" size={13} color={C.qizilBelgi} />
           <Text style={styles.secTitle}>QARZDORLAR</Text>
+          <NaqshChiziq />
           <Text style={styles.secCount}>{guruhlar.length} kishi</Text>
         </View>
 
@@ -342,7 +344,7 @@ const styles = temaStil(() => StyleSheet.create({
   formActions:{ marginTop: S[4], gap: S[2] },
 
   secHead:  { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: S[3] },
-  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flex: 1 },
+  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flexShrink: 1 },
   secCount: { fontSize: T.sm, color: C.sub, fontWeight: "700" },
 
   item:     { marginBottom: S[3] },

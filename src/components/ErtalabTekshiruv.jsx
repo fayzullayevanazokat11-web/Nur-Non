@@ -17,6 +17,7 @@ import { bugunSana } from "../logic/hisob";
 import { Bosma } from "./Bosma";
 import { Btn } from "./Btn";
 import { Halqa } from "./Halqa";
+import { Burchak } from "./Naqsh";
 import { sezgi } from "../logic/sezgi";
 import { markazga } from "../logic/yol";
 import { C, T, S, R, temaStil } from "../theme";
@@ -116,10 +117,11 @@ export function ErtalabTekshiruv({ kunYopiq, onDavomat }) {
         sezgiTuri="bos"
         style={[styles.bosh, tugallangan && styles.boshTayyor]}
       >
+        <Burchak olcham={132} radius={R.xl} rang={C.qizilBelgi} kuch={0.32} joy={{ right: 6, bottom: -66 }} />
         {tugallangan ? (
           <View style={styles.boshIkonTayyor}><Ionicons name="checkmark" size={20} color={C.onAccent} /></View>
         ) : (
-          <Halqa ulush={qadamlar.length ? bajarildi / qadamlar.length : 0} olcham={46} rang={C.accent} iz={C.text + "24"}>
+          <Halqa ulush={qadamlar.length ? bajarildi / qadamlar.length : 0} olcham={46} rang={C.qizilBelgi} iz={C.text + "24"}>
             <Text style={styles.halqaSoni}>{bajarildi}/{qadamlar.length}</Text>
           </Halqa>
         )}
@@ -153,7 +155,7 @@ export function ErtalabTekshiruv({ kunYopiq, onDavomat }) {
                 </Pressable>
                 {sahifali(q) ? (
                 <Bosma accessibilityRole="link" accessibilityLabel={q.nom} onPress={() => bor(q)} tashqi={styles.flex1} style={styles.havola}>
-                  <Ionicons name={q.icon} size={18} color={C.accent} />
+                  <Ionicons name={q.icon} size={18} color={C.qizilBelgi} />
                   <View style={styles.flex1}>
                     <Text style={[styles.qadamNom, ok && styles.qadamOk]}>{q.nom}</Text>
                     <Text style={styles.qadamIzoh}>{q.k === "davomat" && aktiv > 0 ? `${keldi}/${aktiv} keldi · ${q.izoh}` : q.izoh}{!ok && !korildi[q.k] ? " · hali ochilmagan" : ""}</Text>
@@ -170,7 +172,7 @@ export function ErtalabTekshiruv({ kunYopiq, onDavomat }) {
                       onPress={() => { silliq(); setOchiqQadam(ochiqQadam === q.k ? null : q.k); }}
                       style={styles.havola}
                     >
-                      <Ionicons name={q.icon} size={18} color={C.accent} />
+                      <Ionicons name={q.icon} size={18} color={C.qizilBelgi} />
                       <View style={styles.flex1}>
                         <Text style={[styles.qadamNom, ok && styles.qadamOk]}>{q.nom}</Text>
                         <Text style={styles.qadamIzoh} numberOfLines={2}>{kirimXulosa(q.k) || q.izoh}</Text>
@@ -209,7 +211,7 @@ export function ErtalabQadamBelgisi({ qadam, matn }) {
   const tayyor = () => { setErtalabYonalish(null); sezgi("otish"); markazga(); };
   return (
     <View style={styles.qadamBelgi}>
-      <Ionicons name="sunny-outline" size={18} color={C.accent} />
+      <Ionicons name="sunny-outline" size={18} color={C.qizilBelgi} />
       <Text style={styles.qadamBelgiTxt}>{matn}</Text>
       <Pressable accessibilityRole="button" accessibilityLabel="Tekshiruvga qaytish" onPress={tayyor} sezgiTuri={false} style={({ pressed }) => [styles.qadamBelgiBtn, pressed && { opacity: 0.8 }]}>
         <Ionicons name="checkmark" size={14} color={C.onSariq} />

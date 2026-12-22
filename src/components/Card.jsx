@@ -3,6 +3,7 @@
 // (ko'p kartali ro'yxatlarда scroll ravon bo'lishi uchun).
 import { useEffect, useRef } from "react";
 import { View, Animated, Easing, StyleSheet } from "react-native";
+import { Burchak } from "./Naqsh";
 import { C, R, S, shadow, ANIM, temaStil } from "../theme";
 
 // animate — faqat so'ralganda: sahifa ochilganda o'nlab kartaning har biri alohida fade bo'lsa,
@@ -17,7 +18,7 @@ export function Card({ children, danger = false, accent = false, animate = false
     : { backgroundColor: C.card, borderColor: C.borderSoft };
 
   if (!animate) {
-    return <View style={[styles.base, variant, style]}>{children}</View>;
+    return <View style={[styles.base, variant, style]}>{accent ? <Burchak radius={R.lg - 1} joy={{ bottom: undefined, top: -50 }} /> : null}{children}</View>;
   }
   return <AnimatedCard variant={variant} style={style}>{children}</AnimatedCard>;
 }

@@ -14,6 +14,7 @@ import { ExpandableCard, yopKartalar } from "../src/components/ExpandableCard";
 import { ScrollBox } from "../src/components/ScrollBox";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
 import { Statistika } from "../src/components/Statistika";
+import { NaqshChiziq } from "../src/components/Naqsh";
 import { C, T, S, R, temaStil } from "../src/theme";
 import { formatSom } from "../src/logic/hisob";
 import { sanaChiroyli, kunTahlili } from "../src/logic/davr";
@@ -51,8 +52,9 @@ export default function Tarix() {
         {(hisobotlarTarixi || []).length > 0 && (
           <>
             <View style={styles.secHead}>
-              <Ionicons name="calendar-outline" size={13} color={C.sub} />
+              <Ionicons name="calendar-outline" size={13} color={C.qizilBelgi} />
               <Text style={styles.secTitle}>KUNLIK HISOBOTLAR</Text>
+              <NaqshChiziq />
             </View>
             {(hisobotlarTarixi || []).length > 7 && <Qidiruv value={qidiruv} onChange={setQidiruv} placeholder="Sana yoki kun (masalan: juma, 12)" />}
           </>
@@ -164,7 +166,7 @@ const styles = temaStil(() => StyleSheet.create({
   bosh:     { fontSize: T.sm, color: C.muted },
   topilmadi:{ fontSize: T.sm, color: C.muted, textAlign: "center", paddingVertical: S[5] },
   secHead:  { flexDirection: "row", alignItems: "center", gap: 6, marginTop: S[2], marginBottom: S[3] },
-  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1 },
+  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flexShrink: 1 },
 
   item:     { marginBottom: S[3] },
   mHead:    { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: S[2] },

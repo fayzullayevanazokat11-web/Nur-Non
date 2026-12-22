@@ -61,7 +61,7 @@ export function EslatmalarPanel() {
           onPress={() => router.push(e.yol)}
           style={({ pressed }) => [styles.row, i > 0 && styles.rowBorder, pressed && styles.pressed]}
         >
-          <View style={styles.icon}><Ionicons name={e.icon} size={17} color={C.accent} /></View>
+          <View style={styles.icon}><Ionicons name={e.icon} size={17} color={C.qizilBelgi} /></View>
           <View style={styles.flex1}>
             <Text style={styles.matn} numberOfLines={1}>{e.matn}</Text>
             <Text style={styles.izoh} numberOfLines={2}>{e.izoh}</Text>

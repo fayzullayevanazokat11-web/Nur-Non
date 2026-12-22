@@ -10,14 +10,16 @@ import { View, Text, Image, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Card } from "./Card";
 import { Bosma } from "./Bosma";
+import { Burchak, NaqshChiziq } from "./Naqsh";
 import { C, T, S, R, doira, temaStil } from "../theme";
 
 export function GuruhSarlavha({ nom, icon, tint, soni, style }) {
   const rang = tint || C.sub;
   return (
     <View style={[styles.sar, style]}>
-      {icon ? <Ionicons name={icon} size={13} color={rang} /> : null}
+      {icon ? <Ionicons name={icon} size={13} color={tint || C.qizilBelgi} /> : null}
       <Text style={[styles.sarNom, { color: rang }]}>{nom}</Text>
+      <NaqshChiziq rang={tint} />
       {soni != null ? <Text style={[styles.sarSoni, { color: rang }]}>{soni}</Text> : null}
     </View>
   );
@@ -101,6 +103,7 @@ function Katak({ it }) {
   const [fon, belgi] = doira(it.rang);
   return (
     <Bosma accessibilityRole="button" accessibilityLabel={it.accessibilityLabel || it.label} onPress={it.onPress} kichrayish={0.96} tashqi={styles.flex1} style={styles.katakKarta}>
+      <Burchak olcham={104} radius={R.lg - 1} />
       <View style={styles.katakUst}>
         <View style={[styles.ikon, { backgroundColor: fon }]}>
           {it.image
@@ -120,7 +123,7 @@ function KorsatkichUstun({ it }) {
   return (
     <View style={[styles.flex1, styles.korUstun]}>
       <View style={styles.korUst}>
-        {it.icon ? <Ionicons name={it.icon} size={15} color={it.tint || C.accent} /> : null}
+        {it.icon ? <Ionicons name={it.icon} size={15} color={it.tint || C.qizilBelgi} /> : null}
         <Text style={styles.korLabel} numberOfLines={1}>{it.label}</Text>
       </View>
       <Text style={styles.korQiymat} numberOfLines={1} adjustsFontSizeToFit>{it.qiymat}</Text>
@@ -132,7 +135,7 @@ function KorsatkichUstun({ it }) {
 const styles = temaStil(() => StyleSheet.create({
   wrap:     { marginBottom: S[5] },
   sar:      { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: S[2], paddingHorizontal: S[1] },
-  sarNom:   { flex: 1, fontSize: T.xs, fontWeight: "800", letterSpacing: 1.1 },
+  sarNom:   { flexShrink: 1, fontSize: T.xs, fontWeight: "800", letterSpacing: 1.1 },
   sarSoni:  { fontSize: T.xs, fontWeight: "700" },
   izoh:     { fontSize: 11, color: C.muted, marginTop: -4, marginBottom: S[2], paddingHorizontal: S[1] },
   karta:    { padding: 0, overflow: "hidden" },
@@ -155,8 +158,8 @@ const styles = temaStil(() => StyleSheet.create({
   katakNom: { fontSize: T.sm, color: C.sub, fontWeight: "600" },
   katakQiymat:{ fontSize: 22, fontWeight: "800", color: C.text, letterSpacing: -0.4, marginTop: 2 },
   katakBirlik:{ fontSize: T.xs, color: C.muted, fontWeight: "500", marginTop: 2 },
-  katakSoni:{ minWidth: 24, height: 24, paddingHorizontal: 7, borderRadius: 12, backgroundColor: C.sariq, alignItems: "center", justifyContent: "center" },
-  katakSoniTxt:{ fontSize: 12, fontWeight: "700", color: C.onSariq },
+  katakSoni:{ minWidth: 24, height: 24, paddingHorizontal: 7, borderRadius: 12, backgroundColor: C.qizil, alignItems: "center", justifyContent: "center" },
+  katakSoniTxt:{ fontSize: 12, fontWeight: "700", color: C.onQizil },
   korUstun: { paddingVertical: S[3], paddingHorizontal: S[3] },
   korAjrat: { width: StyleSheet.hairlineWidth, backgroundColor: C.borderSoft, marginVertical: S[3] },
   korUst:   { flexDirection: "row", alignItems: "center", gap: 4 },

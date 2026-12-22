@@ -11,6 +11,7 @@ import { useApp } from "../store/AppData";
 import usePersistedState from "../store/usePersistedState";
 import { ruxsatSora, ruxsatHolati, ESLATMA_SOAT } from "../logic/bildirishnoma";
 import { tanishuvTugadi } from "../logic/tanishuvSignal";
+import { Gulchambar, NaqshFon } from "./Naqsh";
 import { C, T, S, R, temaStil, temaQorongi } from "../theme";
 
 const LOGO = require("../../assets/logo-belgi.png");
@@ -131,6 +132,7 @@ export function Tanishuv() {
     <Animated.View style={[styles.fon, { opacity: fon }]}>
       {/* Bu ekran foni och — status bar yozuvlari mavzuga qarab */}
       <StatusBar style={temaQorongi() ? "light" : "dark"} />
+      <NaqshFon />
       <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
         <View style={styles.tepa}>
           <Text style={styles.qadamSon}>{i + 1} / {QADAMLAR.length}</Text>
@@ -268,14 +270,14 @@ export function Tanishuv() {
 }
 
 function Ikon({ nom, pop }) {
-  return <Animated.View style={[styles.icon, pop]}><Ionicons name={nom} size={42} color={C.accent} /></Animated.View>;
+  return <Animated.View style={[styles.icon, pop]}><Gulchambar ota={92} olcham={150} /><Ionicons name={nom} size={42} color={C.qizilBelgi} /></Animated.View>;
 }
 
 function Band({ raqam, ikon, sarlavha, matn }) {
   return (
     <View style={styles.band}>
       <View style={styles.bandBelgi}>
-        {raqam ? <Text style={styles.bandRaqam}>{raqam}</Text> : <Ionicons name={ikon} size={17} color={C.accent} />}
+        {raqam ? <Text style={styles.bandRaqam}>{raqam}</Text> : <Ionicons name={ikon} size={17} color={C.qizilBelgi} />}
       </View>
       <View style={styles.flex1}>
         <Text style={styles.bandSarlavha}>{sarlavha}</Text>
@@ -307,24 +309,24 @@ const styles = temaStil(() => StyleSheet.create({
   kontent: { alignItems: "center" },
   logoQuti:{ width: 104, height: 104, borderRadius: 32, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", marginBottom: S[6], borderWidth: 1, borderColor: C.border },
   logo:    { width: 72, height: 72, tintColor: "#2A1C06" },
-  icon:    { width: 92, height: 92, borderRadius: 30, backgroundColor: C.bugdoy, alignItems: "center", justifyContent: "center", marginBottom: S[5] },
+  icon:    { width: 92, height: 92, borderRadius: 46, backgroundColor: C.bugdoy, alignItems: "center", justifyContent: "center", marginTop: S[5], marginBottom: S[8] },
   sarlavha:{ fontSize: T.xl, fontWeight: "800", color: C.text, textAlign: "center", letterSpacing: -0.5 },
   matn:    { fontSize: T.md, color: C.sub, textAlign: "center", lineHeight: 23, marginTop: S[3] },
   izoh:    { fontSize: T.xs, color: C.muted, textAlign: "center", marginTop: S[3] },
   teglar:  { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 6, marginTop: S[5] },
   teg:     { paddingVertical: 5, paddingHorizontal: 10, borderRadius: R.pill, backgroundColor: C.bugdoy },
-  tegTxt:  { fontSize: 11, fontWeight: "800", color: C.accent },
+  tegTxt:  { fontSize: 11, fontWeight: "800", color: C.qizilBelgi },
   input:   { alignSelf: "stretch", marginTop: S[5], borderWidth: 1, borderColor: C.border, borderRadius: R.md, paddingVertical: 14, paddingHorizontal: 16, fontSize: T.md, color: C.text, backgroundColor: C.surface, textAlign: "center", fontWeight: "700" },
   royxat:  { alignSelf: "stretch", marginTop: S[5], gap: S[3] },
   band:    { flexDirection: "row", alignItems: "flex-start", gap: S[3], backgroundColor: C.card, borderRadius: R.md, borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft, padding: S[3] },
   bandBelgi:{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy },
-  bandRaqam:{ fontSize: T.md, fontWeight: "800", color: C.accent },
+  bandRaqam:{ fontSize: T.md, fontWeight: "800", color: C.qizilBelgi },
   bandSarlavha:{ fontSize: T.sm, fontWeight: "800", color: C.text },
   bandMatn:{ fontSize: T.xs, color: C.sub, marginTop: 2, lineHeight: 17 },
   bolimlar:{ flexDirection: "row", gap: S[2], marginTop: S[5], alignSelf: "stretch" },
   bolim:   { flex: 1, alignItems: "center", backgroundColor: C.card, borderRadius: R.md, borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft, paddingVertical: S[3], paddingHorizontal: 4 },
   bolimIkon:{ width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy },
-  bolimRasm:{ width: 22, height: 22, tintColor: C.accent },
+  bolimRasm:{ width: 22, height: 22, tintColor: C.qizilBelgi },
   bolimNom:{ fontSize: T.xs, fontWeight: "800", color: C.text, marginTop: 6 },
   bolimMatn:{ fontSize: 10, color: C.muted, textAlign: "center", marginTop: 2, lineHeight: 13 },
   holat:   { flexDirection: "row", alignItems: "center", gap: S[2], marginTop: S[5], alignSelf: "stretch", backgroundColor: C.panel, borderRadius: R.md, paddingVertical: S[3], paddingHorizontal: S[4] },
@@ -332,8 +334,8 @@ const styles = temaStil(() => StyleSheet.create({
   holatTxt:{ flex: 1, fontSize: T.sm, color: C.text, fontWeight: "600" },
   nuqtalar:{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 6, marginBottom: S[5] },
   nuqta:   { width: 7, height: 7, borderRadius: 4, backgroundColor: C.border },
-  nuqtaOtgan:{ backgroundColor: C.accent + "66" },
-  nuqtaFaol:{ width: 24, backgroundColor: C.accent },
+  nuqtaOtgan:{ backgroundColor: C.qizilBelgi + "66" },
+  nuqtaFaol:{ width: 24, backgroundColor: C.qizilBelgi },
   tugmalar:{ flexDirection: "row", gap: S[2] },
   orqaga:  { width: 52, alignItems: "center", justifyContent: "center", borderRadius: R.pill, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   btn:     { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: S[2], backgroundColor: C.sariq, borderRadius: R.pill, paddingVertical: 15 },

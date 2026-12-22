@@ -4,11 +4,12 @@
 // Shaffoflik o'zgarayotganda kontent bitta qatlam bo'lib chiziladi (Android'da tugma chetlari qorayib ko'rinmasin).
 // `sarlavha` — sahifaning rangli tepa qismi (SahifaSarlavha): chetdan chetgacha, animatsiyadan tashqarida turadi
 // (bo'lim almashganda za'faron fon o'chib-yonmasin). scrollTo va onScroll'ning ikkinchi qiymati — sarlavhadan keyingi
-// kontentga nisbatan.
+// kontentga nisbatan. Orqasida qimirlamaydigan och girih naqshi, kontent oxirida kichik bezak turadi.
 import { createContext, forwardRef, useContext, useEffect, useImperativeHandle, useRef } from "react";
 import { View, ScrollView, Animated, Easing, StyleSheet } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
 import { useTiklash } from "./useTiklash";
+import { NaqshFon, NaqshYakun } from "./Naqsh";
 import { C } from "../theme";
 
 // Pastki paneldagi bo'lim bosilgan vaqt (surib o'tishda kontent allaqachon ko'rinib turadi)
@@ -53,9 +54,11 @@ export const ScrollBox = forwardRef(function ScrollBox(
   const kirish = { opacity: kir, transform: [{ translateY: kir.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] };
 
   return (
+    <View style={[styles.wrap, { backgroundColor: C.bg }]}>
+    <NaqshFon />
     <ScrollView
       ref={ref}
-      style={[styles.wrap, { backgroundColor: C.bg }, style]}
+      style={[styles.wrap, style]}
       keyboardShouldPersistTaps={keyboardShouldPersistTaps}
       onScroll={onScroll ? (e) => onScroll(e, e.nativeEvent.contentOffset.y - boshH.current) : undefined}
       scrollEventThrottle={onScroll ? 16 : undefined}
@@ -67,9 +70,11 @@ export const ScrollBox = forwardRef(function ScrollBox(
         : tepaJoy > 0 ? <View style={{ height: tepaJoy }} /> : null}
       <Animated.View style={[contentContainerStyle, kirish]} needsOffscreenAlphaCompositing>
         {children}
+        <NaqshYakun />
         {pastkiJoy > 0 && <View style={{ height: pastkiJoy }} />}
       </Animated.View>
     </ScrollView>
+    </View>
   );
 });
 

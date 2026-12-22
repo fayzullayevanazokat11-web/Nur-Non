@@ -66,7 +66,7 @@ export function BrandHeader({ onLogo, menuOchiq = false, tepa = 0 }) {
     >
       <Lagan tepa={tepa} />
       <Animated.View style={[styles.menyu, { transform: [{ scale: bos }] }]}>
-        <Ionicons name={menuOchiq ? "close" : "menu"} size={24} color={C.onBrand} />
+        <Ionicons name={menuOchiq ? "close" : "menu"} size={24} color={C.onQizil} />
       </Animated.View>
       <View style={styles.flex1}>
         <Text style={[styles.title, nomShrift(nom)]} numberOfLines={1} adjustsFontSizeToFit>{nom}</Text>
@@ -99,7 +99,7 @@ const styles = temaStil(() => StyleSheet.create({
     paddingBottom: 12, paddingLeft: S[5], paddingRight: 124,
     borderBottomLeftRadius: 28, borderBottomRightRadius: 28, overflow: "hidden",
   },
-  menyu: { width: 48, height: 48, borderRadius: 24, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center" },
+  menyu: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.qizil, alignItems: "center", justifyContent: "center" },
   flex1: { flex: 1 },
   title: { fontSize: 23, fontWeight: "800", color: C.onBrand, letterSpacing: -0.3 },
   sub:   { fontSize: T.sm, color: C.onBrandSub, fontWeight: "500", marginTop: 1 },

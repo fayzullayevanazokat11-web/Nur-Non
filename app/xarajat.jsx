@@ -18,6 +18,7 @@ import { VaqtField, hozirgiSoat } from "../src/components/VaqtField";
 import { ScrollBox } from "../src/components/ScrollBox";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
 import { YakunIzoh } from "../src/components/YakunIzoh";
+import { NaqshChiziq } from "../src/components/Naqsh";
 import { C, T, S, R, temaStil } from "../src/theme";
 import { formatSom, bugunSana, sonOl } from "../src/logic/hisob";
 import { BoshHolat } from "../src/components/BoshHolat";
@@ -120,8 +121,9 @@ export default function Xarajat() {
 
         {/* RO'YXAT */}
         <View style={styles.secHead}>
-          <Ionicons name="cash-outline" size={13} color={C.sub} />
+          <Ionicons name="cash-outline" size={13} color={C.qizilBelgi} />
           <Text style={styles.secTitle}>XARAJATLAR (7 kun)</Text>
+          <NaqshChiziq />
           <Text style={styles.secCount}>{royxat.length} ta</Text>
         </View>
 
@@ -178,7 +180,7 @@ const styles = temaStil(() => StyleSheet.create({
   formActions:{ marginTop: S[4], gap: S[2] },
 
   secHead:  { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: S[3] },
-  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flex: 1 },
+  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flexShrink: 1 },
   secCount: { fontSize: T.sm, color: C.sub, fontWeight: "700" },
 
   item:     { marginBottom: S[3] },

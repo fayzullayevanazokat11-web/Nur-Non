@@ -150,7 +150,7 @@ export default function Xodimlar() {
         <KorsatkichQatori
           items={[
             { label: "Aktiv", icon: "people-circle-outline", tint: C.green, qiymat: String(aktiv.length), birlik: "nafar" },
-            { label: "Ta'tilda", icon: "airplane-outline", tint: C.accent, qiymat: String(tatildagilar.length), birlik: "nafar" },
+            { label: "Ta'tilda", icon: "airplane-outline", tint: C.qizilBelgi, qiymat: String(tatildagilar.length), birlik: "nafar" },
             { label: "Ketgan", icon: "exit-outline", tint: C.red, qiymat: String(ishdanKetgan.length), birlik: "nafar" },
           ]}
         />

@@ -351,7 +351,7 @@ export default function Qop() {
             return (
               <Pressable key={q.k} accessibilityRole="button" accessibilityLabel={`Qadam: ${q.nom}`} accessibilityState={{ checked: q.ok }} onPress={() => borQadam(q.k)} style={styles.qadamQ}>
                 <View style={[styles.qadamDoira, q.ok && styles.qadamOk, faol && styles.qadamFaol]}>
-                  {q.ok ? <Ionicons name="checkmark" size={14} color={C.onAccent} /> : <Text style={[styles.qadamRaqam, faol && { color: C.accent }]}>{i + 1}</Text>}
+                  {q.ok ? <Ionicons name="checkmark" size={14} color={C.onAccent} /> : <Text style={[styles.qadamRaqam, faol && { color: C.qizilBelgi }]}>{i + 1}</Text>}
                 </View>
                 <Text style={[styles.qadamNom, (q.ok || faol) && styles.qadamNomFaol]} numberOfLines={1}>{q.nom}</Text>
                 {i < qadamlar.length - 1 && <View style={[styles.qadamChiziq, q.ok && styles.qadamChiziqOk]} />}
@@ -572,7 +572,7 @@ const styles = temaStil(() => StyleSheet.create({
   qadamQ:    { flex: 1, alignItems: "center" },
   qadamDoira:{ width: 30, height: 30, borderRadius: 15, borderWidth: 1.5, borderColor: C.border, backgroundColor: C.surface, alignItems: "center", justifyContent: "center", zIndex: 1 },
   qadamOk:   { backgroundColor: C.accent, borderColor: C.accent },
-  qadamFaol: { borderColor: C.accent, borderWidth: 2 },
+  qadamFaol: { borderColor: C.qizilBelgi, borderWidth: 2 },
   qadamRaqam:{ fontSize: 12, fontWeight: "800", color: C.muted },
   qadamNom:  { fontSize: 11, fontWeight: "700", color: C.muted, marginTop: 4 },
   qadamNomFaol:{ color: C.text },

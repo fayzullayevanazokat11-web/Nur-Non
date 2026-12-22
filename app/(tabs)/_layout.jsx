@@ -231,7 +231,7 @@ function PastkiPanel({ state, descriptors, navigation }) {
               <Animated.Image source={ICONS[route.name]} style={[styles.icon, { tintColor: C.muted, opacity: oddiy }]} resizeMode="contain" />
               <Animated.Image
                 source={ICONS[route.name]}
-                style={[styles.icon, styles.iconUst, { tintColor: C.onBrand, opacity: faollik }]}
+                style={[styles.icon, styles.iconUst, { tintColor: C.brandQizil, opacity: faollik }]}
                 resizeMode="contain"
               />
             </View>

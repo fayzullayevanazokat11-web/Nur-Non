@@ -60,7 +60,7 @@ export function TestMaydoni({ onYop }) {
   return (
     <View style={styles.wrap}>
       <View style={styles.bosh}>
-        <View style={[styles.icon, test && styles.iconTest]}><Ionicons name="flask-outline" size={20} color={test ? C.onSariq : C.accent} /></View>
+        <View style={[styles.icon, test && styles.iconTest]}><Ionicons name="flask-outline" size={20} color={test ? C.onSariq : C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>{test ? "Test maydoni ochiq" : "Test maydoni"}</Text>
           <Text style={styles.sub}>

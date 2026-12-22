@@ -15,6 +15,7 @@ import { saqlandiXabar } from "../src/components/Xabarcha";
 import { ScrollBox } from "../src/components/ScrollBox";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
 import { YakunIzoh } from "../src/components/YakunIzoh";
+import { NaqshChiziq } from "../src/components/Naqsh";
 import { C, T, S, R, temaStil } from "../src/theme";
 import { formatSom, kartaJami, kartaHisob, bugunSana, sonOl } from "../src/logic/hisob";
 import { BoshHolat } from "../src/components/BoshHolat";
@@ -132,8 +133,9 @@ export default function Karta() {
 
         {/* OXIRGI TO'LOVLAR */}
         <View style={styles.secHead}>
-          <Ionicons name="receipt-outline" size={13} color={C.sub} />
+          <Ionicons name="receipt-outline" size={13} color={C.qizilBelgi} />
           <Text style={styles.secTitle}>OXIRGI TO'LOVLAR</Text>
+          <NaqshChiziq />
           <Text style={styles.secCount}>{(kartalar || []).length} ta</Text>
         </View>
 
@@ -193,7 +195,7 @@ const styles = temaStil(() => StyleSheet.create({
 
   // Section head
   secHead:  { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: S[3] },
-  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flex: 1 },
+  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flexShrink: 1 },
   secCount: { fontSize: T.sm, color: C.sub, fontWeight: "700" },
 
   // List items

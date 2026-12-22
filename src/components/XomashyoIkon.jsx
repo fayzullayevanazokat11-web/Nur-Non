@@ -69,7 +69,7 @@ export const xomashyoIkonKaliti = (m, ozgartirilgan) => {
 export const nonIkonKaliti = () => "non-logo";
 
 function Rasm({ kalit, size, color }) {
-  return <Image source={RASM[kalit] || RASM["package-variant-closed"]} style={{ width: size, height: size, tintColor: color || C.accent }} resizeMode="contain" />;
+  return <Image source={RASM[kalit] || RASM["package-variant-closed"]} style={{ width: size, height: size, tintColor: color || C.qizilBelgi }} resizeMode="contain" />;
 }
 
 // m — { id, ikon? }; ikon — aniq kalit (tanlov panelida); quti — fonli kvadrat ichida

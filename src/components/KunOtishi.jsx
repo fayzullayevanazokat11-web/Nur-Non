@@ -19,6 +19,7 @@ import { sanaChiroyli } from "../logic/davr";
 import { ixcham as ixchamSon } from "./Statistika";
 import { kunXulosasi, ertalabSalomi } from "../logic/kunGaplari";
 import { sezgi } from "../logic/sezgi";
+import { Gulchambar, NaqshFon } from "./Naqsh";
 import { C, T, S, R, temaStil, temaQorongi } from "../theme";
 
 const KALIT = "nurnon:kunOtishi";
@@ -148,13 +149,14 @@ export function KunOtishi() {
     <Animated.View testID="kun-otishi" style={[styles.fon, { opacity: a }]} needsOffscreenAlphaCompositing>
       {/* Bu ekran foni och — status bar yozuvlari mavzuga qarab */}
       <StatusBar style={temaQorongi() ? "light" : "dark"} />
+      <NaqshFon />
       <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
         <View style={styles.markaz}>
           <Animated.View style={[styles.kontent, kirish]}>
             {ekran.tur === "xulosa" ? (
               <>
                 <Text style={styles.yuqori}>KUN YAKUNI · {sanaChiroyli(ekran.sana)}</Text>
-                <Animated.View style={[styles.ikon, ikonPop]}><Ionicons name={ekran.xulosa.ikon} size={46} color={C.accent} /></Animated.View>
+                <Animated.View style={[styles.ikon, ikonPop]}><Gulchambar ota={96} olcham={158} /><Ionicons name={ekran.xulosa.ikon} size={46} color={C.qizilBelgi} /></Animated.View>
                 <Text testID="ko-sarlavha" style={styles.sarlavha}>{ekran.xulosa.sarlavha}</Text>
                 <Text testID="ko-matn" style={styles.matn}>{ekran.xulosa.matn}</Text>
                 {ekran.xulosa.qoshimcha.map((x) => <Text key={x} style={styles.qosh}>{x}</Text>)}
@@ -163,13 +165,13 @@ export function KunOtishi() {
             ) : (
               <>
                 <Text style={styles.yuqori}>{(akkauntNomi ? `${akkauntNomi} · ` : "") + sanaChiroyli(ekran.sana)}</Text>
-                <Animated.View style={[styles.ikon, ikonPop]}><Ionicons name={ekran.salom.ikon} size={46} color={C.accent} /></Animated.View>
+                <Animated.View style={[styles.ikon, ikonPop]}><Gulchambar ota={96} olcham={158} /><Ionicons name={ekran.salom.ikon} size={46} color={C.qizilBelgi} /></Animated.View>
                 <Text testID="ko-sarlavha" style={styles.sarlavha}>{ekran.salom.sarlavha}</Text>
                 <Text testID="ko-matn" style={styles.matn}>{ekran.salom.matn}</Text>
                 {ekran.kecha && (
                   <View style={styles.kecha}>
                     <View style={styles.kechaBosh}>
-                      <Ionicons name={ekran.kecha.ikon} size={16} color={C.accent} />
+                      <Ionicons name={ekran.kecha.ikon} size={16} color={C.qizilBelgi} />
                       <Text style={styles.kechaYuqori}>KECHA · {sanaChiroyli(ekran.kechaSana).split(" · ")[0]}</Text>
                     </View>
                     <Text testID="ko-kecha" style={styles.kechaSarlavha}>{ekran.kecha.sarlavha}</Text>
@@ -238,7 +240,7 @@ const styles = temaStil(() => StyleSheet.create({
   markaz:   { flex: 1, justifyContent: "center" },
   kontent:  { alignItems: "center" },
   yuqori:   { fontSize: 11, fontWeight: "800", color: C.muted, letterSpacing: 1, textAlign: "center", marginBottom: S[5] },
-  ikon:     { width: 96, height: 96, borderRadius: 32, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy, marginBottom: S[5] },
+  ikon:     { width: 96, height: 96, borderRadius: 48, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy, marginTop: S[5], marginBottom: S[8] },
   sarlavha: { fontSize: T.xl, fontWeight: "800", color: C.text, textAlign: "center", letterSpacing: -0.5 },
   matn:     { fontSize: T.md, color: C.sub, textAlign: "center", lineHeight: 23, marginTop: S[3] },
   qosh:     { fontSize: T.sm, color: C.accent, fontWeight: "700", textAlign: "center", marginTop: S[2], lineHeight: 19 },

@@ -19,6 +19,7 @@ import { Btn } from "../src/components/Btn";
 import { ScrollBox } from "../src/components/ScrollBox";
 import { yopKartalar } from "../src/components/ExpandableCard";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
+import { NaqshChiziq } from "../src/components/Naqsh";
 import { C, T, S, R, temaStil } from "../src/theme";
 import { matngaAylantir, matndanOqi, xulosa, hajm, sanaVaqt, faylNomi } from "../src/logic/uzatish";
 import { nusxalar, nusxaOqi, nusxaUlash } from "../src/logic/avtoZaxira";
@@ -210,8 +211,9 @@ export default function Akkaunt() {
 
         {/* YUBORISH */}
         <View style={styles.secHead}>
-          <Ionicons name="cloud-upload-outline" size={13} color={C.sub} />
+          <Ionicons name="cloud-upload-outline" size={13} color={C.qizilBelgi} />
           <Text style={styles.secTitle}>MA'LUMOTLARNI YUBORISH</Text>
+          <NaqshChiziq />
         </View>
         <Card style={styles.card}>
           <Text style={styles.matn}>Barcha ma'lumotlar bitta matnga aylanadi. Uni o'zingizga yuboring yoki saqlab qo'ying — boshqa telefonda shu matnni qo'yib, hammasini tiklaysiz.</Text>
@@ -230,13 +232,14 @@ export default function Akkaunt() {
 
         {/* QABUL QILISH */}
         <View style={styles.secHead}>
-          <Ionicons name="cloud-download-outline" size={13} color={C.sub} />
+          <Ionicons name="cloud-download-outline" size={13} color={C.qizilBelgi} />
           <Text style={styles.secTitle}>MA'LUMOTLARNI QABUL QILISH</Text>
+          <NaqshChiziq />
         </View>
         <Card style={styles.card}>
           {kirish.length > KATTA ? (
             <View style={styles.qoyildi}>
-              <Ionicons name="document-text-outline" size={20} color={C.accent} />
+              <Ionicons name="document-text-outline" size={20} color={C.qizilBelgi} />
               <Text style={styles.qoyildiTxt}>Matn qo'yildi · {hajm(kirish)}</Text>
               <Pressable accessibilityLabel="Matnni tozalash" hitSlop={8} onPress={() => { silliq(); setKirish(""); }}>
                 <Ionicons name="close-circle" size={20} color={C.muted} />
@@ -283,8 +286,9 @@ export default function Akkaunt() {
 
         {/* AVTOMATIK NUSXALAR */}
         <View style={styles.secHead}>
-          <Ionicons name="shield-checkmark-outline" size={13} color={C.sub} />
+          <Ionicons name="shield-checkmark-outline" size={13} color={C.qizilBelgi} />
           <Text style={styles.secTitle}>AVTOMATIK NUSXALAR</Text>
+          <NaqshChiziq />
         </View>
         <Card style={styles.card}>
           <Text style={styles.matn}>Har kuni butun ma'lumot telefonga avtomatik saqlanadi (oxirgi 7 kun). Telefon almashsa — nusxani ulashib, yangi telefonda «Fayldan» orqali tiklang.</Text>
@@ -293,7 +297,7 @@ export default function Akkaunt() {
           ) : (
             avto.map((x) => (
               <View key={x.sana} style={styles.avtoQator}>
-                <Ionicons name="document-text-outline" size={18} color={C.accent} />
+                <Ionicons name="document-text-outline" size={18} color={C.qizilBelgi} />
                 <View style={styles.flex1}>
                   <Text style={styles.avtoSana}>{x.sana}</Text>
                   <Text style={styles.tahlilMeta}>{hajm(x.hajm)}</Text>
@@ -321,7 +325,7 @@ export default function Akkaunt() {
         {importZaxira ? (
           <Card style={styles.card}>
             <View style={styles.zaxiraRow}>
-              <Ionicons name="time-outline" size={18} color={C.accent} />
+              <Ionicons name="time-outline" size={18} color={C.qizilBelgi} />
               <View style={styles.flex1}>
                 <Text style={styles.zaxiraBosh}>Oldingi holat saqlangan</Text>
                 <Text style={styles.tahlilMeta}>{importZaxira.akkaunt || "Nomsiz akkaunt"} · {sanaVaqt(importZaxira.vaqt)}</Text>
@@ -359,7 +363,7 @@ const styles = temaStil(() => StyleSheet.create({
   matn:     { fontSize: T.sm, color: C.sub, lineHeight: 20 },
 
   secHead:  { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: S[3] },
-  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1 },
+  secTitle: { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flexShrink: 1 },
 
   chips:    { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: S[3], marginBottom: S[4] },
   chip:     { paddingVertical: 5, paddingHorizontal: 10, borderRadius: R.pill, backgroundColor: C.surface, borderWidth: 1, borderColor: C.borderSoft },

@@ -10,7 +10,7 @@ export function YakunIzoh() {
   if (!kunYakunlangan) return null;
   return (
     <View style={styles.quti} testID="yakun-izoh">
-      <Ionicons name="moon-outline" size={14} color={C.accent} />
+      <Ionicons name="moon-outline" size={14} color={C.qizilBelgi} />
       <Text style={styles.matn}>Bugungi kun yakunlangan — yangi yozuv ertangi ({yozuvSanasi()}) hisobiga tushadi.</Text>
     </View>
   );

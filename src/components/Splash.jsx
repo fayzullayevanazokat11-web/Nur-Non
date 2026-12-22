@@ -1,6 +1,7 @@
 // Ochilish ekrani — za'faron fonda to'q "Non" logosi, pastda Rishton lagani. ~2.2s.
 import { useEffect, useRef } from "react";
 import { View, Text, Image, Animated, StyleSheet } from "react-native";
+import { NaqshFon } from "./Naqsh";
 import { C, temaStil } from "../theme";
 
 const LOGO = require("../../assets/logo-belgi.png");
@@ -23,6 +24,7 @@ export function Splash({ onDone }) {
 
   return (
     <View style={styles.wrap}>
+      <NaqshFon rang={C.brandQizil} kuch={0.12} />
       <Animated.View style={[styles.markaz, { opacity: op, transform: [{ scale: sc }] }]}>
         <Image source={LOGO} style={styles.logo} resizeMode="contain" />
         <Text style={styles.sub}>Boshqaruv tizimi</Text>

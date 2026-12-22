@@ -16,8 +16,11 @@ export const TEMALAR = {
   // "Za'faron" palitrasi — Rishton lagani tuzilishi bilan. ASOSIY ranglar: za'faron sariq va bug'doy.
   //   brand / sariq — tepa qism, tanlangan bo'lim va tanlovlar, asosiy tugma (ustida doim to'q matn);
   //   bugdoy — ikonka doiralari va yumshoq bloklar, bugdoyToq — e'tibor kartasi, bg/panel ham bug'doy tusida.
-  // YORDAMCHI (kam): barg yashili (accent) — ikonka, ijobiy raqam, havola, "bajarildi" belgisi;
-  //   g'isht rangi (red) — qarz/xarajat summasi va xavfli harakat.
+  // IKKINCHI rang: anor-g'isht (qizil / onQizil — to'ldirilgan doira, menyu/orqaga tugmasi, sonli belgi, lagan
+  //   hoshiyasi; qizilBelgi — och/to'q fondagi ikonka va mayda sarlavha). Yozuvli katta tugmalar qizil EMAS.
+  // YORDAMCHI (kam): barg yashili (accent) — ijobiy raqam, tahrirlash/havola, "bajarildi" belgisi;
+  //   red — qarz/xarajat summasi va xavfli harakat.
+  //   naqsh — fon va karta burchagidagi mayin naqshlar: bug'doy tusida (och qizil naqsh pushtiga o'xshab qoladi).
   // Foydalanuvchi talabi: pushti va ko'ksifat (firuza) rang YO'Q, qizil asosiy rang bo'lmaydi.
   // Kalit "non" bo'lib qolgan — foydalanuvchining saqlangan tanlovi yo'qolmasin.
   non: {
@@ -30,7 +33,8 @@ export const TEMALAR = {
       border: "#E6D3AB", borderSoft: "#F1E4C8",
       brand: "#FFC02E", onBrand: "#2A1C06", onBrandSub: "#5E4310",
       sariq: "#FFC02E", onSariq: "#2A1C06", onSariqSub: "#5E4310",
-      bugdoy: "#FAEDCF", bugdoyToq: "#F0D8A0", bugdoyChiziq: "#E8D09A",
+      bugdoy: "#FAEDCF", bugdoyToq: "#F0D8A0", bugdoyChiziq: "#E8D09A", naqsh: "#DDB767",
+      qizil: "#962D14", onQizil: "#FFF3D9", qizilBelgi: "#962D14", brandQizil: "#872610",
       accent: "#3B6424",      // barg yashili
       red: "#A8401B",         // qarz / xarajat / o'chirish
       text: "#2A1C06", sub: "#624E2B", muted: "#79643E",
@@ -49,25 +53,26 @@ export const TEMALAR = {
       border: "#4D3F27", borderSoft: "#3A2F1D",
       brand: "#EDB02B", onBrand: "#2A1C06", onBrandSub: "#533A0C",
       sariq: "#FFC02E", onSariq: "#2A1C06", onSariqSub: "#5E4310",
-      bugdoy: "#3B2F1A", bugdoyToq: "#4C3B1C", bugdoyChiziq: "#645026",
-      accent: "#B5CC7A", red: "#F2A074",
+      bugdoy: "#3B2F1A", bugdoyToq: "#4C3B1C", bugdoyChiziq: "#645026", naqsh: "#8A6A2C",
+      qizil: "#AE3D1B", onQizil: "#FFF3D9", qizilBelgi: "#F0935F", brandQizil: "#7A200C",
+      accent: "#B5CC7A", red: "#F0935F",
       text: "#FAF0DA", sub: "#DBC79D", muted: "#AD9A74",
       onAccent: "#1A2408", onAccentSub: "#3A4A18",
       bar: "#251E12",
       dangerBg: "#3A2418", dangerBorder: "#5E3B26",
       accentBg: "#33291A", accentBorder: "#5A4824",
       overlay: "rgba(0,0,0,0.6)",
-      musbat: "#B5CC7A", manfiy: "#F2A074",
+      musbat: "#B5CC7A", manfiy: "#F0935F",
     },
   },
 };
 
 // Doira ikonkalar uchun ranglar juftligi [fon, ikonka rangi]
 export const doira = (tur) =>
-  tur === "gisht" ? [C.bugdoyToq, joriy === "tun" ? "#F2B48C" : "#8F3B16"]
+  tur === "gisht" ? [C.qizil, C.onQizil]
   : tur === "sariq" ? [C.sariq, C.onSariq]
   : tur === "yashil" ? [C.accent, C.onAccent]
-  : [C.bugdoy, C.accent];
+  : [C.bugdoy, C.qizilBelgi];
 
 // Hosila tokenlar (eski nomlar ham ishlayveradi)
 const toliq = (r) => ({

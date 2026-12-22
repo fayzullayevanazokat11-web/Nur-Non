@@ -55,7 +55,7 @@ export function MarkazMenyu({ onYop }) {
         kichrayish={0.98}
         style={styles.row}
       >
-        <View style={styles.icon}><Ionicons name="person-circle-outline" size={22} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="person-circle-outline" size={22} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>Akkaunt va ma'lumotlar</Text>
           <Text style={styles.sub} numberOfLines={1}>{akkauntNomi ? `${akkauntNomi} · ` : ""}Ma'lumotlarni yuborish va qabul qilish</Text>
@@ -71,7 +71,7 @@ export function MarkazMenyu({ onYop }) {
         kichrayish={0.98}
         style={styles.row}
       >
-        <View style={styles.icon}><Ionicons name="calculator-outline" size={20} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="calculator-outline" size={20} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>Non kalkulyatori</Text>
           <Text style={styles.sub}>Mijozga tez hisob · qarz yoki optomga o'tkazish</Text>
@@ -87,7 +87,7 @@ export function MarkazMenyu({ onYop }) {
         kichrayish={0.98}
         style={styles.row}
       >
-        <View style={styles.icon}><Ionicons name="archive-outline" size={20} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="archive-outline" size={20} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>Tarixdagilar</Text>
           <Text style={styles.sub}>O'chirish, nollash, haydash · 7 kun · qaytarish mumkin</Text>
@@ -104,7 +104,7 @@ export function MarkazMenyu({ onYop }) {
         kichrayish={0.98}
         style={styles.row}
       >
-        <View style={styles.icon}><Ionicons name="document-text-outline" size={20} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="document-text-outline" size={20} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>PDFlar arxivi</Text>
           <Text style={styles.sub}>Kunlik hisobotlar rasmlari bilan · 30 kun</Text>
@@ -115,7 +115,7 @@ export function MarkazMenyu({ onYop }) {
       <View style={styles.divider} />
 
       <View style={styles.row}>
-        <View style={styles.icon}><Ionicons name="language-outline" size={20} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="language-outline" size={20} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>Yozuv</Text>
           <Text style={styles.sub}>Butun ilova matni</Text>
@@ -139,7 +139,7 @@ export function MarkazMenyu({ onYop }) {
 
       {/* Kechki eslatma va salom — doim yoqiq (o'chirib bo'lmaydi); faqat bildirishnoma ruxsati so'raladi */}
       <View style={styles.row}>
-        <View style={styles.icon}><Ionicons name="alarm-outline" size={20} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="alarm-outline" size={20} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>Kechki eslatma</Text>
           <Text style={styles.sub}>Har kuni {ESLATMA_SOAT}:00 da, kun yakunlanmagan bo'lsa</Text>
@@ -154,7 +154,7 @@ export function MarkazMenyu({ onYop }) {
       <View style={styles.divider} />
 
       <View style={styles.row}>
-        <View style={styles.icon}><Ionicons name="sunny-outline" size={20} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="sunny-outline" size={20} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>Salom va kun xulosasi</Text>
           <Text style={styles.sub}>Tunda 03:00 da xulosa, ertalab salom</Text>
@@ -175,7 +175,7 @@ export function MarkazMenyu({ onYop }) {
         kichrayish={0.98}
         style={styles.row}
       >
-        <View style={styles.icon}><Ionicons name="help-buoy-outline" size={20} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="help-buoy-outline" size={20} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>Yo'riqnoma</Text>
           <Text style={styles.sub}>Dastur bilan qisqacha tanishuv</Text>
@@ -186,7 +186,7 @@ export function MarkazMenyu({ onYop }) {
       <View style={styles.divider} />
 
       <View style={styles.row}>
-        <View style={styles.icon}><Ionicons name="color-palette-outline" size={20} color={C.accent} /></View>
+        <View style={styles.icon}><Ionicons name="color-palette-outline" size={20} color={C.qizilBelgi} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>Dizayn</Text>
           <Text style={styles.sub}>Ilova ranglari</Text>

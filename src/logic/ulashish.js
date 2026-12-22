@@ -24,7 +24,7 @@ const USLUB = `
   .rasmSahifa img { width: 100%; height: 262mm; object-fit: contain; }
   .rasmSahifa .rt { font-size: 11px; color: #624E2B; font-weight: 700; margin-top: 6px; text-align: center; }
   .bosh { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #FFC02E; padding-bottom: 12px; margin-bottom: 18px; }
-  .brend { font-size: 22px; font-weight: 800; color: #7A5200; }
+  .brend { font-size: 22px; font-weight: 800; color: #962D14; }
   .akk { font-size: 13px; color: #624E2B; margin-top: 2px; }
   .sana { font-size: 13px; color: #624E2B; text-align: right; }
   h1 { font-size: 18px; margin: 0 0 4px; }

@@ -14,6 +14,7 @@ import { router } from "expo-router";
 import { ExpandableCard, yopKartalar } from "../../src/components/ExpandableCard";
 import { Guruh } from "../../src/components/Guruh";
 import { ScrollBox } from "../../src/components/ScrollBox";
+import { NaqshChiziq } from "../../src/components/Naqsh";
 import { C, T, S, R, temaStil } from "../../src/theme";
 import { omborBalans, zaxiraMatni, omborKattaBirlik, bugunSana, sonOl } from "../../src/logic/hisob";
 import { omborRoyxati } from "../../src/logic/konstantalar";
@@ -239,8 +240,9 @@ export default function Ombor() {
         {(omborSorovlar || []).length > 0 && (
           <>
             <View style={styles.secHead}>
-              <Ionicons name="documents-outline" size={13} color={C.sub} />
+              <Ionicons name="documents-outline" size={13} color={C.qizilBelgi} />
               <Text style={styles.secTitle}>OMBOR SO'ROVNOMALARI</Text>
+              <NaqshChiziq />
               <Text style={styles.secCount}>{omborSorovlar.length} ta</Text>
             </View>
             {omborSorovlar.map((sorov) => (
@@ -421,7 +423,7 @@ const styles = temaStil(() => StyleSheet.create({
 
   // So'rovnomalar
   secHead:   { flexDirection: "row", alignItems: "center", gap: 6, marginTop: S[6], marginBottom: S[3] },
-  secTitle:  { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flex: 1 },
+  secTitle:  { fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 1, flexShrink: 1 },
   secCount:  { fontSize: T.sm, color: C.sub, fontWeight: "700" },
   sorov:     { marginBottom: S[3] },
   sorovHead: { flexDirection: "row", alignItems: "flex-start", marginBottom: S[3] },

@@ -10,6 +10,7 @@ import { View, Text, Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { Lagan } from "./Lagan";
+import { Hoshiya, HOSHIYA_H } from "./Naqsh";
 import { TepaJoy } from "./ScrollBox";
 import { C, T, S, temaStil } from "../theme";
 
@@ -20,9 +21,10 @@ export function SahifaSarlavha({ eyebrow, title, qiymat, birlik, subtitle, orqag
   return (
     <View style={[styles.wrap, { paddingTop: tepaJoy > 0 ? tepaJoy + 2 : S[3] }]}>
       <Lagan />
+      <Hoshiya />
       {orqaga ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Orqaga" onPress={orqagaQayt} sezgiTuri="otish" hitSlop={10} style={styles.orqaga}>
-          <Ionicons name="arrow-back" size={22} color={C.onBrand} />
+          <Ionicons name="arrow-back" size={22} color={C.onQizil} />
         </Pressable>
       ) : null}
       <View style={styles.matn}>
@@ -40,10 +42,10 @@ export function SahifaSarlavha({ eyebrow, title, qiymat, birlik, subtitle, orqag
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  wrap:     { backgroundColor: C.brand, borderBottomLeftRadius: 32, borderBottomRightRadius: 32, paddingHorizontal: S[5], paddingBottom: S[6], overflow: "hidden", minHeight: 150 },
-  orqaga:   { width: 44, height: 44, borderRadius: 22, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", marginBottom: S[4] },
+  wrap:     { backgroundColor: C.brand, borderBottomLeftRadius: 32, borderBottomRightRadius: 32, paddingHorizontal: S[5], paddingBottom: S[5] + HOSHIYA_H, overflow: "hidden", minHeight: 156 },
+  orqaga:   { width: 44, height: 44, borderRadius: 22, backgroundColor: C.qizil, alignItems: "center", justifyContent: "center", marginBottom: S[4] },
   matn:     { marginRight: 124 }, // naqsh ustiga yozuv chiqmaydi
-  eyebrow:  { fontSize: 11, color: C.onBrandSub, fontWeight: "600", letterSpacing: 1.2 },
+  eyebrow:  { fontSize: 11, color: C.brandQizil, fontWeight: "700", letterSpacing: 1.2 },
   title:    { fontSize: T.xl, lineHeight: 34, color: C.onBrand, fontWeight: "800", letterSpacing: -0.4, marginTop: 4 },
   titleKichik:{ fontSize: T.md, color: C.onBrand, fontWeight: "600", marginTop: 4 },
   qiymat:   { fontSize: 30, color: C.onBrand, fontWeight: "800", letterSpacing: -0.6, marginTop: 4 },
