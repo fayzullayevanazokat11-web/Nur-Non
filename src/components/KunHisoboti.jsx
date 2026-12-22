@@ -148,7 +148,7 @@ const styles = temaStil(() => StyleSheet.create({
   eslatma:     { fontSize: T.xs, color: C.sub, marginTop: S[3], lineHeight: 17 },
   plitkalar:   { flexDirection: "row", gap: S[2], marginBottom: S[4] },
   plitka:      { flex: 1, backgroundColor: C.card, borderRadius: R.md, borderWidth: 1, borderColor: C.borderSoft, paddingVertical: S[3], paddingHorizontal: S[3] },
-  plitkaAjrat: { borderColor: C.accent + "55" },
+  plitkaAjrat: { borderColor: C.bugdoyChiziq },
   plitkaNom:   { fontSize: 10, color: C.muted, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.6 },
   plitkaVal:   { fontSize: T.md, color: C.text, fontWeight: "800", marginTop: 4 },
   plitkaBirlik:{ fontSize: 10, color: C.muted, marginTop: 1 },

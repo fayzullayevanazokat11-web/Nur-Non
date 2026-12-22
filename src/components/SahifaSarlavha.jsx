@@ -1,4 +1,4 @@
-// Yagona sahifa tepasi — barcha bo'limlarda bir xil: chetdan chetgacha to'q yashil rang, pastki burchaklari yumaloq,
+// Yagona sahifa tepasi — barcha bo'limlarda bir xil: chetdan chetgacha za'faron rang, pastki burchaklari yumaloq,
 // o'ng chetida Rishton lagani. ScrollBox'ning `sarlavha` qismiga beriladi (kontent bilan birga suriladi).
 //   (←)  EYEBROW            ← yumaloq oq orqaga tugmasi — faqat ichki sahifalarda
 //        Sarlavha
@@ -22,7 +22,7 @@ export function SahifaSarlavha({ eyebrow, title, qiymat, birlik, subtitle, orqag
       <Lagan />
       {orqaga ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Orqaga" onPress={orqagaQayt} sezgiTuri="otish" hitSlop={10} style={styles.orqaga}>
-          <Ionicons name="arrow-back" size={22} color={C.brand} />
+          <Ionicons name="arrow-back" size={22} color={C.onBrand} />
         </Pressable>
       ) : null}
       <View style={styles.matn}>
@@ -41,7 +41,7 @@ export function SahifaSarlavha({ eyebrow, title, qiymat, birlik, subtitle, orqag
 
 const styles = temaStil(() => StyleSheet.create({
   wrap:     { backgroundColor: C.brand, borderBottomLeftRadius: 32, borderBottomRightRadius: 32, paddingHorizontal: S[5], paddingBottom: S[6], overflow: "hidden", minHeight: 150 },
-  orqaga:   { width: 44, height: 44, borderRadius: 22, backgroundColor: C.onBrand, alignItems: "center", justifyContent: "center", marginBottom: S[4] },
+  orqaga:   { width: 44, height: 44, borderRadius: 22, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", marginBottom: S[4] },
   matn:     { marginRight: 124 }, // naqsh ustiga yozuv chiqmaydi
   eyebrow:  { fontSize: 11, color: C.onBrandSub, fontWeight: "600", letterSpacing: 1.2 },
   title:    { fontSize: T.xl, lineHeight: 34, color: C.onBrand, fontWeight: "800", letterSpacing: -0.4, marginTop: 4 },

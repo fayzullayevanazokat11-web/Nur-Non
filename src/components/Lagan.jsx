@@ -1,4 +1,4 @@
-// Rishton lagani naqshi — to'q yashil rangli tepa qismning o'ng chetida, yarmi ekrandan tashqarida turadi.
+// Rishton lagani naqshi — za'faron rangli tepa qismning o'ng chetida, yarmi ekrandan tashqarida turadi.
 // Suzuvchi bar va uning ostidagi sarlavha naqshni aynan bir joyga chizadi: scroll boshida ikkalasi bitta butun
 // lagan bo'lib ko'rinadi. `tepa` — ota elementning tepasi status bar chizig'idan qancha yuqorida ekani.
 import { Image, StyleSheet } from "react-native";

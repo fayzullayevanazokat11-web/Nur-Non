@@ -114,7 +114,7 @@ export function ExpandableCard({ header, children, defaultOpen = false, ochKalit
 
 const styles = temaStil(() => StyleSheet.create({
   card:       { padding: 0 },
-  ichkiOchiq: { backgroundColor: C.accent + "08" },
+  ichkiOchiq: { backgroundColor: C.bugdoy },
   // Sarlavha matni uzun bo'lsa o'raladi — chevron bilan to'qnashmaydi (orasida doim bo'sh joy)
   head:       { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[4], paddingHorizontal: S[5] },
   headClosed: { borderRadius: R.lg },

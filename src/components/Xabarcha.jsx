@@ -38,13 +38,13 @@ export function Xabarcha() {
       accessibilityLiveRegion="polite"
       style={[styles.quti, { bottom: insets.bottom + 110, opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }]}
     >
-      <Ionicons name="checkmark-circle" size={18} color={C.onAccent} />
+      <Ionicons name="checkmark-circle" size={18} color={C.onSariq} />
       <Text style={styles.matn}>{matn}</Text>
     </Animated.View>
   );
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  quti: { position: "absolute", alignSelf: "center", flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.accent, borderRadius: R.pill, paddingVertical: 10, paddingHorizontal: 18, shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } }, // elevation yo'q: Android'da shaffoflik animatsiyasida soya chetlari qorayardi
-  matn: { fontSize: T.sm, fontWeight: "800", color: C.onAccent },
+  quti: { position: "absolute", alignSelf: "center", flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.sariq, borderRadius: R.pill, paddingVertical: 10, paddingHorizontal: 18, shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } }, // elevation yo'q: Android'da shaffoflik animatsiyasida soya chetlari qorayardi
+  matn: { fontSize: T.sm, fontWeight: "800", color: C.onSariq },
 }));

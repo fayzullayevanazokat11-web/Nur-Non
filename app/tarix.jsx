@@ -152,9 +152,9 @@ export default function Tarix() {
 const styles = temaStil(() => StyleSheet.create({
   belgi:    { flexDirection: "row", alignItems: "center", gap: 3, paddingVertical: 2, paddingHorizontal: 7, borderRadius: R.pill, marginRight: S[2] },
   belgiPast:{ backgroundColor: C.red + "14" },
-  belgiYaxshi:{ backgroundColor: C.accent + "14" },
+  belgiYaxshi:{ backgroundColor: C.bugdoy },
   belgiTxt: { fontSize: 11, fontWeight: "800" },
-  tahlil:   { backgroundColor: C.accent + "0D", borderRadius: R.sm, padding: S[3], marginBottom: S[3] },
+  tahlil:   { backgroundColor: C.bugdoy, borderRadius: R.sm, padding: S[3], marginBottom: S[3] },
   tahlilPast:{ backgroundColor: C.red + "0D" },
   tahlilBosh:{ fontSize: T.sm, fontWeight: "800", color: C.text },
   tahlilMatn:{ fontSize: T.xs, color: C.sub, marginTop: 3, lineHeight: 17 },
@@ -183,7 +183,7 @@ const styles = temaStil(() => StyleSheet.create({
   histDiv:  { height: 1, backgroundColor: C.borderSoft, marginVertical: S[2] },
 
   // Kun oxiri — alohida ajralib turuvchi box
-  kunOxiriBox: { marginTop: S[3], marginBottom: S[2], backgroundColor: C.accent + "0D", borderWidth: 1, borderColor: C.accent + "2E", borderRadius: R.md, paddingVertical: S[2], paddingHorizontal: S[3] },
+  kunOxiriBox: { marginTop: S[3], marginBottom: S[2], backgroundColor: C.bugdoy, borderWidth: 1, borderColor: C.bugdoyChiziq, borderRadius: R.md, paddingVertical: S[2], paddingHorizontal: S[3] },
   kunOxiriLbl: { fontSize: T.sm, color: C.text, fontWeight: "800", flex: 1 },
   kunOxiriVal: { fontSize: T.md, fontWeight: "800", marginLeft: S[2] },
   kunOxiriHint:{ fontSize: 10, color: C.muted, marginTop: 2, fontStyle: "italic" },

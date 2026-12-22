@@ -20,8 +20,8 @@ function Tugma({ nom, icon, onPress, asosiy, xavfli }) {
       onPress={onPress}
       style={({ pressed }) => [styles.tugma, asosiy && styles.tugmaAsosiy, xavfli && styles.tugmaXavfli, pressed && { opacity: 0.75 }]}
     >
-      <Ionicons name={icon} size={15} color={asosiy ? C.onAccent : xavfli ? C.red : C.accent} />
-      <Text style={[styles.tugmaTxt, asosiy && { color: C.onAccent }, xavfli && { color: C.red }]} numberOfLines={1}>{nom}</Text>
+      <Ionicons name={icon} size={15} color={asosiy ? C.onSariq : xavfli ? C.red : C.accent} />
+      <Text style={[styles.tugmaTxt, asosiy && { color: C.onSariq }, xavfli && { color: C.red }]} numberOfLines={1}>{nom}</Text>
     </Pressable>
   );
 }
@@ -60,7 +60,7 @@ export function TestMaydoni({ onYop }) {
   return (
     <View style={styles.wrap}>
       <View style={styles.bosh}>
-        <View style={[styles.icon, test && styles.iconTest]}><Ionicons name="flask-outline" size={20} color={test ? C.onAccent : C.accent} /></View>
+        <View style={[styles.icon, test && styles.iconTest]}><Ionicons name="flask-outline" size={20} color={test ? C.onSariq : C.accent} /></View>
         <View style={styles.flex1}>
           <Text style={styles.label}>{test ? "Test maydoni ochiq" : "Test maydoni"}</Text>
           <Text style={styles.sub}>
@@ -84,8 +84,8 @@ export function TestMaydoni({ onYop }) {
                   onPress={() => { sezgi("bos"); tezlikQoy(x.k); }}
                   style={[styles.tezlik, faol && styles.tezlikFaol]}
                 >
-                  <Text style={[styles.tezlikNom, faol && { color: C.onAccent }]}>{x.nom}</Text>
-                  <Text style={[styles.tezlikIzoh, faol && { color: C.onAccentSub }]} numberOfLines={1}>{x.izoh}</Text>
+                  <Text style={[styles.tezlikNom, faol && { color: C.onSariq }]}>{x.nom}</Text>
+                  <Text style={[styles.tezlikIzoh, faol && { color: C.onSariqSub }]} numberOfLines={1}>{x.izoh}</Text>
                 </Pressable>
               );
             })}
@@ -109,20 +109,20 @@ export function TestMaydoni({ onYop }) {
 const styles = temaStil(() => StyleSheet.create({
   wrap:      { paddingVertical: S[3], paddingHorizontal: S[4] },
   bosh:      { flexDirection: "row", alignItems: "center", gap: S[3] },
-  icon:      { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
-  iconTest:  { backgroundColor: C.accent },
+  icon:      { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy },
+  iconTest:  { backgroundColor: C.sariq },
   flex1:     { flex: 1 },
   label:     { fontSize: T.md, fontWeight: "800", color: C.text },
   sub:       { fontSize: T.xs, color: C.sub, marginTop: 2 },
   bolim:     { fontSize: 11, fontWeight: "800", color: C.sub, letterSpacing: 0.5, marginTop: S[3], marginBottom: 6 },
   tezliklar: { flexDirection: "row", gap: 6 },
   tezlik:    { flex: 1, alignItems: "center", paddingVertical: 8, paddingHorizontal: 4, borderRadius: R.md, backgroundColor: C.panel },
-  tezlikFaol:{ backgroundColor: C.accent },
+  tezlikFaol:{ backgroundColor: C.sariq },
   tezlikNom: { fontSize: T.sm, fontWeight: "800", color: C.text },
   tezlikIzoh:{ fontSize: 10, fontWeight: "600", color: C.muted, marginTop: 1 },
   tugmalar:  { flexDirection: "row", gap: S[2], marginTop: S[3] },
-  tugma:     { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 10, paddingHorizontal: 8, borderRadius: R.pill, borderWidth: 1, borderColor: C.accent + "55", backgroundColor: C.surface },
-  tugmaAsosiy:{ backgroundColor: C.accent, borderColor: C.accent },
+  tugma:     { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 10, paddingHorizontal: 8, borderRadius: R.pill, borderWidth: 1, borderColor: C.bugdoyChiziq, backgroundColor: C.surface },
+  tugmaAsosiy:{ backgroundColor: C.sariq, borderColor: C.sariq },
   tugmaXavfli:{ borderColor: C.red + "55" },
   tugmaTxt:  { fontSize: T.xs, fontWeight: "800", color: C.accent },
   oldingi:   { fontSize: 11, color: C.muted, marginTop: S[2] },

@@ -45,6 +45,6 @@ const styles = temaStil(() => StyleSheet.create({
   sub: { fontSize: T.sm, color: C.sub, marginBottom: S[5], lineHeight: 19 },
   errBox: { maxHeight: 200, backgroundColor: C.panel, borderRadius: R.md, padding: S[3], marginBottom: S[4] },
   err: { fontSize: 11, color: C.red, fontFamily: "monospace" },
-  btn: { backgroundColor: C.accent, paddingVertical: 14, borderRadius: R.md, alignItems: "center" },
-  btnTxt: { color: C.onAccent, fontSize: T.md, fontWeight: "800" },
+  btn: { backgroundColor: C.sariq, paddingVertical: 14, borderRadius: R.md, alignItems: "center" },
+  btnTxt: { color: C.onSariq, fontSize: T.md, fontWeight: "800" },
 }));

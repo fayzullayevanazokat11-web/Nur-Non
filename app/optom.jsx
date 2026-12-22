@@ -198,7 +198,7 @@ const styles = temaStil(() => StyleSheet.create({
   savatNom: { flex: 1, fontSize: T.sm, color: C.text },
   savatNarx:{ fontSize: T.xs, color: C.muted, width: 52, textAlign: "right" },
   savatInput:{ width: 70, borderWidth: 1, borderColor: C.border, borderRadius: R.sm, paddingVertical: 8, paddingHorizontal: 10, fontSize: T.sm, color: C.text, backgroundColor: C.surface, textAlign: "right" },
-  preview:  { marginTop: S[4], backgroundColor: C.accent + "0D", borderWidth: 1, borderColor: C.accent + "2E", borderRadius: R.md, padding: S[3] },
+  preview:  { marginTop: S[4], backgroundColor: C.bugdoy, borderWidth: 1, borderColor: C.bugdoyChiziq, borderRadius: R.md, padding: S[3] },
   previewRow:{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: S[1] },
   previewLabel:{ fontSize: T.sm, color: C.sub },
   previewVal:{ fontSize: T.md, fontWeight: "800", color: C.text },

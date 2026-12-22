@@ -18,7 +18,7 @@ export function BoshHolat({ icon = "sparkles-outline", sarlavha, matn, tugma, on
 
 const styles = temaStil(() => StyleSheet.create({
   card:     { alignItems: "center", paddingVertical: S[5] },
-  ikon:     { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14", marginBottom: S[3] },
+  ikon:     { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy, marginBottom: S[3] },
   sarlavha: { fontSize: T.md, fontWeight: "800", color: C.text, textAlign: "center" },
   matn:     { fontSize: T.sm, color: C.sub, textAlign: "center", marginTop: 4, lineHeight: 20 },
   tugma:    { marginTop: S[4], alignSelf: "stretch" },

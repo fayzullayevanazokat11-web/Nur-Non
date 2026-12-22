@@ -52,11 +52,11 @@ export function DateField({ value, onChange }) {
             <Text style={styles.headLabel}>Yil</Text>
             <View style={styles.navRow}>
               <Pressable accessibilityLabel="Oldingi yil" onPress={() => setYil(yil - 1)} hitSlop={10} style={({ pressed }) => [styles.navBtn, pressed && styles.navBtnPressed]}>
-                <Ionicons name="chevron-back" size={20} color={C.onAccent} />
+                <Ionicons name="chevron-back" size={20} color={C.onSariq} />
               </Pressable>
               <Text style={styles.navTitle}>{yil}</Text>
               <Pressable accessibilityLabel="Keyingi yil" onPress={() => setYil(yil + 1)} hitSlop={10} style={({ pressed }) => [styles.navBtn, pressed && styles.navBtnPressed]}>
-                <Ionicons name="chevron-forward" size={20} color={C.onAccent} />
+                <Ionicons name="chevron-forward" size={20} color={C.onSariq} />
               </Pressable>
             </View>
           </View>
@@ -65,11 +65,11 @@ export function DateField({ value, onChange }) {
             <Text style={styles.headLabel}>Oy</Text>
             <View style={styles.navRow}>
               <Pressable accessibilityLabel="Oldingi oy" onPress={() => oyOzgartir(-1)} hitSlop={10} style={({ pressed }) => [styles.navBtn, pressed && styles.navBtnPressed]}>
-                <Ionicons name="chevron-back" size={20} color={C.onAccent} />
+                <Ionicons name="chevron-back" size={20} color={C.onSariq} />
               </Pressable>
               <Text style={styles.navTitle}>{OYLAR[oy]}</Text>
               <Pressable accessibilityLabel="Keyingi oy" onPress={() => oyOzgartir(1)} hitSlop={10} style={({ pressed }) => [styles.navBtn, pressed && styles.navBtnPressed]}>
-                <Ionicons name="chevron-forward" size={20} color={C.onAccent} />
+                <Ionicons name="chevron-forward" size={20} color={C.onSariq} />
               </Pressable>
             </View>
           </View>
@@ -113,7 +113,7 @@ const styles = temaStil(() => StyleSheet.create({
   head:     { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: S[2] },
   headLabel:{ fontSize: T.xs, color: C.sub, fontWeight: "700", letterSpacing: 0.5, textTransform: "uppercase" },
   navRow:   { flexDirection: "row", alignItems: "center", gap: S[2] },
-  navBtn:   { width: 36, height: 36, alignItems: "center", justifyContent: "center", borderRadius: R.pill, backgroundColor: C.accent },
+  navBtn:   { width: 36, height: 36, alignItems: "center", justifyContent: "center", borderRadius: R.pill, backgroundColor: C.sariq },
   navBtnPressed: { opacity: 0.75, transform: [{ scale: 0.95 }] },
   navTitle: { fontSize: T.sm, fontWeight: "800", color: C.text, minWidth: 84, textAlign: "center" },
   hafta:    { flexDirection: "row", marginBottom: S[1], marginTop: S[2] },
@@ -121,11 +121,11 @@ const styles = temaStil(() => StyleSheet.create({
   grid:     { flexDirection: "row", flexWrap: "wrap" },
   kun:      { width: `${100 / 7}%`, aspectRatio: 1, alignItems: "center", justifyContent: "center" },
   kunTxt:   { fontSize: T.sm, color: C.text, width: 32, height: 32, borderRadius: 16, textAlign: "center", textAlignVertical: "center", lineHeight: 32 },
-  kunTxtTanlangan: { backgroundColor: C.accent, color: C.onAccent, fontWeight: "800", overflow: "hidden" },
+  kunTxtTanlangan: { backgroundColor: C.sariq, color: C.onSariq, fontWeight: "800", overflow: "hidden" },
   kunBugun: { color: C.accent, fontWeight: "800" },
   actions:  { flexDirection: "row", gap: S[2], marginTop: S[3] },
-  bugunBtn: { flex: 1, alignItems: "center", paddingVertical: 11, borderRadius: R.md, backgroundColor: C.accent },
-  bugunTxt: { fontSize: T.sm, fontWeight: "800", color: C.onAccent },
+  bugunBtn: { flex: 1, alignItems: "center", paddingVertical: 11, borderRadius: R.md, backgroundColor: C.sariq },
+  bugunTxt: { fontSize: T.sm, fontWeight: "800", color: C.onSariq },
   yopBtn:   { flex: 1, alignItems: "center", paddingVertical: 11, borderRadius: R.md, borderWidth: 1, borderColor: C.border },
   yopTxt:   { fontSize: T.sm, fontWeight: "700", color: C.sub },
 }));

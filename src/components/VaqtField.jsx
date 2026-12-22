@@ -68,11 +68,11 @@ function Stepper({ nom, qiymat, kam, kop }) {
       <Text style={styles.stepNom}>{nom}</Text>
       <View style={styles.stepQator}>
         <Pressable accessibilityLabel={`${nom}: kamaytirish`} onPress={kam} hitSlop={6} style={({ pressed }) => [styles.stepBtn, pressed && styles.pressed]}>
-          <Ionicons name="remove" size={18} color={C.onAccent} />
+          <Ionicons name="remove" size={18} color={C.onSariq} />
         </Pressable>
         <Text style={styles.stepVal}>{qiymat}</Text>
         <Pressable accessibilityLabel={`${nom}: oshirish`} onPress={kop} hitSlop={6} style={({ pressed }) => [styles.stepBtn, pressed && styles.pressed]}>
-          <Ionicons name="add" size={18} color={C.onAccent} />
+          <Ionicons name="add" size={18} color={C.onSariq} />
         </Pressable>
       </View>
     </View>
@@ -89,12 +89,12 @@ const styles = temaStil(() => StyleSheet.create({
   stepper:  { alignItems: "center" },
   stepNom:  { fontSize: 11, color: C.sub, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 },
   stepQator:{ flexDirection: "row", alignItems: "center", gap: S[2] },
-  stepBtn:  { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: C.accent },
+  stepBtn:  { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: C.sariq },
   pressed:  { opacity: 0.75, transform: [{ scale: 0.95 }] },
   stepVal:  { fontSize: 26, fontWeight: "800", color: C.text, minWidth: 40, textAlign: "center" },
   actions:  { flexDirection: "row", gap: S[2], marginTop: S[3] },
-  hozirBtn: { flex: 1, alignItems: "center", paddingVertical: 11, borderRadius: R.md, backgroundColor: C.accent },
-  hozirTxt: { fontSize: T.sm, fontWeight: "800", color: C.onAccent },
+  hozirBtn: { flex: 1, alignItems: "center", paddingVertical: 11, borderRadius: R.md, backgroundColor: C.sariq },
+  hozirTxt: { fontSize: T.sm, fontWeight: "800", color: C.onSariq },
   yopBtn:   { flex: 1, alignItems: "center", paddingVertical: 11, borderRadius: R.md, borderWidth: 1, borderColor: C.border },
   yopTxt:   { fontSize: T.sm, fontWeight: "700", color: C.sub },
 }));

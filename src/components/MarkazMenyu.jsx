@@ -4,7 +4,7 @@
 //   • Tarixdagilar — o'chirilgan narsalar (7 kun), qaytarish mumkin
 //   • PDFlar arxivi — kunlik hisobot PDF'lari (30 kun)
 //   • Yozuv — Lotin / Кирилл (butun ilova matni darhol o'zgaradi)
-//   • Dizayn — mavzu tanlovi (Atlas — yorug', Tun — qorong'i, Avto — telefon sozlamasiga qarab)
+//   • Dizayn — mavzu tanlovi (Za'faron — yorug', Tun — qorong'i, Avto — telefon sozlamasiga qarab)
 // Menyu FAQAT logotip bosilganda ochiladi; boshqa bo'limga o'tilganda, dasturdan
 // chiqilganda yoki dizayn almashganda yopiladi.
 import { PRUJINA, PRUJINA_YUMSHOQ } from "../logic/fizika";
@@ -205,17 +205,17 @@ export function MarkazMenyu({ onYop }) {
               style={({ pressed }) => [styles.tema, pressed && styles.temaPressed]}
             >
               <View style={[styles.namuna, { backgroundColor: t.ranglar.card, borderColor: tanlangan ? C.accent : C.border }, tanlangan && styles.namunaTanlangan]}>
-                {/* Avto — yarmi Atlas, yarmi Tun */}
+                {/* Avto — yarmi Za'faron, yarmi Tun */}
                 {t.avto && <View style={[styles.avtoYarim, { backgroundColor: TEMALAR.tun.ranglar.card }]} />}
                 <View style={[styles.namunaBar, { backgroundColor: t.ranglar.brand }]} />
                 <View style={styles.namunaQator}>
-                  <View style={[styles.namunaNuqta, { backgroundColor: t.ranglar.sariq }]} />
+                  <View style={[styles.namunaNuqta, { backgroundColor: t.ranglar.bugdoyToq }]} />
                   <View style={[styles.namunaNuqta, { backgroundColor: t.ranglar.accent }]} />
                   <View style={[styles.namunaChiziq, { backgroundColor: t.ranglar.muted }]} />
                 </View>
                 {tanlangan && (
-                  <View style={[styles.belgi, { backgroundColor: C.accent }]}>
-                    <Ionicons name="checkmark" size={11} color={C.onAccent} />
+                  <View style={[styles.belgi, { backgroundColor: C.sariq }]}>
+                    <Ionicons name="checkmark" size={11} color={C.onSariq} />
                   </View>
                 )}
               </View>
@@ -240,28 +240,28 @@ function DoimYoqiq() {
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  doim:      { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 5, paddingHorizontal: 9, borderRadius: R.pill, backgroundColor: C.accent + "14" },
+  doim:      { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 5, paddingHorizontal: 9, borderRadius: R.pill, backgroundColor: C.bugdoy },
   doimTxt:   { fontSize: 11, fontWeight: "800", color: C.accent },
-  ruxsatBtn: { paddingVertical: 7, paddingHorizontal: 11, borderRadius: R.pill, backgroundColor: C.accent },
-  ruxsatTxt: { fontSize: 11, fontWeight: "800", color: C.onAccent },
+  ruxsatBtn: { paddingVertical: 7, paddingHorizontal: 11, borderRadius: R.pill, backgroundColor: C.sariq },
+  ruxsatTxt: { fontSize: 11, fontWeight: "800", color: C.onSariq },
   avtoYarim: { position: "absolute", top: 0, bottom: 0, right: 0, width: "50%" },
   avtoIzoh:  { fontSize: 10, color: C.muted, textAlign: "center", marginTop: 1 },
   // Fon va chegarani tashqi qobiq beradi (xiralashgan fon) — bu yerda faqat kontent
   wrap:      { overflow: "hidden" },
   row:       { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[3], paddingHorizontal: S[4] },
   rowPressed:{ opacity: 0.75 },
-  icon:      { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  icon:      { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy },
   flex1:     { flex: 1 },
   label:     { fontSize: T.md, fontWeight: "800", color: C.text },
   sub:       { fontSize: T.xs, color: C.sub, marginTop: 2 },
-  badge:     { minWidth: 24, height: 24, paddingHorizontal: 7, borderRadius: 12, backgroundColor: C.accent, alignItems: "center", justifyContent: "center" },
-  badgeTxt:  { fontSize: 12, fontWeight: "800", color: C.onAccent },
+  badge:     { minWidth: 24, height: 24, paddingHorizontal: 7, borderRadius: 12, backgroundColor: C.sariq, alignItems: "center", justifyContent: "center" },
+  badgeTxt:  { fontSize: 12, fontWeight: "800", color: C.onSariq },
   divider:   { height: StyleSheet.hairlineWidth, backgroundColor: C.borderSoft, marginHorizontal: S[4] },
   seg:       { flexDirection: "row", backgroundColor: C.panel, borderRadius: R.pill, padding: 3 },
   segBtn:    { paddingVertical: 7, paddingHorizontal: 12, borderRadius: R.pill },
-  segBtnActive: { backgroundColor: C.accent },
+  segBtnActive: { backgroundColor: C.sariq },
   segTxt:    { fontSize: T.xs, fontWeight: "700", color: C.sub },
-  segTxtActive: { color: C.onAccent },
+  segTxtActive: { color: C.onSariq },
 
   temalar:   { flexDirection: "row", gap: S[2], paddingHorizontal: S[4], paddingBottom: S[4] },
   tema:      { flex: 1, alignItems: "center" },

@@ -1,4 +1,4 @@
-// Ochilish ekrani — to'q yashil fonda oq "Non" logosi, pastda Rishton lagani. ~2.2s.
+// Ochilish ekrani — za'faron fonda to'q "Non" logosi, pastda Rishton lagani. ~2.2s.
 import { useEffect, useRef } from "react";
 import { View, Text, Image, Animated, StyleSheet } from "react-native";
 import { C, temaStil } from "../theme";
@@ -45,7 +45,7 @@ const styles = temaStil(() => StyleSheet.create({
   },
   markaz: { alignItems: "center", marginBottom: 120 },
   logo:   { width: 210, height: 77, tintColor: C.onBrand },
-  sub:    { fontSize: 15, color: C.sariq, marginTop: 14, letterSpacing: 1.2, fontWeight: "600" },
+  sub:    { fontSize: 15, color: C.onBrandSub, marginTop: 14, letterSpacing: 1.2, fontWeight: "600" },
   lagan:  { position: "absolute", bottom: -170, alignSelf: "center" },
   laganRasm: { width: 340, height: 340 },
 }));

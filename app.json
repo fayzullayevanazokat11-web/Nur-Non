@@ -8,16 +8,16 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
-    "backgroundColor": "#27491F",
-    "primaryColor": "#27491F",
-    "splash": { "backgroundColor": "#27491F" },
+    "backgroundColor": "#FFC02E",
+    "primaryColor": "#FFC02E",
+    "splash": { "backgroundColor": "#FFC02E" },
     "newArchEnabled": true,
     "assetBundlePatterns": ["**/*"],
     "android": {
       "package": "com.nurnon.app",
       "versionCode": 4,
       "permissions": ["android.permission.CAMERA", "android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"],
-      "backgroundColor": "#27491F",
+      "backgroundColor": "#FFC02E",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#FFFFFF"
@@ -29,7 +29,7 @@
     },
     "plugins": [
       "expo-router",
-      ["expo-notifications", { "color": "#27491F" }],
+      ["expo-notifications", { "color": "#FFC02E" }],
       ["expo-font", { "fonts": ["./assets/fonts/Ionicons.ttf", "./assets/fonts/Rubik_400Regular.ttf", "./assets/fonts/Rubik_500Medium.ttf", "./assets/fonts/Rubik_600SemiBold.ttf", "./assets/fonts/Rubik_700Bold.ttf"] }],
       ["expo-image-picker", {
         "photosPermission": "Ertalabgi qop rasmlarini galereyadan tanlash uchun ruxsat kerak.",

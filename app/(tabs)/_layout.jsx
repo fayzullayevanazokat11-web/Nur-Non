@@ -29,7 +29,7 @@ const ICONS = {
 };
 
 // Panel ekran pastiga yopishgan, tepa burchaklari yumaloq; tanlangan bo'lim ikonka+yozuvni o'rab turgan
-// to'q yashil rangli yumaloq fon bilan belgilanadi.
+// za'faron rangli yumaloq fon bilan belgilanadi.
 const ICHKI = 8; // panel ichki chegarasi
 const PARDA_KUCHI = 0.8; // menyu ochiqligida orqa fon qorayishi (C.overlay ustiga ko'paytiriladi)
 

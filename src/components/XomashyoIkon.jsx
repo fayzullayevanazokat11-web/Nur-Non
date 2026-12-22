@@ -98,7 +98,7 @@ export function BosiladiganIkon({ onPress, label, children, style, ochiq, belgi 
       {children}
       {belgi && (
         <View style={[styles.qalam, ochiq && styles.qalamOchiq]}>
-          <Ionicons name={ochiq ? "close" : "pencil"} size={8} color={ochiq ? C.onAccent : C.accent} />
+          <Ionicons name={ochiq ? "close" : "pencil"} size={8} color={ochiq ? C.onSariq : C.accent} />
         </View>
       )}
     </Pressable>
@@ -130,7 +130,7 @@ export function IkonTanlov({ variantlar, tanlangan, onTanla, onYop, sarlavha = "
               onPress={() => { onTanla(k); onYop?.(); }}
               style={({ pressed }) => [styles.variant, faol && styles.variantFaol, pressed && styles.bosildi]}
             >
-              <Rasm kalit={k} size={22} color={faol ? C.onAccent : C.sub} />
+              <Rasm kalit={k} size={22} color={faol ? C.onSariq : C.sub} />
             </Pressable>
           );
         })}
@@ -140,15 +140,15 @@ export function IkonTanlov({ variantlar, tanlangan, onTanla, onYop, sarlavha = "
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  quti:   { borderRadius: R.sm, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  quti:   { borderRadius: R.sm, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy },
   bosildi:{ opacity: 0.7, transform: [{ scale: 0.94 }] },
-  qalam:  { position: "absolute", right: -4, bottom: -4, width: 16, height: 16, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: C.card, borderWidth: 1, borderColor: C.accent + "55" },
-  qalamOchiq: { backgroundColor: C.accent, borderColor: C.accent },
-  kichikOchiq:{ borderRadius: 6, backgroundColor: C.accent + "22" },
+  qalam:  { position: "absolute", right: -4, bottom: -4, width: 16, height: 16, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: C.card, borderWidth: 1, borderColor: C.bugdoyChiziq },
+  qalamOchiq: { backgroundColor: C.sariq, borderColor: C.sariq },
+  kichikOchiq:{ borderRadius: 6, backgroundColor: C.bugdoy },
   panel:  { marginTop: S[2], marginBottom: S[2], borderWidth: 1, borderColor: C.borderSoft, borderRadius: R.md, padding: S[3], backgroundColor: C.surface },
   panelBosh: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: S[2] },
   panelSarlavha: { fontSize: T.xs, fontWeight: "800", color: C.sub, letterSpacing: 0.4 },
   grid:   { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   variant:{ width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.borderSoft, backgroundColor: C.card },
-  variantFaol: { backgroundColor: C.accent, borderColor: C.accent },
+  variantFaol: { backgroundColor: C.sariq, borderColor: C.sariq },
 }));

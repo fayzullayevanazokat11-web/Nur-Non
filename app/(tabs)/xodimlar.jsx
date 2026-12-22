@@ -351,7 +351,7 @@ function KartaWrap({ w, ochTahrir, ochir, haydash, tatildanQaytar, qaytarish, ta
             <Text style={styles.lavozim}>{getLavozimLabel(w)}</Text>
           </View>
           {w.holat === "Ta'tilda" && (
-            <View style={[styles.tatilBadge, { backgroundColor: C.accent + "14" }]}>
+            <View style={[styles.tatilBadge, { backgroundColor: C.bugdoy }]}>
               <Ionicons name="airplane-outline" size={12} color={C.accent} />
               <Text style={[styles.tatilBadgeTxt, { color: C.accent }]}>Ta'tilda</Text>
             </View>
@@ -424,20 +424,20 @@ const styles = temaStil(() => StyleSheet.create({
   input:     { borderWidth: 1, borderColor: C.border, borderRadius: R.md, paddingVertical: 12, paddingHorizontal: 14, fontSize: T.md, color: C.text, backgroundColor: C.surface },
   lavGrid:   { flexDirection: "row", flexWrap: "wrap", gap: S[2] },
   lavBtn:    { width: "47%", flexDirection: "row", alignItems: "center", gap: S[2], borderWidth: 1, borderColor: C.border, borderRadius: R.md, paddingVertical: 11, paddingHorizontal: 11, backgroundColor: "transparent" },
-  lavBtnActive:{ borderColor: C.accent, backgroundColor: C.accent + "0D" },
+  lavBtnActive:{ borderColor: C.accent, backgroundColor: C.bugdoy },
   lavLabel:  { fontSize: T.sm, color: C.sub, fontWeight: "600", flexShrink: 1 },
   lavLabelActive:{ color: C.accent, fontWeight: "700" },
   turRow:    { flexDirection: "row", gap: S[2] },
   turBtn:    { flex: 1, alignItems: "center", paddingVertical: 12, borderRadius: R.md, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
-  turBtnActive:{ backgroundColor: C.accent, borderColor: C.accent },
+  turBtnActive:{ backgroundColor: C.sariq, borderColor: C.sariq },
   turTxt:    { fontSize: T.sm, fontWeight: "700", color: C.sub },
-  turTxtActive:{ color: C.onAccent },
+  turTxtActive:{ color: C.onSariq },
   nonRow:    { flexDirection: "row", alignItems: "center", gap: S[2], marginBottom: S[2] },
   nonNom:    { flex: 1, fontSize: T.sm, color: C.text },
   nonInput:  { width: 120, borderWidth: 1, borderColor: C.border, borderRadius: R.sm, paddingVertical: 9, paddingHorizontal: 12, fontSize: T.sm, color: C.text, backgroundColor: C.surface, textAlign: "right" },
   holatRow:  { flexDirection: "row", gap: S[2] },
   holatBtn:  { flex: 1, borderWidth: 1, borderColor: C.border, borderRadius: R.md, paddingVertical: 11, alignItems: "center" },
-  holatBtnActive:{ borderColor: C.accent, backgroundColor: C.accent + "0D" },
+  holatBtnActive:{ borderColor: C.accent, backgroundColor: C.bugdoy },
   holatTxt:  { fontSize: T.sm, color: C.sub, fontWeight: "600" },
   holatTxtActive:{ color: C.accent, fontWeight: "700" },
   hintSm:    { fontSize: 11, color: C.muted, marginTop: 5 },
@@ -458,7 +458,7 @@ const styles = temaStil(() => StyleSheet.create({
   bodyTop:   { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   statePill: { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 3, paddingHorizontal: 10, borderRadius: R.pill },
   stateTxt:  { fontSize: 11, fontWeight: "700", letterSpacing: 0.2 },
-  tatilBadge:{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.accent + "14", paddingVertical: 3, paddingHorizontal: 8, borderRadius: R.pill },
+  tatilBadge:{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.bugdoy, paddingVertical: 3, paddingHorizontal: 8, borderRadius: R.pill },
   tatilBadgeTxt:{ fontSize: 10, fontWeight: "700", color: C.accent, letterSpacing: 0.2 },
   haq:       { fontSize: T.sm, fontWeight: "800", color: C.accent },
   telQator:  { flexDirection: "row", alignItems: "center", gap: 6, marginTop: S[2], alignSelf: "flex-start" },

@@ -9,7 +9,7 @@ function initials(name = "") {
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
-const TURLAR = ["bugdoy", "yashil", "sariq", "och"];
+const TURLAR = ["gisht", "yashil", "sariq", "bugdoy"];
 const turi = (n = "") => TURLAR[[...String(n)].reduce((s, c) => s + c.charCodeAt(0), 0) % TURLAR.length];
 
 export function Avatar({ name, size = 44 }) {

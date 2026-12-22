@@ -31,21 +31,21 @@ export function KechkiEslatma({ korinadi }) {
   return (
     <Bosma accessibilityRole="button" accessibilityLabel="Kechki eslatma: kunni yakunlash" onPress={() => router.push("/qop")} style={styles.wrap} testID="kechki-eslatma">
       <Animated.View style={[styles.ikon, { transform: [{ scale }] }]}>
-        <Ionicons name="moon" size={20} color={C.onAccent} />
+        <Ionicons name="moon" size={20} color={C.onSariq} />
       </Animated.View>
       <View style={styles.flex1}>
         <Text style={styles.nom}>Kun oxiri — kunni yakunlash vaqti</Text>
         <Text style={styles.izoh} numberOfLines={2}>Qop, sut va rasmlarni tekshirib, «Kunni yakunlash»ni bosing</Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={C.onAccentSub} />
+      <Ionicons name="chevron-forward" size={18} color={C.onSariqSub} />
     </Bosma>
   );
 }
 
 const styles = temaStil(() => StyleSheet.create({
-  wrap:  { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.accent, borderRadius: R.lg, paddingVertical: S[3], paddingHorizontal: S[4], marginBottom: S[4] },
-  ikon:  { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.18)" },
+  wrap:  { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.sariq, borderRadius: R.lg, paddingVertical: S[3], paddingHorizontal: S[4], marginBottom: S[4] },
+  ikon:  { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.45)" },
   flex1: { flex: 1 },
-  nom:   { fontSize: T.md, fontWeight: "800", color: C.onAccent },
-  izoh:  { fontSize: 11, fontWeight: "600", color: C.onAccentSub, marginTop: 2, lineHeight: 15 },
+  nom:   { fontSize: T.md, fontWeight: "800", color: C.onSariq },
+  izoh:  { fontSize: 11, fontWeight: "600", color: C.onSariqSub, marginTop: 2, lineHeight: 15 },
 }));

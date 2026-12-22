@@ -269,7 +269,7 @@ export default function Qarzlar() {
                       />
                     </View>
                     <Pressable accessibilityLabel={`${g.ism}: to'lov qo'shish`} onPress={() => tolovKirit(g)} style={({ pressed }) => [styles.tolovBtn, pressed && styles.pressed]}>
-                      <Ionicons name="add" size={18} color={C.onAccent} />
+                      <Ionicons name="add" size={18} color={C.onSariq} />
                       <Text style={styles.tolovBtnTxt}>To'lov</Text>
                     </Pressable>
                   </View>
@@ -335,7 +335,7 @@ const styles = temaStil(() => StyleSheet.create({
   savatNom: { flex: 1, fontSize: T.sm, color: C.text },
   savatNarx:{ fontSize: T.xs, color: C.muted, width: 52, textAlign: "right" },
   savatInput:{ width: 70, borderWidth: 1, borderColor: C.border, borderRadius: R.sm, paddingVertical: 8, paddingHorizontal: 10, fontSize: T.sm, color: C.text, backgroundColor: C.surface, textAlign: "right" },
-  preview:  { marginTop: S[4], backgroundColor: C.accent + "0D", borderWidth: 1, borderColor: C.accent + "2E", borderRadius: R.md, padding: S[3] },
+  preview:  { marginTop: S[4], backgroundColor: C.bugdoy, borderWidth: 1, borderColor: C.bugdoyChiziq, borderRadius: R.md, padding: S[3] },
   previewRow:{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: S[1] },
   previewLabel:{ fontSize: T.sm, color: C.sub },
   previewVal:{ fontSize: T.md, fontWeight: "800", color: C.text },
@@ -368,8 +368,8 @@ const styles = temaStil(() => StyleSheet.create({
   xulosaL:  { fontSize: 11, color: C.muted, fontWeight: "700" },
   xulosaV:  { fontSize: T.sm, color: C.text, fontWeight: "800", marginTop: 2 },
   tolovBox: { flexDirection: "row", gap: S[2], alignItems: "center" },
-  tolovBtn: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.accent, borderRadius: R.md, paddingVertical: 12, paddingHorizontal: 14 },
-  tolovBtnTxt:{ fontSize: T.sm, fontWeight: "800", color: C.onAccent },
+  tolovBtn: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.sariq, borderRadius: R.md, paddingVertical: 12, paddingHorizontal: 14 },
+  tolovBtnTxt:{ fontSize: T.sm, fontWeight: "800", color: C.onSariq },
   toliqBtn: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", marginTop: S[3] },
   tarixSarlavha:{ fontSize: 11, color: C.muted, fontWeight: "800", letterSpacing: 1.2, marginTop: S[4], marginBottom: S[2] },
   tarixQator:{ flexDirection: "row", alignItems: "center", gap: S[2], paddingVertical: S[2], borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },

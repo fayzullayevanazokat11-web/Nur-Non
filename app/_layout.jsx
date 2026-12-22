@@ -115,8 +115,8 @@ export default function RootLayout() {
       <ErrorBoundary>
         <AppDataProvider key={avlod}>
           <View style={[styles.ildiz, { backgroundColor: C.bg }]}>
-            {/* Hamma sahifaning tepasi to'q yashil rangda — status bar yozuvlari oq */}
-            <StatusBar style="light" />
+            {/* Hamma sahifaning tepasi za'faron rangda — status bar yozuvlari to'q */}
+            <StatusBar style="dark" />
             <ThemeProvider value={navTema}>
               <Stack key={`${tema}-${avlod}`} screenOptions={{ headerShown: false, animation: "fade", contentStyle: { backgroundColor: C.bg } }}>
                 <Stack.Screen name="(tabs)" />

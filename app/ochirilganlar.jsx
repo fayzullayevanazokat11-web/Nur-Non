@@ -161,7 +161,7 @@ export default function Ochirilganlar() {
                     onPress={() => qaytarish(y)}
                     style={({ pressed }) => [styles.qaytarBtn, pressed && styles.pressed]}
                   >
-                    <Ionicons name="arrow-undo-outline" size={16} color={C.onAccent} />
+                    <Ionicons name="arrow-undo-outline" size={16} color={C.onSariq} />
                     <Text style={styles.qaytarTxt}>Qaytarish</Text>
                   </Pressable>
                 </View>
@@ -180,25 +180,25 @@ const styles = temaStil(() => StyleSheet.create({
   flex1:    { flex: 1 },
   bosh:     { fontSize: T.sm, color: C.muted, lineHeight: 20 },
 
-  xabar:    { flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.accent + "14", borderRadius: R.md, paddingVertical: S[2], paddingHorizontal: S[3], marginBottom: S[3] },
+  xabar:    { flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.bugdoy, borderRadius: R.md, paddingVertical: S[2], paddingHorizontal: S[3], marginBottom: S[3] },
   xabarTxt: { fontSize: T.sm, fontWeight: "700", color: C.accent },
 
   chips:    { gap: S[2], paddingBottom: S[3] },
   chip:     { paddingVertical: 7, paddingHorizontal: 14, borderRadius: R.pill, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
-  chipActive: { backgroundColor: C.accent, borderColor: C.accent },
+  chipActive: { backgroundColor: C.sariq, borderColor: C.sariq },
   chipTxt:  { fontSize: T.xs, fontWeight: "700", color: C.sub },
-  chipTxtActive: { color: C.onAccent },
+  chipTxtActive: { color: C.onSariq },
 
   item:     { marginBottom: S[3] },
   itemRow:  { flexDirection: "row", alignItems: "flex-start", gap: S[3] },
-  itemIcon: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  itemIcon: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy },
   itemTur:  { fontSize: 11, color: C.muted, fontWeight: "800", letterSpacing: 0.8, textTransform: "uppercase" },
   itemNom:  { fontSize: T.md, color: C.text, fontWeight: "700", marginTop: 2 },
   itemMeta: { fontSize: T.xs, color: C.sub, marginTop: 4 },
   actions:  { flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: S[3], marginTop: S[3], paddingTop: S[3], borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },
   delBtn:   { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: C.red + "12" },
   delImg:   { width: 18, height: 18, tintColor: C.red },
-  qaytarBtn:{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: C.accent, borderRadius: R.pill, paddingVertical: 9, paddingHorizontal: 16 },
-  qaytarTxt:{ fontSize: T.sm, fontWeight: "800", color: C.onAccent },
+  qaytarBtn:{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: C.sariq, borderRadius: R.pill, paddingVertical: 9, paddingHorizontal: 16 },
+  qaytarTxt:{ fontSize: T.sm, fontWeight: "800", color: C.onSariq },
   pressed:  { opacity: 0.7, transform: [{ scale: 0.97 }] },
 }));

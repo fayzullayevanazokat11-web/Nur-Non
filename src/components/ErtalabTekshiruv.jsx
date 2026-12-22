@@ -119,7 +119,7 @@ export function ErtalabTekshiruv({ kunYopiq, onDavomat }) {
         {tugallangan ? (
           <View style={styles.boshIkonTayyor}><Ionicons name="checkmark" size={20} color={C.onAccent} /></View>
         ) : (
-          <Halqa ulush={qadamlar.length ? bajarildi / qadamlar.length : 0} olcham={46} rang={C.onSariq} iz={C.onSariq + "2E"}>
+          <Halqa ulush={qadamlar.length ? bajarildi / qadamlar.length : 0} olcham={46} rang={C.accent} iz={C.text + "24"}>
             <Text style={styles.halqaSoni}>{bajarildi}/{qadamlar.length}</Text>
           </Halqa>
         )}
@@ -132,7 +132,7 @@ export function ErtalabTekshiruv({ kunYopiq, onDavomat }) {
           </Text>
         </View>
         {tugallangan && <Text style={styles.tayyorSoat}>{soat(ertalab.tugallandi)}</Text>}
-        <Ionicons name={ertalabPanel ? "chevron-up" : "chevron-down"} size={18} color={tugallangan ? C.sub : C.onSariq} />
+        <Ionicons name={ertalabPanel ? "chevron-up" : "chevron-down"} size={18} color={tugallangan ? C.sub : C.text} />
       </Bosma>
 
       {ertalabPanel && (
@@ -212,7 +212,7 @@ export function ErtalabQadamBelgisi({ qadam, matn }) {
       <Ionicons name="sunny-outline" size={18} color={C.accent} />
       <Text style={styles.qadamBelgiTxt}>{matn}</Text>
       <Pressable accessibilityRole="button" accessibilityLabel="Tekshiruvga qaytish" onPress={tayyor} sezgiTuri={false} style={({ pressed }) => [styles.qadamBelgiBtn, pressed && { opacity: 0.8 }]}>
-        <Ionicons name="checkmark" size={14} color={C.onAccent} />
+        <Ionicons name="checkmark" size={14} color={C.onSariq} />
         <Text style={styles.qadamBelgiBtnTxt}>Tayyor</Text>
       </Pressable>
     </View>
@@ -222,10 +222,10 @@ export function ErtalabQadamBelgisi({ qadam, matn }) {
 const styles = temaStil(() => StyleSheet.create({
   flex1:     { flex: 1 },
   wrap:      { marginBottom: S[4] },
-  bosh:      { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.sariq, borderRadius: R.xl, paddingVertical: S[3], paddingHorizontal: S[4] },
-  halqaSoni: { fontSize: 12, fontWeight: "800", color: C.onSariq },
-  boshNom:   { fontSize: T.md, fontWeight: "800", color: C.onSariq },
-  boshIzoh:  { fontSize: T.xs, fontWeight: "500", color: C.onSariqSub, marginTop: 2 },
+  bosh:      { flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.bugdoyToq, borderRadius: R.xl, paddingVertical: S[3], paddingHorizontal: S[4] },
+  halqaSoni: { fontSize: 12, fontWeight: "800", color: C.text },
+  boshNom:   { fontSize: T.md, fontWeight: "800", color: C.text },
+  boshIzoh:  { fontSize: T.xs, fontWeight: "500", color: C.sub, marginTop: 2 },
   panel:     { marginTop: S[2], backgroundColor: C.card, borderRadius: R.lg, borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft, paddingHorizontal: S[4], paddingTop: S[1], paddingBottom: S[4] },
   qadam:     { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[2] },
   qadamChiziq:{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },
@@ -249,8 +249,8 @@ const styles = temaStil(() => StyleSheet.create({
   belgiUst:  { marginTop: 13 },
   sutBosh:   { flexDirection: "row", alignItems: "center", gap: S[3], marginBottom: S[2] },
   tayyorSoat:{ fontSize: T.xs, fontWeight: "700", color: C.sub },
-  qadamBelgi:{ flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.accent + "12", borderRadius: R.md, borderWidth: 1, borderColor: C.accent + "33", paddingVertical: S[2], paddingLeft: S[3], paddingRight: S[2], marginBottom: S[4] },
+  qadamBelgi:{ flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.bugdoy, borderRadius: R.md, borderWidth: 1, borderColor: C.bugdoyChiziq, paddingVertical: S[2], paddingLeft: S[3], paddingRight: S[2], marginBottom: S[4] },
   qadamBelgiTxt:{ flex: 1, fontSize: T.sm, fontWeight: "700", color: C.text },
-  qadamBelgiBtn:{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.accent, borderRadius: R.pill, paddingVertical: 7, paddingHorizontal: 12 },
-  qadamBelgiBtnTxt:{ fontSize: T.xs, fontWeight: "800", color: C.onAccent },
+  qadamBelgiBtn:{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.sariq, borderRadius: R.pill, paddingVertical: 7, paddingHorizontal: 12 },
+  qadamBelgiBtnTxt:{ fontSize: T.xs, fontWeight: "800", color: C.onSariq },
 }));

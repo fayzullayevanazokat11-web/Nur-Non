@@ -233,15 +233,15 @@ export default function IshlabChiqarish() {
 
         <View style={styles.segment}>
           <Pressable style={[styles.seg, tab === "assortiment" && styles.segActive]} onPress={() => tabTanla("assortiment")}>
-            <Ionicons name="grid-outline" size={15} color={tab === "assortiment" ? C.onAccent : C.sub} />
+            <Ionicons name="grid-outline" size={15} color={tab === "assortiment" ? C.onSariq : C.sub} />
             <Text style={[styles.segTxt, tab === "assortiment" && styles.segTxtActive]}>Assortiment</Text>
           </Pressable>
           <Pressable style={[styles.seg, tab === "narx" && styles.segActive]} onPress={() => tabTanla("narx")}>
-            <Ionicons name="leaf-outline" size={15} color={tab === "narx" ? C.onAccent : C.sub} />
+            <Ionicons name="leaf-outline" size={15} color={tab === "narx" ? C.onSariq : C.sub} />
             <Text style={[styles.segTxt, tab === "narx" && styles.segTxtActive]}>Xomashyo</Text>
           </Pressable>
           <Pressable style={[styles.seg, tab === "tannarx" && styles.segActive]} onPress={() => tabTanla("tannarx")}>
-            <Ionicons name="calculator-outline" size={15} color={tab === "tannarx" ? C.onAccent : C.sub} />
+            <Ionicons name="calculator-outline" size={15} color={tab === "tannarx" ? C.onSariq : C.sub} />
             <Text style={[styles.segTxt, tab === "tannarx" && styles.segTxtActive]}>Tannarx</Text>
           </Pressable>
         </View>
@@ -429,9 +429,9 @@ const styles = temaStil(() => StyleSheet.create({
   gap14:     { height: S[4] },
   segment:   { flexDirection: "row", gap: S[1], backgroundColor: C.panel, borderRadius: R.lg, padding: 5 },
   seg:       { flexGrow: 1, flexShrink: 1, flexBasis: "auto", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, paddingVertical: 12, paddingHorizontal: 6, borderRadius: R.md },
-  segActive: { backgroundColor: C.accent },
+  segActive: { backgroundColor: C.sariq },
   segTxt:    { fontSize: T.sm, fontWeight: "700", color: C.sub },
-  segTxtActive: { color: C.onAccent },
+  segTxtActive: { color: C.onSariq },
 
   // Inline forma
   formCard:  { marginBottom: S[5] },
@@ -441,9 +441,9 @@ const styles = temaStil(() => StyleSheet.create({
   input:     { borderWidth: 1, borderColor: C.border, borderRadius: R.md, paddingVertical: 12, paddingHorizontal: 14, fontSize: T.md, color: C.text, backgroundColor: C.surface },
   turRow:    { flexDirection: "row", gap: S[2] },
   turBtn:    { flex: 1, alignItems: "center", paddingVertical: 12, borderRadius: R.md, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
-  turBtnActive:{ backgroundColor: C.accent, borderColor: C.accent },
+  turBtnActive:{ backgroundColor: C.sariq, borderColor: C.sariq },
   turTxt:    { fontSize: T.sm, fontWeight: "700", color: C.sub },
-  turTxtActive:{ color: C.onAccent },
+  turTxtActive:{ color: C.onSariq },
   ingEditRow:{ flexDirection: "row", alignItems: "center", gap: S[2], marginBottom: S[2] },
   ingEditNomQ:{ flex: 1, flexDirection: "row", alignItems: "center", gap: 6 },
   ingEditNom:{ flex: 1, fontSize: T.sm, color: C.text },
@@ -453,7 +453,7 @@ const styles = temaStil(() => StyleSheet.create({
   xamirTxt:  { flex: 1, fontSize: T.xs, color: C.sub, fontWeight: "600" },
   xamirQalin:{ fontWeight: "800", color: C.text },
   xamirNatija:{ fontSize: T.md, fontWeight: "800", color: C.accent },
-  foydaBox:  { backgroundColor: C.accent + "0D", borderWidth: 1, borderColor: C.accent + "2E", borderRadius: R.md, paddingVertical: S[3], paddingHorizontal: S[3], marginTop: S[3] },
+  foydaBox:  { backgroundColor: C.bugdoy, borderWidth: 1, borderColor: C.bugdoyChiziq, borderRadius: R.md, paddingVertical: S[3], paddingHorizontal: S[3], marginTop: S[3] },
   foydaLine: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   foydaLbl:  { fontSize: T.sm, color: C.sub },
   foydaSub:  { fontSize: T.sm, color: C.text, fontWeight: "700" },
@@ -473,7 +473,7 @@ const styles = temaStil(() => StyleSheet.create({
   flex1:     { flex: 1 },
   // Non kartasi sarlavhasi — ikonka, nom, belgi, narx va dona foydasi
   nonBosh:   { flexDirection: "row", alignItems: "center", gap: S[3] },
-  nonIkon:   { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "16", borderWidth: 1, borderColor: C.accent + "26" },
+  nonIkon:   { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy, borderWidth: 1, borderColor: C.bugdoyChiziq },
   nonIkonTashqi: { backgroundColor: C.panel, borderColor: C.borderSoft },
   nonNom:    { fontSize: T.md + 1, fontWeight: "800", color: C.text, letterSpacing: -0.2 },
   nonMeta:   { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4, flexWrap: "wrap" },
@@ -482,7 +482,7 @@ const styles = temaStil(() => StyleSheet.create({
   nonNarx:   { fontSize: T.md + 1, fontWeight: "800", color: C.text },
   nonFoyda:  { fontSize: 11, fontWeight: "700", color: C.accent, marginTop: 2 },
   chip:      { alignSelf: "flex-start", paddingVertical: 2, paddingHorizontal: 8, borderRadius: R.pill },
-  chipOz:    { backgroundColor: C.accent + "16" },
+  chipOz:    { backgroundColor: C.bugdoy },
   chipTashqi:{ backgroundColor: C.panel },
   chipTxt:   { fontSize: 10, fontWeight: "800", letterSpacing: 0.2 },
   row:       { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: S[2] },

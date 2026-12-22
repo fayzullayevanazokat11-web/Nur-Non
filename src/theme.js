@@ -2,7 +2,7 @@
 // spacing (S), radius (R) va yumshoq soya (shadow).
 // RN'da fontSize/spacing SON bo'ladi (px emas).
 //
-// MAVZULAR: foydalanuvchi Markaz menyusidan dizaynni almashtiradi (Atlas — yorug',
+// MAVZULAR: foydalanuvchi Markaz menyusidan dizaynni almashtiradi (Za'faron — yorug',
 // Tun — qorong'i). `C` — joriy mavzu ranglari (jonli obyekt, almashganda yangilanadi).
 // Uslublar `temaStil(() => StyleSheet.create({...}))` bilan e'lon qilinadi —
 // mavzu almashganda o'zi qayta hisoblanadi. Ekranlar app/_layout.jsx'da qayta chiziladi.
@@ -13,59 +13,61 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 // Har bir mavzu: bir xil kalitlar to'plami. Grafik ranglari (musbat/manfiy)
 // dataviz validator bilan karta foniga nisbatan tekshirilgan.
 export const TEMALAR = {
-  // "Atlas" palitrasi — Rishton lagani tuzilishi, atlasning iliq ranglari bilan:
-  //   o'rmon yashili (brand) — tepa qism va tanlangan bo'lim; barg yashili (accent) — ko'rsatkich, ikonka, tanlov;
-  //   za'faron (sariq) — asosiy tugma va e'tibor kartasi (ustida doim to'q matn); bug'doy — yumshoq fonlar;
-  //   g'isht rangi (red) — faqat qarz/xarajat summasi va xavfli harakatda.
+  // "Za'faron" palitrasi — Rishton lagani tuzilishi bilan. ASOSIY ranglar: za'faron sariq va bug'doy.
+  //   brand / sariq — tepa qism, tanlangan bo'lim va tanlovlar, asosiy tugma (ustida doim to'q matn);
+  //   bugdoy — ikonka doiralari va yumshoq bloklar, bugdoyToq — e'tibor kartasi, bg/panel ham bug'doy tusida.
+  // YORDAMCHI (kam): barg yashili (accent) — ikonka, ijobiy raqam, havola, "bajarildi" belgisi;
+  //   g'isht rangi (red) — qarz/xarajat summasi va xavfli harakat.
   // Foydalanuvchi talabi: pushti va ko'ksifat (firuza) rang YO'Q, qizil asosiy rang bo'lmaydi.
-  // Kontrast tekshirilgan (matn uchun kamida 4,5:1): barg/oq 6,9 · o'rmon/oq 10,2 · ikkilamchi/oq 7,5.
   // Kalit "non" bo'lib qolgan — foydalanuvchining saqlangan tanlovi yo'qolmasin.
   non: {
-    nom: "Atlas", qorongi: false,
+    nom: "Za'faron", qorongi: false,
     ranglar: {
-      bg: "#FAF7EE",          // asosiy ekran foni — un oqi
+      bg: "#FBF3E0",          // asosiy ekran foni — och bug'doy
       surface: "#FFFFFF",     // input/inset
       card: "#FFFFFF",        // kartalar — oq
-      panel: "#F1ECDC",       // ichki band / chuqurroq
-      border: "#E1D9C2", borderSoft: "#EDE7D6",
-      brand: "#27491F", onBrand: "#FFFFFF", onBrandSub: "#DCE6C8",
-      sariq: "#FFC02E", onSariq: "#1F1A08", onSariqSub: "#5E4310",
+      panel: "#F3E5C6",       // ichki band / chuqurroq
+      border: "#E6D3AB", borderSoft: "#F1E4C8",
+      brand: "#FFC02E", onBrand: "#2A1C06", onBrandSub: "#5E4310",
+      sariq: "#FFC02E", onSariq: "#2A1C06", onSariqSub: "#5E4310",
+      bugdoy: "#FAEDCF", bugdoyToq: "#F0D8A0", bugdoyChiziq: "#E8D09A",
       accent: "#3B6424",      // barg yashili
       red: "#A8401B",         // qarz / xarajat / o'chirish
-      text: "#1D1E14", sub: "#57563F", muted: "#6C6952",
+      text: "#2A1C06", sub: "#624E2B", muted: "#79643E",
       onAccent: "#FFFFFF", onAccentSub: "#DCE8C8",
       bar: "#FFFFFF",
-      dangerBg: "#FAEEDD", dangerBorder: "#EBD0AE",
-      accentBg: "#EAF0DC", accentBorder: "#CBDAB0",
-      overlay: "rgba(24,26,14,0.5)",
+      dangerBg: "#FAE6D3", dangerBorder: "#EBC7A4",
+      accentBg: "#FAEDCF", accentBorder: "#E8D09A",
+      overlay: "rgba(42,28,6,0.5)",
       musbat: "#3B6424", manfiy: "#C2571A", // grafik: foyda / zarar (zarar nol chizig'idan pastda)
     },
   },
   tun: {
     nom: "Tun", qorongi: true,
     ranglar: {
-      bg: "#12130C", surface: "#181A11", card: "#1F2116", panel: "#2B2E1F",
-      border: "#41452E", borderSoft: "#30331F",
-      brand: "#2C4F1F", onBrand: "#FFFFFF", onBrandSub: "#DCE6C8",
-      sariq: "#FFC02E", onSariq: "#1F1A08", onSariqSub: "#5E4310",
-      accent: "#AFCB72", red: "#F2A074",
-      text: "#F5F2E2", sub: "#CFCDAE", muted: "#A3A283",
+      bg: "#15110A", surface: "#1B160D", card: "#251E12", panel: "#33291A",
+      border: "#4D3F27", borderSoft: "#3A2F1D",
+      brand: "#EDB02B", onBrand: "#2A1C06", onBrandSub: "#533A0C",
+      sariq: "#FFC02E", onSariq: "#2A1C06", onSariqSub: "#5E4310",
+      bugdoy: "#3B2F1A", bugdoyToq: "#4C3B1C", bugdoyChiziq: "#645026",
+      accent: "#B5CC7A", red: "#F2A074",
+      text: "#FAF0DA", sub: "#DBC79D", muted: "#AD9A74",
       onAccent: "#1A2408", onAccentSub: "#3A4A18",
-      bar: "#1F2116",
-      dangerBg: "#33241A", dangerBorder: "#563A27",
-      accentBg: "#2A331A", accentBorder: "#455429",
+      bar: "#251E12",
+      dangerBg: "#3A2418", dangerBorder: "#5E3B26",
+      accentBg: "#33291A", accentBorder: "#5A4824",
       overlay: "rgba(0,0,0,0.6)",
-      musbat: "#AFCB72", manfiy: "#F2A074",
+      musbat: "#B5CC7A", manfiy: "#F2A074",
     },
   },
 };
 
 // Doira ikonkalar uchun ranglar juftligi [fon, ikonka rangi]
 export const doira = (tur) =>
-  tur === "bugdoy" ? (joriy === "tun" ? ["#4A3A20", "#F3D9A8"] : ["#F5E6CC", "#8F3B16"])
+  tur === "gisht" ? [C.bugdoyToq, joriy === "tun" ? "#F2B48C" : "#8F3B16"]
   : tur === "sariq" ? [C.sariq, C.onSariq]
   : tur === "yashil" ? [C.accent, C.onAccent]
-  : [C.accentBg, C.accent];
+  : [C.bugdoy, C.accent];
 
 // Hosila tokenlar (eski nomlar ham ishlayveradi)
 const toliq = (r) => ({

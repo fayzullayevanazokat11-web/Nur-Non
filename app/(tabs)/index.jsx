@@ -156,10 +156,10 @@ export default function Markaz() {
         {/* PUL OQIMI — Qarzlar / Optom / Karta / Xarajat: 2×2 katak */}
         <KorsatkichQatori
           items={[
-            { label: "Qarzlar", rang: "bugdoy", image: ICONS.qarz, qiymat: qarz.summa ? ixcham(qarz.summa) : "0", birlik: qarz.kishi ? `${qarz.kishi} kishi` : "so'm", soni: qarz.kishi, onPress: () => router.push("/qarzlar") },
+            { label: "Qarzlar", rang: "gisht", image: ICONS.qarz, qiymat: qarz.summa ? ixcham(qarz.summa) : "0", birlik: qarz.kishi ? `${qarz.kishi} kishi` : "so'm", soni: qarz.kishi, onPress: () => router.push("/qarzlar") },
             { label: "Optom", rang: "yashil", image: ICONS.optom, qiymat: optom.summa ? ixcham(optom.summa) : "0", birlik: optom.soni ? `${optom.soni} ta · bugun` : "bugun", onPress: () => router.push("/optom") },
             { label: "Karta", rang: "sariq", image: ICONS.karta, qiymat: karta.summa ? ixcham(karta.summa) : "0", birlik: karta.soni ? `${karta.soni} ta · bugun` : "bugun", onPress: () => router.push("/karta") },
-            { label: "Xarajat", rang: "bugdoy", image: ICONS.xarajat, accessibilityLabel: "Kunlik qo'shimcha xarajatlar", qiymat: xarajatBugun ? ixcham(xarajatBugun) : "0", birlik: xarajatSoni ? `${xarajatSoni} ta · bugun` : "bugun", onPress: () => router.push("/xarajat") },
+            { label: "Xarajat", rang: "gisht", image: ICONS.xarajat, accessibilityLabel: "Kunlik qo'shimcha xarajatlar", qiymat: xarajatBugun ? ixcham(xarajatBugun) : "0", birlik: xarajatSoni ? `${xarajatSoni} ta · bugun` : "bugun", onPress: () => router.push("/xarajat") },
           ]}
         />
 
@@ -230,7 +230,7 @@ const ikkiR = (n) => String(n).padStart(2, "0");
 const soatMatni = (ms) => { const d = new Date(ms || Date.now()); return `${ikkiR(d.getHours())}:${ikkiR(d.getMinutes())}`; };
 
 const styles = temaStil(() => StyleSheet.create({
-  davomatEslatma: { flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.accent + "12", borderWidth: 1, borderColor: C.accent + "2E", borderRadius: R.md, paddingVertical: S[3], paddingHorizontal: S[3], marginBottom: S[4] },
+  davomatEslatma: { flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.bugdoy, borderWidth: 1, borderColor: C.bugdoyChiziq, borderRadius: R.md, paddingVertical: S[3], paddingHorizontal: S[3], marginBottom: S[4] },
   davomatEslatmaTxt: { flex: 1, fontSize: T.sm, fontWeight: "700", color: C.text, lineHeight: 19 },
   safe:      { flex: 1, backgroundColor: C.brand },
   scroll:    { padding: S[5], paddingBottom: S[8] },
@@ -238,9 +238,9 @@ const styles = temaStil(() => StyleSheet.create({
   boshKarta: { marginBottom: S[4], paddingVertical: S[4] },
   boshUst:   { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: S[2] },
   boshNom:   { fontSize: 10, fontWeight: "800", color: C.muted, letterSpacing: 1 },
-  farq:      { flexDirection: "row", alignItems: "center", gap: 2, backgroundColor: C.accent, borderRadius: R.pill, paddingVertical: 3, paddingHorizontal: 8 },
+  farq:      { flexDirection: "row", alignItems: "center", gap: 2, backgroundColor: C.sariq, borderRadius: R.pill, paddingVertical: 3, paddingHorizontal: 8 },
   farqPast:  { backgroundColor: C.panel },
-  farqTxt:   { fontSize: 11, fontWeight: "800", color: C.onAccent },
+  farqTxt:   { fontSize: 11, fontWeight: "800", color: C.onSariq },
   boshQiymat:{ fontSize: 36, fontWeight: "800", color: C.accent, letterSpacing: -0.8, marginTop: S[2] },
   boshBirlik:{ fontSize: 18, fontWeight: "700", color: C.sub },
   boshKecha: { fontSize: 12, color: C.muted, fontWeight: "600", marginTop: 2 },
@@ -249,8 +249,8 @@ const styles = temaStil(() => StyleSheet.create({
   boshKichikNom:{ fontSize: 10, fontWeight: "700", color: C.muted, letterSpacing: 0.5, textTransform: "uppercase" },
   boshKichikQiymat:{ fontSize: 17, fontWeight: "800", color: C.text },
   boshAjrat: { width: StyleSheet.hairlineWidth, alignSelf: "stretch", backgroundColor: C.borderSoft, marginHorizontal: S[3] },
-  yakunlaBtn:{ flexDirection: "row", alignItems: "center", gap: S[2], marginTop: S[3], backgroundColor: C.accent, borderRadius: R.md, paddingVertical: 12, paddingHorizontal: S[3] },
-  yakunlaTxt:{ flex: 1, fontSize: T.sm, fontWeight: "800", color: C.onAccent },
+  yakunlaBtn:{ flexDirection: "row", alignItems: "center", gap: S[2], marginTop: S[3], backgroundColor: C.sariq, borderRadius: R.md, paddingVertical: 12, paddingHorizontal: S[3] },
+  yakunlaTxt:{ flex: 1, fontSize: T.sm, fontWeight: "800", color: C.onSariq },
   statTile:  { flex: 1, paddingVertical: S[3], paddingHorizontal: S[3] },
   statIcon:  { marginBottom: S[1] },
   statLabel: { fontSize: 9, color: C.muted, fontWeight: "700", letterSpacing: 0.8, textTransform: "uppercase", marginBottom: S[2] },
@@ -268,16 +268,16 @@ const styles = temaStil(() => StyleSheet.create({
   miniTile:  { alignItems: "center", backgroundColor: C.card, borderRadius: R.md, paddingVertical: S[3], paddingHorizontal: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: C.borderSoft },
   miniIcon:  { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
   miniIconImg:{ width: 22, height: 22 },
-  miniSoni:  { position: "absolute", top: -5, right: -7, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, backgroundColor: C.accent, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: C.card },
-  miniSoniTxt:{ fontSize: 10, fontWeight: "800", color: C.onAccent },
+  miniSoni:  { position: "absolute", top: -5, right: -7, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, backgroundColor: C.sariq, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: C.card },
+  miniSoniTxt:{ fontSize: 10, fontWeight: "800", color: C.onSariq },
   miniLabel: { fontSize: T.xs, fontWeight: "800", color: C.text, marginTop: S[2] },
   miniQiymat:{ fontSize: 11, fontWeight: "600", color: C.muted, marginTop: 1 },
   navTilePressed: { opacity: 0.7, transform: [{ scale: 0.97 }] },
   // Kun yakuni — bekor qilish qatori
-  yakunQator:{ flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.accent + "0F", paddingVertical: S[3], paddingHorizontal: S[4] },
+  yakunQator:{ flexDirection: "row", alignItems: "center", gap: S[3], backgroundColor: C.bugdoy, paddingVertical: S[3], paddingHorizontal: S[4] },
   yakunMatn: { fontSize: T.sm, fontWeight: "800", color: C.text },
   yakunIzoh: { fontSize: 11, color: C.sub, marginTop: 2 },
-  yakunBtn:  { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 7, paddingHorizontal: 11, borderRadius: R.pill, borderWidth: 1, borderColor: C.accent + "66", backgroundColor: C.surface },
+  yakunBtn:  { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 7, paddingHorizontal: 11, borderRadius: R.pill, borderWidth: 1, borderColor: C.bugdoyChiziq, backgroundColor: C.surface },
   yakunBtnTxt:{ fontSize: T.xs, fontWeight: "800", color: C.accent },
   navIcon:   { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", overflow: "hidden" },
   navIconImg:{ width: 24, height: 24, tintColor: C.accent },
@@ -291,7 +291,7 @@ const styles = temaStil(() => StyleSheet.create({
 
   // Bugungi ishchilar haqi
   haqRow:    { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: 11, paddingHorizontal: S[4] },
-  haqJami:   { backgroundColor: C.accent + "0D" },
+  haqJami:   { backgroundColor: C.bugdoy },
   haqJamiNom:{ flex: 1, fontSize: T.sm, fontWeight: "800", color: C.text, letterSpacing: 0.3 },
   haqJamiVal:{ fontSize: T.md, fontWeight: "800", color: C.accent },
   haqNom:    { flex: 1, fontSize: T.sm, color: C.text },

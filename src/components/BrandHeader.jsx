@@ -1,5 +1,5 @@
 // Brend bari — asosiy bo'limlar tepasida doim turadi: oq yumaloq menyu tugmasi, nonvoyxona (profil) nomi
-// (kiritilmagan bo'lsa "Nur-Non") va ostida joriy sana-vaqt (har 30s yangilanadi). Foni — to'q yashil rang va lagan naqshi;
+// (kiritilmagan bo'lsa "Nur-Non") va ostida joriy sana-vaqt (har 30s yangilanadi). Foni — za'faron rang va lagan naqshi;
 // ostidagi sahifa sarlavhasi (SahifaSarlavha) bilan bitta butun ko'rinadi, scroll qilinganda ixcham bar bo'lib qoladi.
 // Butun bar bosilganda menyu (Akkaunt, Tarixdagilar, PDFlar, yozuv, dizayn...) ochiladi/yopiladi.
 import { tikMs, useRejim, TEZLIKLAR, tezlikQoy } from "../store/rejim";
@@ -66,7 +66,7 @@ export function BrandHeader({ onLogo, menuOchiq = false, tepa = 0 }) {
     >
       <Lagan tepa={tepa} />
       <Animated.View style={[styles.menyu, { transform: [{ scale: bos }] }]}>
-        <Ionicons name={menuOchiq ? "close" : "menu"} size={24} color={C.brand} />
+        <Ionicons name={menuOchiq ? "close" : "menu"} size={24} color={C.onBrand} />
       </Animated.View>
       <View style={styles.flex1}>
         <Text style={[styles.title, nomShrift(nom)]} numberOfLines={1} adjustsFontSizeToFit>{nom}</Text>
@@ -84,7 +84,7 @@ export function BrandHeader({ onLogo, menuOchiq = false, tepa = 0 }) {
         >
           <Text style={styles.testTxt}>TEST</Text>
           <View style={styles.tezlikQator}>
-            <Ionicons name={tezlik > 1 ? "play-forward" : "play"} size={10} color={C.onSariq} />
+            <Ionicons name={tezlik > 1 ? "play-forward" : "play"} size={10} color={C.brand} />
             <Text style={styles.tezlikTxt}>{tezlikNomi}</Text>
           </View>
         </Pressable>
@@ -99,12 +99,12 @@ const styles = temaStil(() => StyleSheet.create({
     paddingBottom: 12, paddingLeft: S[5], paddingRight: 124,
     borderBottomLeftRadius: 28, borderBottomRightRadius: 28, overflow: "hidden",
   },
-  menyu: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.onBrand, alignItems: "center", justifyContent: "center" },
+  menyu: { width: 48, height: 48, borderRadius: 24, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center" },
   flex1: { flex: 1 },
   title: { fontSize: 23, fontWeight: "800", color: C.onBrand, letterSpacing: -0.3 },
   sub:   { fontSize: T.sm, color: C.onBrandSub, fontWeight: "500", marginTop: 1 },
-  test:  { alignItems: "center", backgroundColor: C.sariq, borderRadius: R.sm, paddingVertical: 5, paddingHorizontal: 9 },
-  testTxt: { fontSize: 11, fontWeight: "800", color: C.onSariq, letterSpacing: 0.6 },
+  test:  { alignItems: "center", backgroundColor: C.onBrand, borderRadius: R.sm, paddingVertical: 5, paddingHorizontal: 9 },
+  testTxt: { fontSize: 11, fontWeight: "800", color: C.brand, letterSpacing: 0.6 },
   tezlikQator: { flexDirection: "row", alignItems: "center", gap: 2, marginTop: 1 },
-  tezlikTxt: { fontSize: 10, fontWeight: "700", color: C.onSariq },
+  tezlikTxt: { fontSize: 10, fontWeight: "700", color: C.brand },
 }));

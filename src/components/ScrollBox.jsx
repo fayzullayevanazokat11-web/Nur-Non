@@ -3,7 +3,7 @@
 // (shaffoflik + biroz ko'tarilish) — sahifalar sakrab emas, yumshoq almashadi.
 // Shaffoflik o'zgarayotganda kontent bitta qatlam bo'lib chiziladi (Android'da tugma chetlari qorayib ko'rinmasin).
 // `sarlavha` — sahifaning rangli tepa qismi (SahifaSarlavha): chetdan chetgacha, animatsiyadan tashqarida turadi
-// (bo'lim almashganda to'q yashil fon o'chib-yonmasin). scrollTo va onScroll'ning ikkinchi qiymati — sarlavhadan keyingi
+// (bo'lim almashganda za'faron fon o'chib-yonmasin). scrollTo va onScroll'ning ikkinchi qiymati — sarlavhadan keyingi
 // kontentga nisbatan.
 import { createContext, forwardRef, useContext, useEffect, useImperativeHandle, useRef } from "react";
 import { View, ScrollView, Animated, Easing, StyleSheet } from "react-native";

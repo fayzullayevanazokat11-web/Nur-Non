@@ -129,7 +129,7 @@ export function Xomashyo() {
               onPress={() => yangilaF("ikon", k)}
               style={[styles.ikonBtn, forma.ikon === k && styles.ikonBtnActive]}
             >
-              <XomashyoIkon ikon={k} size={22} color={forma.ikon === k ? C.onAccent : C.sub} />
+              <XomashyoIkon ikon={k} size={22} color={forma.ikon === k ? C.onSariq : C.sub} />
             </Pressable>
           ))}
         </View>
@@ -268,12 +268,12 @@ const styles = temaStil(() => StyleSheet.create({
   lbl2:       { fontSize: T.xs, color: C.sub, fontWeight: "600", marginBottom: 6, marginTop: S[2], letterSpacing: 0.3 },
   unitRow:    { flexDirection: "row", gap: S[2] },
   unitBtn:    { flex: 1, alignItems: "center", paddingVertical: 12, borderRadius: R.md, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
-  unitBtnActive: { backgroundColor: C.accent, borderColor: C.accent },
+  unitBtnActive: { backgroundColor: C.sariq, borderColor: C.sariq },
   unitTxt:    { fontSize: T.md, fontWeight: "700", color: C.sub },
-  unitTxtActive: { color: C.onAccent },
+  unitTxtActive: { color: C.onSariq },
   ikonlar:    { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   ikonBtn:    { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.borderSoft, backgroundColor: C.surface },
-  ikonBtnActive:{ backgroundColor: C.accent, borderColor: C.accent },
-  natija:     { flexDirection: "row", alignItems: "center", gap: 6, marginTop: S[3], backgroundColor: C.accent + "12", borderRadius: R.sm, paddingVertical: S[2], paddingHorizontal: S[3] },
+  ikonBtnActive:{ backgroundColor: C.sariq, borderColor: C.sariq },
+  natija:     { flexDirection: "row", alignItems: "center", gap: 6, marginTop: S[3], backgroundColor: C.bugdoy, borderRadius: R.sm, paddingVertical: S[2], paddingHorizontal: S[3] },
   natijaTxt:  { fontSize: T.sm, color: C.text },
 }));

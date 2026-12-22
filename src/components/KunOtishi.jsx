@@ -238,7 +238,7 @@ const styles = temaStil(() => StyleSheet.create({
   markaz:   { flex: 1, justifyContent: "center" },
   kontent:  { alignItems: "center" },
   yuqori:   { fontSize: 11, fontWeight: "800", color: C.muted, letterSpacing: 1, textAlign: "center", marginBottom: S[5] },
-  ikon:     { width: 96, height: 96, borderRadius: 32, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "16", marginBottom: S[5] },
+  ikon:     { width: 96, height: 96, borderRadius: 32, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy, marginBottom: S[5] },
   sarlavha: { fontSize: T.xl, fontWeight: "800", color: C.text, textAlign: "center", letterSpacing: -0.5 },
   matn:     { fontSize: T.md, color: C.sub, textAlign: "center", lineHeight: 23, marginTop: S[3] },
   qosh:     { fontSize: T.sm, color: C.accent, fontWeight: "700", textAlign: "center", marginTop: S[2], lineHeight: 19 },

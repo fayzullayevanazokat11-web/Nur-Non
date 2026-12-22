@@ -184,7 +184,7 @@ export default function Akkaunt() {
         <Card style={styles.card}>
           <View style={styles.akkRow}>
             <View style={styles.avatar}>
-              {harf ? <Text style={styles.avatarTxt}>{harf}</Text> : <Ionicons name="storefront-outline" size={24} color={C.onAccent} />}
+              {harf ? <Text style={styles.avatarTxt}>{harf}</Text> : <Ionicons name="storefront-outline" size={24} color={C.onSariq} />}
             </View>
             <View style={styles.flex1}>
               <Text style={styles.akkEyebrow}>ASOSIY AKKAUNT</Text>
@@ -340,14 +340,14 @@ const styles = temaStil(() => StyleSheet.create({
   scroll:   { padding: S[5], paddingBottom: S[8] },
   flex1:    { flex: 1 },
 
-  xabar:    { flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.accent + "14", borderRadius: R.md, paddingVertical: S[2], paddingHorizontal: S[3], marginBottom: S[3] },
+  xabar:    { flexDirection: "row", alignItems: "center", gap: S[2], backgroundColor: C.bugdoy, borderRadius: R.md, paddingVertical: S[2], paddingHorizontal: S[3], marginBottom: S[3] },
   xabarXato:{ backgroundColor: C.panel },
   xabarTxt: { fontSize: T.sm, fontWeight: "700", color: C.accent, flex: 1 },
 
   card:     { marginBottom: S[5] },
   akkRow:   { flexDirection: "row", alignItems: "center", gap: S[3] },
-  avatar:   { width: 52, height: 52, borderRadius: 26, backgroundColor: C.accent, alignItems: "center", justifyContent: "center" },
-  avatarTxt:{ fontSize: 19, fontWeight: "800", color: C.onAccent, letterSpacing: 0.5 },
+  avatar:   { width: 52, height: 52, borderRadius: 26, backgroundColor: C.sariq, alignItems: "center", justifyContent: "center" },
+  avatarTxt:{ fontSize: 19, fontWeight: "800", color: C.onSariq, letterSpacing: 0.5 },
   akkEyebrow:{ fontSize: 10, color: C.muted, fontWeight: "800", letterSpacing: 1.4 },
   akkNom:   { fontSize: T.lg, color: C.text, fontWeight: "800", marginTop: 2 },
 

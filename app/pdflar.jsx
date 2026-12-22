@@ -90,7 +90,7 @@ const styles = temaStil(() => StyleSheet.create({
   royxat:   { paddingVertical: S[1] },
   qator:    { flexDirection: "row", alignItems: "center", gap: S[3], paddingVertical: S[3] },
   chiziq:   { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft },
-  ikon:     { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.accent + "14" },
+  ikon:     { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: C.bugdoy },
   nom:      { fontSize: T.sm, fontWeight: "800", color: C.text },
   izoh:     { fontSize: 11, color: C.muted, marginTop: 2 },
   pastIzoh: { fontSize: 11, color: C.muted, textAlign: "center", marginTop: S[4] },
