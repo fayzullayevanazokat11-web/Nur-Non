@@ -15,7 +15,7 @@
     "assetBundlePatterns": ["**/*"],
     "android": {
       "package": "com.nurnon.app",
-      "versionCode": 6,
+      "versionCode": 7,
       "permissions": ["android.permission.CAMERA", "android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"],
       "backgroundColor": "#FFC02E",
       "adaptiveIcon": {

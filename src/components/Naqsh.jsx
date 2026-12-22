@@ -1,6 +1,6 @@
 // Milliy naqshlar — hammasi tayyor (oldindan chizilgan) rasm, rangi mavzudan olinadi (tintColor).
 // Hech biri bosilmaydi, animatsiya qilinmaydi va ekran o'qigichda aytilmaydi — faqat bezak.
-//   <NaqshFon />       — sahifa foni: juda och girih to'ri (matn o'qilishiga xalaqit bermaydi)
+//   <NaqshFon />       — sahifa foni: juda och anor va gul naqshi (matn o'qilishiga xalaqit bermaydi)
 //   <Hoshiya />        — rangli bodom naqshli lenta (tepa qismning pastki cheti)
 //   <NaqshChiziq />    — bo'lim sarlavhasi yonidagi novda (bo'sh joyni to'ldiradi)
 //   <Burchak />        — karta burchagidan ko'rinib turgan lagan bo'lagi
@@ -28,7 +28,7 @@ export function NaqshFon({ rang, kuch }) {
   const soni = Math.ceil(width / PLITKA) * Math.ceil(height / PLITKA);
   const uslub = { width: PLITKA, height: PLITKA, tintColor: rang || C.naqsh };
   return (
-    <View {...bezak} style={[StyleSheet.absoluteFill, styles.kes, { opacity: kuch ?? (temaQorongi() ? 0.2 : 0.3) }]}>
+    <View {...bezak} style={[StyleSheet.absoluteFill, styles.kes, { opacity: kuch ?? (temaQorongi() ? 0.2 : 0.32) }]}>
       <View style={[styles.tor, { width: Math.ceil(width / PLITKA) * PLITKA }]}>
         {Array.from({ length: soni }, (_, i) => <Rasm key={i} manba={FON} style={uslub} />)}
       </View>

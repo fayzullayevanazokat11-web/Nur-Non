@@ -4,7 +4,7 @@
 // Shaffoflik o'zgarayotganda kontent bitta qatlam bo'lib chiziladi (Android'da tugma chetlari qorayib ko'rinmasin).
 // `sarlavha` — sahifaning rangli tepa qismi (SahifaSarlavha): chetdan chetgacha, animatsiyadan tashqarida turadi
 // (bo'lim almashganda za'faron fon o'chib-yonmasin). scrollTo va onScroll'ning ikkinchi qiymati — sarlavhadan keyingi
-// kontentga nisbatan. Orqasida qimirlamaydigan och girih naqshi, kontent oxirida kichik bezak turadi.
+// kontentga nisbatan. Orqasida qimirlamaydigan och anor-gul naqshi, kontent oxirida kichik bezak turadi.
 import { createContext, forwardRef, useContext, useEffect, useImperativeHandle, useRef } from "react";
 import { View, ScrollView, Animated, Easing, StyleSheet } from "react-native";
 import { NavigationContext } from "@react-navigation/native";
