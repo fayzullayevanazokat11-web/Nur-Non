@@ -32,6 +32,7 @@ const ICONS = {
 // Telegram uslubi: panel ekran chetlaridan ajralgan yumaloq "orol", tanlangan bo'lim
 // ikonka+yozuvni o'rab turgan yumaloq fon bilan belgilanadi (fon bo'lim kengligiga moslashadi).
 const ICHKI = 5; // panel ichki chegarasi
+const PARDA_KUCHI = 0.8; // menyu ochiqligida orqa fon qorayishi (C.overlay ustiga ko'paytiriladi)
 
 // Yuqori suzuvchi bar balandligini sahifalarga yetkazish uchun
 const TepaOlchovQoy = createContext(() => {});
@@ -54,12 +55,20 @@ function TepaPanel({ state, descriptors }) {
   const almash = () => {
     setMenu((m) => !m);
   };
+  // Menyu ochiq payt orqa fon biroz qorayadi (silliq); qoraygan joy bosilsa — menyu yopiladi
+  const parda = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(parda, { toValue: menu ? PARDA_KUCHI : 0, duration: menu ? 220 : 160, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
+  }, [menu, parda]);
   const route = state.routes[state.index];
   const sahifa = descriptors[route.key]?.options?.title;
   return (
     <>
     {/* Bar ortidagi xira zona — tagidan o'tayotgan kontent fonga singib ketadi */}
     <XiraZona joy="tepa" qattiq={insets.top + 8 + barH} otish={32} />
+    <Animated.View pointerEvents={menu ? "auto" : "none"} style={[StyleSheet.absoluteFill, styles.parda, { opacity: parda }]}>
+      <Pressable testID="menyu-parda" accessibilityRole="button" accessibilityLabel="Menyuni yopish" accessibilityElementsHidden={!menu} importantForAccessibility={menu ? "auto" : "no-hide-descendants"} sezgiTuri={false} onPress={() => setMenu(false)} style={StyleSheet.absoluteFill} />
+    </Animated.View>
     <View pointerEvents="box-none" style={[styles.tepaTashqi, { top: insets.top + 8 }]}>
       <View onLayout={(e) => { olchovQoy(e.nativeEvent.layout.height); setBarH(e.nativeEvent.layout.height); }}>
         <BrandHeader onLogo={almash} menuOchiq={menu} sahifa={sahifa} suzuvchi />
@@ -186,7 +195,6 @@ function PastkiPanel({ state, descriptors, navigation }) {
 
   return (
     <>
-    <TepaPanel state={state} descriptors={descriptors} />
     {!klaviatura && <XiraZona joy="past" qattiq={pastH} otish={32} />}
     {!klaviatura && (
     <View pointerEvents="box-none" onLayout={(e) => setPastH(e.nativeEvent.layout.height)} style={[styles.tashqi, { paddingBottom: 8 + insets.bottom }]}>
@@ -240,6 +248,8 @@ function PastkiPanel({ state, descriptors, navigation }) {
     </View>
     </View>
     )}
+    {/* Pastki paneldan keyin chiziladi — menyu ochilganda parda pastki panelni ham qoraytiradi */}
+    <TepaPanel state={state} descriptors={descriptors} />
     </>
   );
 }
@@ -273,6 +283,7 @@ export default function TabsLayout() {
 const styles = temaStil(() => StyleSheet.create({
   // Panel kontent ustida suzadi: orqasida fon yo'q, kartalar uning ostidan ko'rinib turadi
   tepaTashqi:{ position: "absolute", left: 20, right: 20 },
+  parda:   { backgroundColor: C.overlay },
   // Soya (elevation) yo'q — barlar kabi orqa fon xiralashadi; chegarani ingichka chiziq beradi
   tepaMenyu:{ marginTop: 10, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, borderColor: C.border, overflow: "hidden" },
   tepaMenyuScroll:{ borderRadius: 22, overflow: "hidden" },
