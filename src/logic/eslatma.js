@@ -16,7 +16,7 @@ export function ortachaSarf({ hisobotlar, nonlar, ozIshlabQoplar, royxat }) {
   oxirgi.forEach((h) => {
     const sarf = kunlikXomashyoSarfi(h.nonlarSnapshot || nonlar, h.ozIshlabQoplar || {}, royxat);
     kunlar++;
-    sarf.forEach((x) => { jami[x.id] = (jami[x.id] || 0) + x.qiymat; });
+    [...sarf, ...(h.restoran?.sarf || [])].forEach((x) => { jami[x.id] = (jami[x.id] || 0) + (parseFloat(x.qiymat) || 0); }); // restoran masallig'i ham
   });
   if (!kunlar) {
     kunlikXomashyoSarfi(nonlar, ozIshlabQoplar || {}, royxat).forEach((x) => { jami[x.id] = x.qiymat; });

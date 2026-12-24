@@ -92,7 +92,7 @@ export function kunlikHtml(h, { akkaunt, nonlar, rasmlar = [] } = {}) {
     ["Tashqaridan olingan non", h.tashqariTannarx], ["Qo'shimcha xarajat", h.xarajatJami],
     [`${t("Sut")} (${String(son(h.sutLitr)).replace(".", ",")} l)`, h.sutXarajat],
   ].filter(([, v]) => son(v) > 0).map(([l, v]) => [t(l), `− ${som(v)}`]);
-  const malumot = [["Karta to'lovlari (daromad ichida)", a.kartaSum], ["Optom savdo (daromad ichida)", a.optomSum]]
+  const malumot = [["Karta to'lovlari (daromad ichida)", a.kartaSum], ["Optom savdo (daromad ichida)", a.optomSum], ["Restoranga berilgan non (daromad ichida)", h.restoranDaromad]]
     .filter(([, v]) => son(v) > 0).map(([l, v]) => [t(l), som(v)]);
 
   const bolim = (nom, ich) => `<div class="bolim">${tx(nom)}</div>${ich}`;
@@ -157,13 +157,36 @@ export function kunlikHtml(h, { akkaunt, nonlar, rasmlar = [] } = {}) {
   const xarajatlar = vaqtli(a.kunlikXarajatlar);
   if (xarajatlar.length) ichi += bolim("Qo'shimcha xarajatlar", jadval(["Vaqt", "Izoh", "Summa"], xarajatlar.map((x) => [vaqtOl(x), t(x.izoh), som(x.summa)]), [t("Jami"), "", som(h.xarajatJami)]));
 
-  const ishchilar = (h.ishchiHaqlari || []).map((w) => [t(w.ism), son(w.brak) > 0 ? `−${formatSom(w.brak)}` : "", som(w.net)]);
+  const ishchilar = (h.ishchiHaqlari || []).filter((w) => !w.restoran).map((w) => [t(w.ism), son(w.brak) > 0 ? `−${formatSom(w.brak)}` : "", som(w.net)]);
   if (ishchilar.length) ichi += bolim("Ishchilar haqi", jadval(["Xodim", "Brak", "Haq"], ishchilar, [t("Jami"), "", som(haq)]));
+  if (h.restoran) ichi += restoranHtml(h, bolim);
   const xom = (tf.xomashyo || []).filter((x) => son(x.qiymat) > 0);
   if (xom.length) ichi += bolim("Xomashyo sarfi", jadval(["Xomashyo", "Miqdor"], xom.map((x) => [t(x.nom), `${String(Math.round(son(x.qiymat) * 100) / 100).replace(".", ",")} ${t(x.birlik)}`])));
 
   const oxiri = (rasmlar || []).map((r, i) => `<div class="rasmSahifa"><img src="${r.src}" /><div class="rt">${tx("Qop rasmi")} ${i + 1}/${rasmlar.length} · ${h.sana}${r.vaqt ? ` · ${soat(r.vaqt)}` : ""}</div></div>`).join("");
   return sahifa({ sarlavha: "Kunlik hisobot", davr: `${h.sana} · ${soat(h.vaqt)}`, akkaunt, ichi, oxiri });
+}
+
+// Kunlik hisobotdagi restoran qismi: moliya, taomlar, cheklar, olingan non, xarajat, xodimlar
+function restoranHtml(h, bolim) {
+  const r = h.restoran;
+  const minus = [["Taomlar tannarxi", r.tannarx], ["Novvoyxonadan olingan non", r.nonXarajat], ["Restoran xodimlari haqi", r.ishchiHaq], ["Restoran xarajatlari", r.xarajatJami]]
+    .filter(([, v]) => son(v) > 0).map(([l, v]) => [t(l), `− ${som(v)}`]);
+  const tolov = [["Naqd", r.naqd], ["Karta", r.karta], ["Qarzga", r.qarz]].filter(([, v]) => son(v) > 0).map(([l, v]) => `${t(l)} ${formatSom(v)}`).join(" · ");
+  let ich = bolim("Restoran", jadval(["Ko'rsatkich", "Summa"], [
+    [`${t("Tushum")} (${r.chekSoni} ${t("chek")})${tolov ? ` · ${tolov}` : ""}`, som(r.tushum)], ...minus,
+  ], [t("Restoran sof foydasi"), som(r.sofFoyda)]));
+  ich += jadval(["Umumiy natija", "Summa"], [[t("Novvoyxona sof foydasi"), som(h.sofFoyda)], [t("Restoran sof foydasi"), som(r.sofFoyda)]], [t("Umumiy sof foyda"), som(son(h.sofFoyda) + son(r.sofFoyda))]);
+  if ((r.taomlar || []).length) ich += bolim("Restoran: sotilgan taomlar", jadval(["Taom", "Soni", "Summa"], r.taomlar.map((x) => [t(x.nom), String(x.soni), som(x.summa)])));
+  const vaqtli = (arr) => [...(arr || [])].sort((x, y) => (x.vaqt || 0) - (y.vaqt || 0));
+  const nomlar = { naqd: "Naqd", karta: "Karta", qarz: "Qarzga" };
+  if ((r.cheklar || []).length) ich += bolim("Restoran: cheklar", jadval(["Vaqt", "Stol", "Taomlar", "To'lov", "Summa"],
+    vaqtli(r.cheklar).map((c) => [vaqtOl(c), t(c.stol), (c.savat || []).map((x) => `${t(x.nom)} × ${x.soni}`).join(", "), `${t(nomlar[c.tolov] || "Naqd")}${c.ism ? ` (${t(c.ism)})` : ""}`, som(c.summa)]), [t("Jami"), "", "", "", som(r.tushum)]));
+  if ((r.nonOlish || []).length) ich += bolim("Restoran: novvoyxonadan non", jadval(["Vaqt", "Nonlar", "Summa"], vaqtli(r.nonOlish).map((o) => [vaqtOl(o), savatMatn(o.savat), som(o.summa)]), [t("Jami"), "", som(r.nonXarajat)]));
+  if ((r.xarajatlar || []).length) ich += bolim("Restoran: xarajatlar", jadval(["Vaqt", "Izoh", "Summa"], vaqtli(r.xarajatlar).map((x) => [vaqtOl(x), t(x.izoh), som(x.summa)]), [t("Jami"), "", som(r.xarajatJami)]));
+  const xodim = (h.ishchiHaqlari || []).filter((w) => w.restoran).map((w) => [t(w.ism), som(w.net)]);
+  if (xodim.length) ich += bolim("Restoran: xodimlar haqi", jadval(["Xodim", "Haq"], xodim, [t("Jami"), som(r.ishchiHaq)]));
+  return ich;
 }
 
 // ── Davr (7/30 kun) hisoboti ──
@@ -175,7 +198,12 @@ export function davrHtml({ hisobotlar, kunlar, akkaunt }) {
     + jadval(["Sana", "Daromad", "Ishchi haqi", "Sotilgan", "Sof foyda"],
       list.map((h) => [h.sana, formatSom(h.daromad), formatSom(h.ishchiHaq), formatSom(h.sotilganNon), formatSom(h.sofFoyda)]),
       [t("Jami"), formatSom(jam("daromad")), formatSom(jam("ishchiHaq")), formatSom(jam("sotilganNon")), formatSom(jam("sofFoyda"))]);
-  return sahifa({ sarlavha: `${kunlar} ${t("kunlik hisobot")}`, davr, akkaunt, ichi });
+  const rl = list.filter((h) => h.restoran);
+  const rj = (k) => rl.reduce((s, h) => s + son(h.restoran[k]), 0);
+  const restoran = rl.length ? `<div class="bolim">${tx("Restoran")}</div>` + jadval(["Sana", "Cheklar", "Tushum", "Taomlar tannarxi", "Sof foyda"],
+    rl.map((h) => [h.sana, String(h.restoran.chekSoni), formatSom(h.restoran.tushum), formatSom(h.restoran.tannarx), formatSom(h.restoran.sofFoyda)]),
+    [t("Jami"), String(rj("chekSoni")), formatSom(rj("tushum")), formatSom(rj("tannarx")), formatSom(rj("sofFoyda"))]) : "";
+  return sahifa({ sarlavha: `${kunlar} ${t("kunlik hisobot")}`, davr, akkaunt, ichi: ichi + restoran });
 }
 
 // PDF yaratib ulashish. Web'da — chop etish oynasi.

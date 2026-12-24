@@ -17,7 +17,7 @@ import { DateField } from "../../src/components/DateField";
 import { Avatar } from "../../src/components/Avatar";
 import { C, T, S, R, temaStil } from "../../src/theme";
 import { formatSom, sonOl, kunRoliBilan, ishchiHaqlari } from "../../src/logic/hisob";
-import { LAVOZIMLAR, getLavozimLabel } from "../../src/logic/konstantalar";
+import { LAVOZIMLAR, getLavozimLabel, restoranXodimi } from "../../src/logic/konstantalar";
 import { saqlandiXabar } from "../../src/components/Xabarcha";
 import { BoshHolat } from "../../src/components/BoshHolat";
 import { Guruh, KorsatkichQatori } from "../../src/components/Guruh";
@@ -196,6 +196,8 @@ export default function Xodimlar() {
               );
             })}
           </View>
+
+          {restoranXodimi(forma) && <Text style={styles.hintSm}>Restoran xodimi: haqi novvoyxonadan emas, restoran hisobidan ayriladi.</Text>}
 
           {forma.lavozimId === "boshqasi" && (
             <>

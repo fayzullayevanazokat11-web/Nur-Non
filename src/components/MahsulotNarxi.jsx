@@ -29,7 +29,7 @@ function NarxMaydon({ qiymat, onSaqla }) {
 }
 
 export function Xomashyo() {
-  const { nonlar, mahsulotNarxlari, setMahsulotNarxlari, customMahsulotlar, setCustomMahsulotlar, ochirArxivga, xomashyoIkonlari, xomashyoIkonQoy } = useApp();
+  const { nonlar, mahsulotNarxlari, setMahsulotNarxlari, customMahsulotlar, setCustomMahsulotlar, ochirArxivga, xomashyoIkonlari, xomashyoIkonQoy, restoranTaomlar } = useApp();
   const royxat = xomashyoRoyxati(customMahsulotlar);
   // Ikonka bosilsa — shu kartaning o'zida tanlov ochiladi
   const [ikonOchiq, setIkonOchiq] = useState(null);
@@ -71,6 +71,11 @@ export function Xomashyo() {
     const ishlatgan = (nonlar || []).filter((n) => (n.mahsulotlar || []).some((x) => x.id === id));
     if (ishlatgan.length) {
       Alert.alert("Retseptda ishlatilmoqda", `Bu ingredient ${ishlatgan.map((n) => `«${n.nom}»`).join(", ")} retseptida bor. Avval uni retseptdan olib tashlang (Assortiment → nonni tahrirlash).`);
+      return;
+    }
+    const taomlar = (restoranTaomlar || []).filter((t) => (t.retsept || []).some((x) => x.id === id));
+    if (taomlar.length) {
+      Alert.alert("Retseptda ishlatilmoqda", `Bu ingredient restoran taomi ${taomlar.map((t) => `«${t.nom}»`).join(", ")} retseptida bor. Avval uni retseptdan olib tashlang (Restoran → Menyu).`);
       return;
     }
     Alert.alert("O'chirish", "Bu ingredientni o'chirasizmi?", [

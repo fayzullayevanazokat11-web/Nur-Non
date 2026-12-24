@@ -22,6 +22,8 @@ import { sezgi } from "../src/logic/sezgi";
 import { kunXulosasiniKorsat } from "../src/components/KunOtishi";
 import { ScrollBox } from "../src/components/ScrollBox";
 import { SahifaSarlavha } from "../src/components/SahifaSarlavha";
+import { RestoranXulosa } from "../src/components/RestoranXulosa";
+import { restoranKunlik, restoranSarfi, sarfQosh } from "../src/logic/restoran";
 import { C, T, S, R, temaStil } from "../src/theme";
 import { hisoblaKunlik, qoldiqlarHisobi, ishchiHaqlari, kunlikXomashyoSarfi, formatSom, bugunSana, kunTugashVaqti, kunRoliBilan, sutLitri, oldingiSana, olishNarxi } from "../src/logic/hisob";
 
@@ -59,6 +61,7 @@ export default function Qop() {
     oxirgiYakunlashVaqti, customMahsulotlar, tashqiKirim, kelmaslikIzohlari, kelmaslikIzohQoy,
     hisobotlarTarixi, kunYakunlanganmi, kunYakunla, lockedDayStats, yakunBekor,
     ertalab, qopRasmlari, davomat, kelishVaqtlari, kunlikRollar, keldiAlmash, sutKirimi,
+    restoranSavdolar, restoranNon, restoranXarajatlar, restoranBuyurtmalar,
   } = useApp();
   // Bugun yakunlangan bo'lsa — faqat hisobot ko'rinishi
   const yakunlangan = kunYakunlanganmi();
@@ -141,9 +144,15 @@ export default function Qop() {
     nonlar, ishchilar, optomlar, qarzlar, mahsulotNarxlari, braklar,
     ozIshlabQoplar: fQop, tashqariSonlar: fTash, sotilmaganNon: fSot,
     boshlangichQoldiq: boshlang, qoldaYaroqsiz: fYaroqsiz, kunlikXarajatlar, oxirgiYakunlashVaqti: chegaraVaqt, sana: tanSana,
-    sutLitr: sutLitri((sutKirimi || {})[tanSana]),
+    sutLitr: sutLitri((sutKirimi || {})[tanSana]), restoranNon,
   };
-  const stats = useMemo(() => hisoblaKunlik(args), [fQop, fTash, fSot, fYaroqsiz, nonlar, ishchilar, optomlar, qarzlar, mahsulotNarxlari, braklar, boshlang, kunlikXarajatlar, chegaraVaqt, tanSana, sutKirimi]);
+  const stats = useMemo(() => hisoblaKunlik(args), [fQop, fTash, fSot, fYaroqsiz, nonlar, ishchilar, optomlar, qarzlar, mahsulotNarxlari, braklar, boshlang, kunlikXarajatlar, chegaraVaqt, tanSana, sutKirimi, restoranNon]);
+  // Restoran — shu kun bilan birga yakunlanadi; o'z sof foydasi alohida hisoblanadi
+  const restoran = useMemo(
+    () => restoranKunlik({ savdolar: restoranSavdolar, nonOlish: restoranNon, xarajatlar: restoranXarajatlar, nonlar, ishchilar, braklar, ozIshlabQoplar: fQop, sana: tanSana, oxirgiYakunlashVaqti: chegaraVaqt, yakun: true }),
+    [restoranSavdolar, restoranNon, restoranXarajatlar, nonlar, ishchilar, braklar, fQop, tanSana, chegaraVaqt]
+  );
+  const ochiqBuyurtma = Object.keys(restoranBuyurtmalar || {}).length;
   const qadamlar = [
     { k: "qop", nom: "Qop", ok: stats.jamiQop > 0 || stats.jamiNon > 0 },
     { k: "sut", nom: "Sut", ok: sutLitri((sutKirimi || {})[tanSana]) > 0 },
@@ -157,7 +166,7 @@ export default function Qop() {
     const a = parseInt((kirimKun.m1 || {})[id]) || 0, b = parseInt((kirimKun.m2 || {})[id]) || 0;
     return a || b ? `ertalab ${a} + obeddan keyin ${b}` : "";
   };
-  const qoldiqlar = useMemo(() => qoldiqlarHisobi(nonlar, args), [fQop, fTash, fSot, fYaroqsiz, nonlar, boshlang, optomlar, qarzlar, chegaraVaqt, tanSana]);
+  const qoldiqlar = useMemo(() => qoldiqlarHisobi(nonlar, args), [fQop, fTash, fSot, fYaroqsiz, nonlar, boshlang, optomlar, qarzlar, chegaraVaqt, tanSana, restoranNon]);
   const haq = useMemo(() => ishchiHaqlari(nonlar, ishchilar, fQop, bugungiBrak), [nonlar, ishchilar, fQop, bugungiBrak]);
 
   // Forma saqlanganidan farq qilmasa (va ichida ma'lumot bo'lsa) — tugma "Saqlandi"
@@ -179,11 +188,13 @@ export default function Qop() {
   const kunniYakunla = (davomatTasdiq = false) => {
     // Boshlangich qoldiq, bugungi ishlab chiqarish yoki bugungi xarajat — yakunlash uchun yetarli
     const hechNarsa = stats.jamiNon <= 0 && stats.jamiQop <= 0 && stats.jamiBoshlang <= 0 && (stats.xarajatJami || 0) <= 0;
-    if (hechNarsa) {
+    // Faqat restoran ishlagan kun (non yopilmagan) — qop rasmi talab qilinmaydi
+    const faqatRestoran = hechNarsa && restoran.faol;
+    if (hechNarsa && !faqatRestoran) {
       Alert.alert("Ma'lumot yo'q", "Avval kunlik qop hisobiga ma'lumot kiriting.");
       return;
     }
-    if (!sanaRasmlari.length) {
+    if (!sanaRasmlari.length && !faqatRestoran) {
       Alert.alert("Rasm yo'q", "Kunni yakunlash uchun kamida bitta qop rasmini oling — sahifa pastidagi «Rasmga olish» bo'limida.");
       return;
     }
@@ -210,9 +221,10 @@ export default function Qop() {
       return;
     }
     const oldingiKun = sanaTekshir !== localSana();
+    const ochiqMatn = !oldingiKun && ochiqBuyurtma ? `Restoranda ${ochiqBuyurtma} ta buyurtma hali yopilmagan — ular ertangi kun hisobiga o'tadi. ` : "";
     Alert.alert("Kunni yakunlash", oldingiKun
       ? `${sanaTekshir} sanasi uchun hisobot yoziladi. Bugungi kun yakunlanmaydi va bugungi yozuvlar saqlanadi.${sanaTekshir === oldingiSana(localSana()) ? " Kechagi kun oxiri qoldig'i bugungi tonggi qoldiq bo'ladi." : ""} Davom etasizmi?`
-      : "Bugungi ma'lumot tarixga yoziladi va kun yopiladi. Bugun qayta yakunlab bo'lmaydi; xato bo'lsa — Markazdan kun oxirigacha bekor qilish mumkin. Davom etasizmi?", [
+      : ochiqMatn + "Bugungi ma'lumot tarixga yoziladi va kun yopiladi. Bugun qayta yakunlab bo'lmaydi; xato bo'lsa — Markazdan kun oxirigacha bekor qilish mumkin. Davom etasizmi?", [
       { text: "Bekor", style: "cancel" },
       { text: "Yakunlash", onPress: () => {
         setTegildi(false);
@@ -254,6 +266,7 @@ export default function Qop() {
             brakSum,  brakSoni: bugBrak.length,
             optomSum, optomSoni: bugOptom.length,
             xarajatSum, xarajatSoni: bugXarajat.length,
+            restoran: restoran.faol ? { chekSoni: restoran.chekSoni, tushum: restoran.tushum, sofFoyda: restoran.sofFoyda } : { chekSoni: 0, tushum: 0, sofFoyda: 0 },
           },
         };
 
@@ -265,7 +278,7 @@ export default function Qop() {
           nonlarSnapshot: JSON.parse(JSON.stringify(nonlar)),
           ishchilarSnapshot: JSON.parse(JSON.stringify(ishchilar)),
           mahsulotNarxlariSnapshot: JSON.parse(JSON.stringify(mahsulotNarxlari)),
-          daromad: stats.daromad, chakanaDaromad: stats.chakanaDaromad, optomDaromad: stats.optomDaromad, qarzDaromad: stats.qarzDaromad,
+          daromad: stats.daromad, chakanaDaromad: stats.chakanaDaromad, optomDaromad: stats.optomDaromad, qarzDaromad: stats.qarzDaromad, restoranDaromad: stats.restoranDaromad,
           xomashyo: stats.xomashyo, tashqariTannarx: stats.tashqariTannarx, ishchiHaq: stats.ishchiHaq,
           sofFoyda: stats.sofFoyda, sotilganNon: stats.sotilganNon, jamiQop: stats.jamiQop, jamiNon: stats.jamiNon,
           jamiBoshlang: stats.jamiBoshlang, jamiQoldiq: stats.jamiQoldiq, jamiYaroqsiz: stats.jamiYaroqsiz,
@@ -280,12 +293,16 @@ export default function Qop() {
           },
         };
         // ── 4) Xomashyo sarfi — ombor so'rovnomasi
-        const sarf = kunlikXomashyoSarfi(nonlar, fQop, omborRoyxati(customMahsulotlar)); // ombor so'rovnomasi (sut/suv yo'q)
+        // Novvoyxona va restoran sarfi bitta so'rovnomada (sut/suv yo'q): umumiy ombor bir marta tasdiqlanadi
+        const maydonlar = omborRoyxati(customMahsulotlar);
+        const restoranSarf = restoranSarfi(restoran.cheklar, maydonlar);
+        const sarf = sarfQosh(kunlikXomashyoSarfi(nonlar, fQop, maydonlar), restoranSarf);
+        if (restoran.faol) snap.restoran = { ...restoran, sarf: restoranSarf.map((x) => ({ id: x.id, nom: x.nom, birlik: x.birlik, qiymat: x.qiymat })) };
         // PDF uchun kunning to'liq tafsiloti: qarzlar va to'lovlar (vaqti bilan),
         // ertalabgi tekshiruv, kelmagan xodimlar, qop rasmlari, xomashyo sarfi
         Object.assign(snap, {
           tafsilot: {
-            qarzlar: (qarzlar || []).filter((q) => q.sana === sana).map((q) => ({ ism: q.ism, soat: q.soat || "", vaqt: q.vaqt, summa: q.summa, savat: q.savat })),
+            qarzlar: (qarzlar || []).filter((q) => q.sana === sana && q.manba !== "restoran").map((q) => ({ ism: q.ism, soat: q.soat || "", vaqt: q.vaqt, summa: q.summa, savat: q.savat })),
             tolovlar: (qarzlar || []).flatMap((q) => (q.tolovlar || []).filter((t) => t.sana === sana).map((t) => ({ ism: q.ism, vaqt: t.vaqt, summa: t.summa }))),
             ertalab: ertalab.kun === sana ? { davomat: !!ertalab.davomat, ombor: !!ertalab.ombor, sut: !!ertalab.sut, tashqi: !!ertalab.tashqi, tugallandi: ertalab.tugallandi || 0 } : null,
             // Tashqi non kirimi (2 mahal) — sotib olish narxi bilan
@@ -308,7 +325,7 @@ export default function Qop() {
             xomashyo: sarf.map((x) => ({ nom: x.nom, birlik: x.birlik, qiymat: x.qiymat })),
           },
         });
-        const sorov = sarf.length > 0 ? { id: Date.now() + 1, sana, vaqt: Date.now(), manba: "Kunlik qop hisobi", maydonlar: sarf } : null;
+        const sorov = sarf.length > 0 ? { id: Date.now() + 1, sana, vaqt: Date.now(), manba: restoranSarf.length ? "Qop hisobi va restoran" : "Kunlik qop hisobi", maydonlar: sarf } : null;
 
         // ── 5) Hammasi bitta amalda: tarix, muhr, so'rovnoma, ertangi tonggi qoldiq
         //    (Karta / Brak / Xarajatlar TOZALANMAYDI — ular o'z tarixida 7 kun saqlanadi)
@@ -450,7 +467,7 @@ export default function Qop() {
                 ) : null}
                 {(q.jamiZaxira > 0 || q.boshlang > 0) && (
                   <Text style={styles.flow}>
-                    {q.boshlang} + {q.ishlab} = {q.jamiZaxira} · Sotilgan {q.jamiSotilgan}{q.divertedShu > 0 ? ` (${q.divertedShu} optom/qarz)` : ""}{q.yaroqsiz > 0 ? ` · Yaroqsiz ${q.yaroqsiz}` : ""}
+                    {q.boshlang} + {q.ishlab} = {q.jamiZaxira} · Sotilgan {q.jamiSotilgan}{q.divertedShu > 0 ? ` (${q.divertedShu} ${restoranNon?.length ? "optom/qarz/restoran" : "optom/qarz"})` : ""}{q.yaroqsiz > 0 ? ` · Yaroqsiz ${q.yaroqsiz}` : ""}
                   </Text>
                 )}
               </View>
@@ -485,11 +502,12 @@ export default function Qop() {
           </View>
           <View style={styles.gap10} />
           <Row label="Daromad" value={`${formatSom(stats.daromad)} so'm`} />
-          {(stats.optomDaromad > 0 || stats.qarzDaromad > 0) && (
+          {(stats.optomDaromad > 0 || stats.qarzDaromad > 0 || stats.restoranDaromad > 0) && (
             <>
               <Row label="  · chakana" value={`${formatSom(stats.chakanaDaromad)} so'm`} color={C.sub} />
               {stats.optomDaromad > 0 && <Row label="  · optom" value={`${formatSom(stats.optomDaromad)} so'm`} color={C.sub} />}
               {stats.qarzDaromad > 0 && <Row label="  · qarzga" value={`${formatSom(stats.qarzDaromad)} so'm`} color={C.sub} />}
+              {stats.restoranDaromad > 0 && <Row label="  · restoranga" value={`${formatSom(stats.restoranDaromad)} so'm`} color={C.sub} />}
             </>
           )}
           {stats.tashqariTannarx > 0 && (
@@ -506,6 +524,9 @@ export default function Qop() {
           <Row label="Sof foyda" value={`${formatSom(stats.sofFoyda)} so'm`} color={stats.sofFoyda >= 0 ? C.green : C.red} bold big />
         </Card>
 
+        {/* Restoran — bugungi natija va umumiy sof foyda */}
+        {restoran.faol && <RestoranXulosa r={restoran} novvoyxona={stats.sofFoyda} style={styles.card} />}
+
         {/* Ishchilar haqi */}
         {haq.list.length > 0 && (
           <Card style={styles.card}>
@@ -516,7 +537,7 @@ export default function Qop() {
             <View style={styles.gap10} />
             {haq.list.map((w) => (
               <View key={w.id} style={styles.haqRow}>
-                <Text style={styles.haqNom} numberOfLines={1}>{w.ism}{w.brak > 0 ? ` (brak −${formatSom(w.brak)})` : ""}</Text>
+                <Text style={styles.haqNom} numberOfLines={1}>{w.ism}{w.restoran ? " · Restoran" : ""}{w.brak > 0 ? ` (brak −${formatSom(w.brak)})` : ""}</Text>
                 <Text style={styles.haqVal}>{formatSom(w.net)} so'm</Text>
               </View>
             ))}

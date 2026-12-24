@@ -37,7 +37,7 @@ export default function IshlabChiqarish() {
   const {
     nonlar, setNonlar, ishchilar, setIshchilar,
     optomlar, setOptomlar, qarzlar, setQarzlar, braklar, setBraklar, setKunlikRollar,
-    mahsulotNarxlari, customMahsulotlar, ochirArxivga,
+    mahsulotNarxlari, customMahsulotlar, ochirArxivga, setRestoranNon,
     xomashyoIkonlari, xomashyoIkonQoy,
   } = useApp();
   const [tahrirId, setTahrirId] = useState(null);
@@ -171,7 +171,8 @@ export default function IshlabChiqarish() {
         // ── Mavjud yozuvlar (optom/qarz savat va brak nonNomi) ham qayta nomlanadi ──
         const savatYangila = (savat) => (savat || []).map((s) => s.nonNomi === eskiNom ? { ...s, nonNomi: yangiNom } : s);
         setOptomlar((prev) => (prev || []).map((o) => ({ ...o, savat: savatYangila(o.savat) })));
-        setQarzlar((prev) => (prev || []).map((q) => ({ ...q, savat: savatYangila(q.savat), nonNomi: q.nonNomi === eskiNom ? yangiNom : q.nonNomi })));
+        setRestoranNon((prev) => (prev || []).map((o) => ({ ...o, savat: savatYangila(o.savat) })));
+        setQarzlar((prev) => (prev || []).map((q) => q.manba === "restoran" ? q : ({ ...q, savat: savatYangila(q.savat), nonNomi: q.nonNomi === eskiNom ? yangiNom : q.nonNomi })));
         setBraklar((prev) => (prev || []).map((b) => b.nonNomi === eskiNom ? { ...b, nonNomi: yangiNom } : b));
         // ── Kunlik rollar (bugun boshqa ishda / o'rniga, qop bo'yicha) — non nomi bilan bog'langan ──
         setKunlikRollar((prev) => Object.fromEntries(Object.entries(prev || {}).map(([sana, kun]) => [sana, Object.fromEntries(Object.entries(kun || {}).map(([id, r]) => {

@@ -38,6 +38,11 @@ const TURLAR = {
   omborTasdiq: { nom: "Ombor chiqimi",     icon: "checkmark-done-outline", tavsif: (e) => `${e.manba} · ${e.sana}` },
   ingredient:  { nom: "Xomashyo",          icon: "leaf-outline",          tavsif: (e) => e.nom },
   ishHaqi:     { nom: "Ish haqi yozuvi",   icon: "wallet-outline",        tavsif: (e) => `${{ avans: "Avans", jarima: "Jarima", bonus: "Bonus", tolov: "To'lov" }[e.tur] || ""} · ${som(e.summa)} · ${e.sana}` },
+  restoranSavdo:   { nom: "Restoran cheki", icon: "restaurant-outline", tavsif: (e) => `${e.stol} · ${som(e.summa)}${e.ism ? ` · ${e.ism}` : ""}` },
+  restoranNon:     { nom: "Restoranga non", icon: "swap-horizontal-outline", tavsif: (e) => `${(e.savat || []).map((x) => `${x.nonNomi} ×${x.soni}`).join(", ")} · ${som(e.summa)}` },
+  restoranXarajat: { nom: "Restoran xarajati", icon: "cash-outline", tavsif: (e) => `${e.izoh} · ${som(e.summa)}` },
+  taom:            { nom: "Restoran taomi", icon: "fast-food-outline", tavsif: (e) => `${e.nom} · ${som(e.narx)}` },
+  stol:            { nom: "Restoran stoli", icon: "grid-outline", tavsif: (e) => e.nom },
   // Salbiy amallar (o'chirish emas) — qaytarilsa amal ortga qaytadi
   haydash:     { nom: "Ishdan haydaldi",   icon: "person-remove-outline", tavsif: (e) => e.ism },
   zaxiraYangilash: { nom: "Zaxira yangilandi", icon: "create-outline", tavsif: (e) => `Ombor · ${(e.maydonlar || []).map((m) => m.nom).join(", ")} · ${e.sana}` },

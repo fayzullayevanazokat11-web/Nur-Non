@@ -1,0 +1,38 @@
+// Restoran bo'limi qismlari uchun umumiy uslublar (forma va ro'yxat — boshqa sahifalar bilan bir xil ko'rinishda)
+import { StyleSheet } from "react-native";
+import { C, T, S, R, temaStil } from "../../theme";
+
+export const umumiy = temaStil(() => StyleSheet.create({
+  flex1:    { flex: 1 },
+  forma:    { marginBottom: S[5] },
+  boshQ:    { flexDirection: "row", alignItems: "center", gap: S[2] },
+  boshTxt:  { flex: 1, fontSize: T.md, fontWeight: "800", color: C.text },
+  lbl:      { fontSize: T.xs, color: C.sub, fontWeight: "600", marginBottom: 6, marginTop: S[3], letterSpacing: 0.3 },
+  input:    { borderWidth: 1, borderColor: C.border, borderRadius: R.md, paddingVertical: 12, paddingHorizontal: 14, fontSize: T.md, color: C.text, backgroundColor: C.surface },
+  izoh:     { fontSize: 11, color: C.muted, marginTop: 6, lineHeight: 15 },
+  amallar:  { marginTop: S[4], gap: S[2] },
+  turlar:   { flexDirection: "row", flexWrap: "wrap", gap: S[2] },
+  tur:      { paddingVertical: 9, paddingHorizontal: 14, borderRadius: R.pill, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
+  turFaol:  { backgroundColor: C.sariq, borderColor: C.sariq },
+  turTxt:   { fontSize: T.sm, fontWeight: "700", color: C.sub },
+  turTxtFaol:{ color: C.onSariq },
+  savatQ:   { flexDirection: "row", alignItems: "center", gap: S[2], marginBottom: S[2] },
+  savatNom: { flex: 1, fontSize: T.sm, color: C.text },
+  kichikInput:{ width: 84, borderWidth: 1, borderColor: C.border, borderRadius: R.sm, paddingVertical: 8, paddingHorizontal: 10, fontSize: T.sm, color: C.text, backgroundColor: C.surface, textAlign: "right" },
+  birlik:   { width: 26, fontSize: T.xs, color: C.muted },
+  quti:     { backgroundColor: C.bugdoy, borderWidth: 1, borderColor: C.bugdoyChiziq, borderRadius: R.md, padding: S[3], marginTop: S[3], gap: 4 },
+  qutiQ:    { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: S[3] },
+  qutiNom:  { flex: 1, fontSize: T.sm, color: C.sub },
+  qutiSum:  { fontSize: T.sm, fontWeight: "700", color: C.text },
+  ogoh:     { fontSize: 11, color: C.red, fontWeight: "600", marginTop: 4, lineHeight: 15 },
+  elNom:    { fontSize: T.md, fontWeight: "700", color: C.text },
+  elIzoh:   { fontSize: T.xs, color: C.muted, marginTop: 2 },
+  elSum:    { fontSize: T.md, fontWeight: "800", color: C.text, marginLeft: S[2] },
+  elQ:      { flexDirection: "row", alignItems: "center", gap: S[2] },
+  qatorQ:   { flexDirection: "row", justifyContent: "space-between", gap: S[3], paddingVertical: 4 },
+  qatorNom: { flex: 1, fontSize: T.sm, color: C.sub },
+  qatorSum: { fontSize: T.sm, fontWeight: "700", color: C.text },
+  tugmalar: { flexDirection: "row", justifyContent: "flex-end", gap: S[4], marginTop: S[3], borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderSoft, paddingTop: S[3] },
+  act:      { flexDirection: "row", alignItems: "center" },
+  actTxt:   { fontSize: T.sm, fontWeight: "700" },
+}));

@@ -20,7 +20,8 @@ import { DavomatKarta } from "../../src/components/Davomat";
 import { ixcham } from "../../src/components/Statistika";
 import { Guruh, GuruhQator, KorsatkichQatori } from "../../src/components/Guruh";
 import { C, T, S, R, temaStil } from "../../src/theme";
-import { hisoblaKunlik, formatSom, qarzJami, optomJami, kartaJami, ishchiHaqlari, bugunSana, sutLitri } from "../../src/logic/hisob";
+import { useNovvoyxonaHisobi, useRestoranHisobi } from "../../src/store/useBugungiHisob";
+import { formatSom, qarzJami, optomJami, kartaJami, ishchiHaqlari, bugunSana } from "../../src/logic/hisob";
 // Maxsus rasm ikonkalari (Ionicons o'rniga — premium ko'rinish)
 const ICONS = {
   qop:     require("../../assets/icons/qop.png"),
@@ -36,9 +37,7 @@ const localSana = () => bugunSana();
 export default function Markaz() {
   const {
     nonlar, ishchilarHaq: ishchilar, qarzlar, optomlar, kartalar,
-    ozIshlabQoplar, tashqariSonlar, sotilmaganNon, mahsulotNarxlari,
-    hisobotlarTarixi, braklar, sutKirimi,
-    boshlangichQoldiq, qoldaYaroqsiz, kunlikXarajatlar, oxirgiYakunlashVaqti,
+    ozIshlabQoplar, hisobotlarTarixi, braklar, kunlikXarajatlar, oxirgiYakunlashVaqti, restoranBuyurtmalar,
     lockedDayStats, yakunBekor, yakunBekorMumkinmi, kunYakuniniBekor, ertalabYonalish, setErtalabYonalish, ertalabKorildi,
   } = useApp();
 
@@ -87,10 +86,8 @@ export default function Markaz() {
   const bugungiBrak  = useMemo(() => (braklar  || []).filter((e) => bugSanasi(e) && yangiYozuv(e)), [braklar,  oxirgiYakunlashVaqti, bugunSanasi]);
   const bugungiOptom = useMemo(() => (optomlar || []).filter((e) => bugSanasi(e) && yangiYozuv(e)), [optomlar, oxirgiYakunlashVaqti, bugunSanasi]);
 
-  const liveStats = useMemo(
-    () => hisoblaKunlik({ nonlar, ishchilar, ozIshlabQoplar, tashqariSonlar, sotilmaganNon, optomlar, qarzlar, mahsulotNarxlari, braklar, boshlangichQoldiq, qoldaYaroqsiz, kunlikXarajatlar, oxirgiYakunlashVaqti, sutLitr: sutLitri((sutKirimi || {})[bugunSana()]) }),
-    [nonlar, ishchilar, ozIshlabQoplar, tashqariSonlar, sotilmaganNon, optomlar, qarzlar, mahsulotNarxlari, braklar, boshlangichQoldiq, qoldaYaroqsiz, kunlikXarajatlar, oxirgiYakunlashVaqti, sutKirimi]
-  );
+  const liveStats = useNovvoyxonaHisobi();
+  const restoranJonli = useRestoranHisobi();
   // Lock bo'lsa — snapshot, aks holda jonli hisob:
   const stats = locked ? { ...liveStats, ...locked } : liveStats;
   // Kun yakunlangan bo'lsa — o'sha kun hisobotidagi ishchilar haqi (kiritmalar tozalangan)
@@ -123,6 +120,10 @@ export default function Markaz() {
     if (locked) return locked.xarajatSoni;
     return (kunlikXarajatlar || []).filter((x) => x.sana === bugunSanasi && yangiYozuv(x)).length;
   }, [locked, kunlikXarajatlar, oxirgiYakunlashVaqti, bugunSanasi]);
+
+  // Restoran — kun yakunlangan bo'lsa o'sha kun natijasi, aks holda jonli
+  const restoran = (locked && locked.restoran) || restoranJonli;
+  const ochiqStol = Object.keys(restoranBuyurtmalar || {}).length;
 
   // Kun yakunini bekor qilish (shu kun oxirigacha) — tick tufayli tunda 03:00 da o'zi yo'qoladi
   const bekorKorinadi = !!locked && yakunBekorMumkinmi();
@@ -162,6 +163,19 @@ export default function Markaz() {
             { label: "Xarajat", rang: "gisht", image: ICONS.xarajat, accessibilityLabel: "Kunlik qo'shimcha xarajatlar", qiymat: xarajatBugun ? ixcham(xarajatBugun) : "0", birlik: xarajatSoni ? `${xarajatSoni} ta · bugun` : "bugun", onPress: () => router.push("/xarajat") },
           ]}
         />
+
+        {/* RESTORAN — alohida bo'lim: zal, menyu, xarajat, hisob */}
+        <Guruh sarlavha="RESTORAN" icon="restaurant-outline">
+          <GuruhQator
+            icon="restaurant-outline"
+            rang="gisht"
+            accessibilityLabel="Restoran"
+            nom="Restoran"
+            izoh={[restoran.chekSoni ? `${restoran.chekSoni} chek` : "", ochiqStol ? `${ochiqStol} ta ochiq` : ""].filter(Boolean).join(" · ") || "Zal, menyu, xarajat va hisob"}
+            qiymat={restoran.tushum ? ixcham(restoran.tushum) : null}
+            onPress={() => router.push("/restoran")}
+          />
+        </Guruh>
 
         {/* HISOB-KITOB — qop hisobi, xarajatlar va statistika bitta guruhda */}
         <Guruh sarlavha="HISOB-KITOB" icon="albums-outline">
@@ -209,7 +223,7 @@ export default function Markaz() {
           <Guruh sarlavha="BUGUNGI ISHCHILAR HAQI" icon="people-outline" soni={`${bugungiHaq.list.length} nafar`}>
             {bugungiHaq.list.map((w) => (
               <View key={w.id} style={styles.haqRow}>
-                <Text style={styles.haqNom} numberOfLines={1}>{w.ism}{w.brak > 0 ? ` (brak −${formatSom(w.brak)})` : ""}</Text>
+                <Text style={styles.haqNom} numberOfLines={1}>{w.ism}{w.restoran ? " · Restoran" : ""}{w.brak > 0 ? ` (brak −${formatSom(w.brak)})` : ""}</Text>
                 <Text style={styles.haqVal}>{formatSom(w.net)} so'm</Text>
               </View>
             ))}

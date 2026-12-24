@@ -130,6 +130,8 @@ export default function RootLayout() {
                 <Stack.Screen name="akkaunt" />
                 <Stack.Screen name="pdflar" />
                 <Stack.Screen name="kalkulyator" />
+                <Stack.Screen name="restoran" />
+                <Stack.Screen name="restoran-stol" />
               </Stack>
             </ThemeProvider>
             <BekorPanel />

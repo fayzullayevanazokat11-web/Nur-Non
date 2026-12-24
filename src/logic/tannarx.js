@@ -2,6 +2,7 @@
 // 1 qop uchun: xomashyo (retsept × narxlar) + qoplik ishchilar stavkasi +
 // kunlik ishchilar ulushi (kunlik haq ÷ o'rtacha kunlik qop).
 import { getQopTannarx, olishNarxi } from "./hisob";
+import { restoranXodimi } from "./konstantalar";
 
 const son = (x) => parseFloat(String(x ?? "").replace(/\s/g, "")) || 0;
 
@@ -13,7 +14,7 @@ export function ortachaKunlikQop(hisobotlar, bugungiQop = 0) {
 }
 
 export function tannarxHisobi({ nonlar, mahsulotNarxlari, ishchilar, kunlikQop }) {
-  const aktiv = (ishchilar || []).filter((w) => w.holat === "Aktiv");
+  const aktiv = (ishchilar || []).filter((w) => w.holat === "Aktiv" && !restoranXodimi(w)); // restoran xodimi non tannarxiga kirmaydi
   const kunlikIshchilar = aktiv.filter((w) => w.haqTuri !== "qop").reduce((s, w) => s + son(w.miqdor), 0);
   const qoplar = son(kunlikQop);
   const ulush = (x) => (qoplar > 0 ? x / qoplar : 0);

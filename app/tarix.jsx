@@ -112,7 +112,7 @@ export default function Tarix() {
                   <View style={styles.histDiv} />
                   <View style={styles.histRow}><Text style={styles.histNom}>Daromad</Text><Text style={styles.histVal}>{formatSom(daromad)} so'm</Text></View>
                   <View style={styles.histRow}><Text style={styles.histNom}>Ishchi haqi</Text><Text style={styles.histVal}>{formatSom(ishchiHaq)} so'm</Text></View>
-                  {(h.ishchiHaqlari || []).map((w) => (
+                  {(h.ishchiHaqlari || []).filter((w) => !w.restoran).map((w) => (
                     <View key={w.id} style={styles.histSubRow}>
                       <Text style={styles.histSubNom} numberOfLines={1}>· {w.ism}{w.brak > 0 ? ` (brak −${formatSom(w.brak)})` : ""}</Text>
                       <Text style={styles.histSubVal}>{formatSom(w.net)} so'm</Text>
@@ -130,6 +130,13 @@ export default function Tarix() {
                   </View>
 
                   <View style={styles.histRow}><Text style={styles.histNomB}>Sof foyda</Text><Text style={styles.histValB}>{formatSom(h.sofFoyda)} so'm</Text></View>
+                  {h.restoran && (
+                    <>
+                      <View style={styles.histDiv} />
+                      <View style={styles.histRow}><Text style={styles.histNom}>Restoran tushumi · {h.restoran.chekSoni} chek</Text><Text style={styles.histVal}>{formatSom(h.restoran.tushum)} so'm</Text></View>
+                      <View style={styles.histRow}><Text style={styles.histNomB}>Restoran sof foydasi</Text><Text style={styles.histValB}>{formatSom(h.restoran.sofFoyda)} so'm</Text></View>
+                    </>
+                  )}
                 </View>
                 <View style={styles.actions}>
                   <Pressable accessibilityLabel={`${h.sana}: PDF ulashish`} onPress={() => pdf(h)} hitSlop={6} style={styles.actBtn}>

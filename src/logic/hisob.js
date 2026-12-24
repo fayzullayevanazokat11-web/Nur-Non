@@ -1,5 +1,5 @@
 // Sof biznes mantiq (React/UI yo'q). Eski App111.jsx hisob-kitoblari 1:1 ko'chirilgan.
-import { HISOBOT_UN_IDLAR, OMBOR_MAYDONLAR } from "./konstantalar";
+import { HISOBOT_UN_IDLAR, OMBOR_MAYDONLAR, restoranXodimi } from "./konstantalar";
 
 // ISH KUNI — novvoyxona kuni tunda soat 03:00 da tugaydi. 00:00–02:59 oralig'i hali
 // OLDINGI kunga tegishli (masalan, 23-oktabr 01:30 → 22-oktabr ish kuni).
@@ -121,14 +121,17 @@ export function donaFoyda(non, narxlar) {
 // hisobVaqt — yozuv boshqa kunga ko'chirilganda (masalan, qarz: uning asl vaqti qarz yoshini belgilaydi
 // va o'zgartirilmaydi) qaysi kun hisobiga kirishini bildiruvchi vaqt
 const hisobVaqti = (e) => e.hisobVaqt || e.vaqt || 0;
+// Restoranda qarzga yopilgan chek ham Qarzlar ro'yxatida turadi, lekin u non emas — novvoyxona hisobiga kirmaydi
+const nonQarzi = (q) => q.manba !== "restoran";
 
-function divertedByNon(optomlar, qarzlar, oxirgiYakunlashVaqti = 0, sana = bugunSana()) {
+// restoranNon — restoranga ichki narxda berilgan non: optom kabi chiqim (savat, summa)
+function divertedByNon(optomlar, qarzlar, oxirgiYakunlashVaqti = 0, sana = bugunSana(), restoranNon = []) {
   const bugun = sana;
   const yangi = (e) => hisobVaqti(e) > (oxirgiYakunlashVaqti || 0);
   const map = {};
-  (optomlar || []).filter((o) => o.sana === bugun && yangi(o)).forEach((o) =>
+  [...(optomlar || []), ...(restoranNon || [])].filter((o) => o.sana === bugun && yangi(o)).forEach((o) =>
     (o.savat || []).forEach((s) => { map[s.nonNomi] = (map[s.nonNomi] || 0) + (s.soni || 0); }));
-  (qarzlar || []).filter((q) => q.sana === bugun && yangi(q)).forEach((q) => {
+  (qarzlar || []).filter((q) => nonQarzi(q) && q.sana === bugun && yangi(q)).forEach((q) => {
     const savat = q.savat || [{ nonNomi: q.nonNomi, soni: q.soni }];
     savat.forEach((s) => { map[s.nonNomi] = (map[s.nonNomi] || 0) + (s.soni || 0); });
   });
@@ -137,10 +140,10 @@ function divertedByNon(optomlar, qarzlar, oxirgiYakunlashVaqti = 0, sana = bugun
 
 // Shu kuni optom va qarzga sotilgan summa (chegirmadan keyin) — kunlik daromadga kiradi.
 // Qarz sotilgan kuni daromad bo'ladi; keyingi to'lovlar qayta hisoblanmaydi.
-function optomQarzSummasi(optomlar, qarzlar, oxirgiYakunlashVaqti = 0, sana = bugunSana()) {
+function optomQarzSummasi(optomlar, qarzlar, oxirgiYakunlashVaqti = 0, sana = bugunSana(), restoranNon = []) {
   const yangi = (e) => hisobVaqti(e) > (oxirgiYakunlashVaqti || 0);
   const yig = (arr) => (arr || []).filter((e) => e.sana === sana && yangi(e)).reduce((s, e) => s + sonOl(e.summa), 0);
-  return { optom: yig(optomlar), qarz: yig(qarzlar) };
+  return { optom: yig(optomlar), qarz: yig((qarzlar || []).filter(nonQarzi)), restoran: yig(restoranNon) };
 }
 
 // Kunlik ko'rsatkichlar (sof foyda, sotilgan, qop).
@@ -151,9 +154,9 @@ export function hisoblaKunlik({
   nonlar = [], ishchilar = [], ozIshlabQoplar = {}, tashqariSonlar = {},
   sotilmaganNon = {}, optomlar = [], qarzlar = [], mahsulotNarxlari = {}, braklar = [],
   boshlangichQoldiq = {}, qoldaYaroqsiz = {}, kunlikXarajatlar = [], oxirgiYakunlashVaqti = 0,
-  sana = bugunSana(), sutLitr = 0,
+  sana = bugunSana(), sutLitr = 0, restoranNon = [],
 }) {
-  const diverted = divertedByNon(optomlar, qarzlar, oxirgiYakunlashVaqti, sana);
+  const diverted = divertedByNon(optomlar, qarzlar, oxirgiYakunlashVaqti, sana, restoranNon);
   let jamiNon = 0, jamiQop = 0, jamiBoshlang = 0, jamiQoldiq = 0, jamiYaroqsiz = 0;
   // Sotilgan non — har bir non bo'yicha alohida (bitta nonning ortiqcha qoldig'i boshqasini kamaytirmasin)
   let sotilgan = 0;
@@ -196,14 +199,16 @@ export function hisoblaKunlik({
     }
   });
 
-  // Optom va qarzga sotilgan summa — daromadga qo'shiladi (chakana narxi emas, kelishilgan summa)
-  const oq = optomQarzSummasi(optomlar, qarzlar, oxirgiYakunlashVaqti, sana);
+  // Optom, qarz va restoranga berilgan non summasi — daromadga qo'shiladi (chakana narxi emas, kelishilgan summa)
+  const oq = optomQarzSummasi(optomlar, qarzlar, oxirgiYakunlashVaqti, sana, restoranNon);
+  const chetgaSumma = oq.optom + oq.qarz + oq.restoran;
   const chakanaDaromad = daromad;
-  daromad += oq.optom + oq.qarz;
+  daromad += chetgaSumma;
 
   // Faqat oxirgi yakunlashdan keyingi va shu kunga tegishli brak'lar gross'dan ayrilsin.
   const bugungiBrak = (braklar || []).filter((b) => (b.vaqt || 0) > (oxirgiYakunlashVaqti || 0) && (!b.sana || b.sana === sana));
-  const haq = ishchiHaqlari(nonlar, ishchilar, ozIshlabQoplar, bugungiBrak);
+  // Restoran xodimlari haqi restoran hisobida (logic/restoran.js)
+  const haq = ishchiHaqlari(nonlar, (ishchilar || []).filter((w) => !restoranXodimi(w)), ozIshlabQoplar, bugungiBrak);
   const ishchiHaq = haq.jami;
   const brakAyirma = haq.list.reduce((s, x) => s + (x.gross - x.net), 0);
 
@@ -223,7 +228,7 @@ export function hisoblaKunlik({
   // Faqat tonggi qoldiq sotilgan kun ham "boshlangan": kun oxiri qoldig'i yozilgan bo'lsa
   // (kun boshida maydon bo'sh — shuning uchun darrov minusga kirmaydi)
   const qoldiqKiritildi = Object.values(sotilmaganNon || {}).some((v) => String(v ?? "").trim() !== "");
-  const kunBoshlandi = jamiQop > 0 || jamiNon > 0 || xarajatJami > 0 || sutXarajat > 0 || oq.optom + oq.qarz > 0
+  const kunBoshlandi = jamiQop > 0 || jamiNon > 0 || xarajatJami > 0 || sutXarajat > 0 || chetgaSumma > 0
     || (jamiBoshlang > 0 && qoldiqKiritildi);
   // O'z xomashyomiz sof foydadan AYRILMAYDI — u ombor (keltirilgan set) orqali alohida
   // hisoblanadi. Tashqaridan olingan non narxi esa omborda yo'q, shuning uchun ayriladi.
@@ -235,7 +240,7 @@ export function hisoblaKunlik({
     sofFoyda, jamiNon, jamiQop, sotilganNon,
     jamiBoshlang, jamiQoldiq, jamiYaroqsiz,
     daromad: Math.round(daromad), chakanaDaromad: Math.round(chakanaDaromad),
-    optomDaromad: Math.round(oq.optom), qarzDaromad: Math.round(oq.qarz), xomashyo: Math.round(xomashyo), tashqariTannarx: Math.round(tashqariTannarx),
+    optomDaromad: Math.round(oq.optom), qarzDaromad: Math.round(oq.qarz), restoranDaromad: Math.round(oq.restoran), xomashyo: Math.round(xomashyo), tashqariTannarx: Math.round(tashqariTannarx),
     ishchiHaq: Math.round(ishchiHaq), brakAyirma: Math.round(brakAyirma),
     xarajatJami: Math.round(xarajatJami), sutLitr: parseFloat(sutLitr) || 0, sutXarajat,
   };
@@ -244,8 +249,8 @@ export function hisoblaKunlik({
 // Har non uchun partiyaviy zaxira tafsiloti: boshlang + ishlab − sotilgan − yaroqsiz − qoldiq.
 // FIFO ko'rinishi (boshlang avval, keyin bugungi). Sotilgan tafsiloti: avval boshlang,
 // keyin ishlab partiyasidan ketadi.
-export function qoldiqlarHisobi(nonlar, { boshlangichQoldiq = {}, ozIshlabQoplar = {}, tashqariSonlar = {}, qoldaYaroqsiz = {}, sotilmaganNon = {}, optomlar = [], qarzlar = [], oxirgiYakunlashVaqti = 0, sana = bugunSana() } = {}) {
-  const diverted = divertedByNon(optomlar, qarzlar, oxirgiYakunlashVaqti, sana);
+export function qoldiqlarHisobi(nonlar, { boshlangichQoldiq = {}, ozIshlabQoplar = {}, tashqariSonlar = {}, qoldaYaroqsiz = {}, sotilmaganNon = {}, optomlar = [], qarzlar = [], oxirgiYakunlashVaqti = 0, sana = bugunSana(), restoranNon = [] } = {}) {
+  const diverted = divertedByNon(optomlar, qarzlar, oxirgiYakunlashVaqti, sana, restoranNon);
   return (nonlar || []).map((non) => {
     const norma = parseFloat(non.nonSoni) || 0;
     const oz = non.ozIshlab !== false;
@@ -299,7 +304,7 @@ export function ishchiHaqlari(nonlar, ishchilar, ozIshlabQoplar = {}, braklar = 
     const brak = (braklar || []).filter((b2) => b2.ishchiId === w.id).reduce((s, b2) => s + (parseFloat(b2.summa) || 0), 0);
     const net = Math.max(0, gross - brak);
     if (gross > 0 || brak > 0) {
-      list.push({ id: w.id, ism: w.ism, haqTuri: w.haqTuri || "kunlik", gross: Math.round(gross), brak: Math.round(brak), net: Math.round(net), detal });
+      list.push({ id: w.id, ism: w.ism, haqTuri: w.haqTuri || "kunlik", gross: Math.round(gross), brak: Math.round(brak), net: Math.round(net), detal, ...(restoranXodimi(w) ? { restoran: true } : {}) });
     }
   });
   return { list, jami: list.reduce((s, x) => s + x.net, 0) };

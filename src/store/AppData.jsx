@@ -11,6 +11,8 @@ import { hammasiniYoz } from "../logic/kechikkan";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { nusxaSaqla, nusxaBormi } from "../logic/avtoZaxira";
 import { bugunSana, keyingiSana, oldingiSana, kunRoliBilan } from "../logic/hisob";
+import { chekYasa } from "../logic/restoran";
+import { ISM_SUKUT } from "../logic/konstantalar";
 import { rasmSaqla, rasmFaylOchir, pdfRasmlari } from "../logic/qopRasm";
 import { kunlikHtml, pdfUlash, pdfFaylYarat, pdfFaylUlash, pdfFaylOchir } from "../logic/ulashish";
 import { getTil, useTil } from "../i18n/til";
@@ -56,7 +58,8 @@ const silliqSetter = (set, ol) => (v) => {
 // Import: id'li yozuvlar ro'yxatida faqat id'si bor obyektlar qoladi —
 // buzilgan matn ilovani ishdan chiqarmasligi uchun
 const ID_ROYXATLAR = new Set(["nonlar", "ishchilar", "customMahsulotlar", "qarzlar", "optomlar", "kartalar", "omborlar",
-  "omborSorovlar", "omborTasdiqlar", "hisobotlarTarixi", "braklar", "kunlikXarajatlar", "ochirilganlar", "ishHaqiYozuvlari"]);
+  "omborSorovlar", "omborTasdiqlar", "hisobotlarTarixi", "braklar", "kunlikXarajatlar", "ochirilganlar", "ishHaqiYozuvlari",
+  "restoranTaomlar", "restoranStollar", "restoranSavdolar", "restoranNon", "restoranXarajatlar"]);
 export function tozalaRoyxat(kalit, qiymat) {
   if (!ID_ROYXATLAR.has(kalit) || !Array.isArray(qiymat)) return qiymat;
   return qiymat.filter((x) => x && typeof x === "object" && !Array.isArray(x) && x.id != null);
@@ -168,6 +171,17 @@ export function AppDataProvider({ children }) {
   const [ertalabTekshiruv, setErtalabTekshiruv]         = usePersistedState("nurnon:ertalabTekshiruv", null);
   // Foydalanuvchi o'zgartirgan xomashyo ikonkalari: { xomashyoId: ikonKaliti }
   const [xomashyoIkonlari, setXomashyoIkonlari]         = usePersistedState("nurnon:xomashyoIkonlari", {});
+  // ── Restoran (hisobi — logic/restoran.js) ──
+  // Menyu: [{ id, nom, narx, turkum, retsept: [{ id, nom, birlik, miqdor }], tannarx }]
+  const [restoranTaomlar, setRestoranTaomlarXom]        = usePersistedState("nurnon:restoranTaomlar", []);
+  const [restoranStollar, setRestoranStollarXom]        = usePersistedState("nurnon:restoranStollar", []); // [{ id, nom }]
+  // Ochiq buyurtmalar: { [stolId]: { ochildi: ms, savat: [{ taomId, nom, narx, soni }] } } — kun yakunidan keyin ham turadi
+  const [restoranBuyurtmalar, setRestoranBuyurtmalar]   = usePersistedState("nurnon:restoranBuyurtmalar", {});
+  // Yopilgan cheklar, novvoyxonadan olingan non, restoran xarajatlari — 7 kun (kun yakuni hisobotda 30 kun)
+  const [restoranSavdolar, setRestoranSavdolarXom]      = usePersistedState("nurnon:restoranSavdolar", []);
+  const [restoranNon, setRestoranNonXom]                = usePersistedState("nurnon:restoranNon", []);
+  const [restoranXarajatlar, setRestoranXarajatlarXom]  = usePersistedState("nurnon:restoranXarajatlar", []);
+  const [restoranSozlama, setRestoranSozlama]           = usePersistedState("nurnon:restoranSozlama", {}); // { nonNarx: { [nonId]: ichki narx } }
   // Barcha saqlangan ma'lumot yuklandi. Tashqi signal sinxron render qiladi, yuklangan
   // qiymatlar esa oddiy navbatda — shuning uchun "tayyor"ni alohida holat orqali
   // keyingi navbatga qo'yamiz: u true bo'lgan renderda barcha qiymatlar allaqachon bor.
@@ -182,7 +196,8 @@ export function AppDataProvider({ children }) {
   // Ro'yxat setterlari — uzunlik o'zgarsa silliq animatsiya bilan (identifikatori barqaror)
   const roy = useRef({});
   roy.current = { nonlar, ishchilar, customMahsulotlar, qarzlar, optomlar, kartalar, omborlar, omborSorovlar, omborTasdiqlar,
-    hisobotlarTarixi, braklar, kunlikXarajatlar, ochirilganlar, ishHaqiYozuvlari };
+    hisobotlarTarixi, braklar, kunlikXarajatlar, ochirilganlar, ishHaqiYozuvlari,
+    restoranTaomlar, restoranStollar, restoranSavdolar, restoranNon, restoranXarajatlar };
   const sS = (set, k) => silliqSetter(set, () => roy.current[k]);
   const setNonlar = useMemo(() => sS(setNonlarXom, "nonlar"), [setNonlarXom]);
   const setIshchilar = useMemo(() => sS(setIshchilarXom, "ishchilar"), [setIshchilarXom]);
@@ -198,6 +213,17 @@ export function AppDataProvider({ children }) {
   const setKunlikXarajatlar = useMemo(() => sS(setKunlikXarajatlarXom, "kunlikXarajatlar"), [setKunlikXarajatlarXom]);
   const setOchirilganlar = useMemo(() => sS(setOchirilganlarXom, "ochirilganlar"), [setOchirilganlarXom]);
   const setIshHaqiYozuvlari = useMemo(() => sS(setIshHaqiYozuvlariXom, "ishHaqiYozuvlari"), [setIshHaqiYozuvlariXom]);
+
+  const setRestoranTaomlar = useMemo(() => sS(setRestoranTaomlarXom, "restoranTaomlar"), [setRestoranTaomlarXom]);
+  const setRestoranStollar = useMemo(() => sS(setRestoranStollarXom, "restoranStollar"), [setRestoranStollarXom]);
+  const setRestoranSavdolar = useMemo(() => sS(setRestoranSavdolarXom, "restoranSavdolar"), [setRestoranSavdolarXom]);
+  const setRestoranNon = useMemo(() => sS(setRestoranNonXom, "restoranNon"), [setRestoranNonXom]);
+  const setRestoranXarajatlar = useMemo(() => sS(setRestoranXarajatlarXom, "restoranXarajatlar"), [setRestoranXarajatlarXom]);
+  // Kunga bog'langan pul yozuvlari (qarzdan tashqari — uning vaqti qarz yoshini belgilaydi). Yakun bekor
+  // qilinganda yoki tiklanganda yozuvlar kundan kunga birga ko'chadi
+  const kunYozuvSetterlari = [setKartalarXom, setBraklarXom, setOptomlarXom, setKunlikXarajatlarXom,
+    setRestoranSavdolarXom, setRestoranNonXom, setRestoranXarajatlarXom];
+  const yozuvlarniKochir = (f, qarzHam = true) => { kunYozuvSetterlari.forEach((set) => set(f)); if (qarzHam) setQarzlarXom(f); };
 
   // ── Vaqtinchalik oqim bayroqlari (saqlanmaydi) ──
   const [qopTasdiqlandi, setQopTasdiqlandi]       = useState(false);
@@ -226,6 +252,7 @@ export function AppDataProvider({ children }) {
       setBraklarXom((p) => p.filter((b) => (now - (b.vaqt || now)) < 7 * D));
       setOmborTasdiqlarXom((p) => p.filter((t) => (now - (t.vaqt || now)) < 30 * D));
       setKunlikXarajatlarXom((p) => p.filter((x) => (now - (x.vaqt || now)) < 7 * D));
+      [setRestoranSavdolarXom, setRestoranNonXom, setRestoranXarajatlarXom].forEach((set) => set((p) => (p || []).filter((x) => (now - (x.vaqt || now)) < 7 * D)));
       setOchirilganlarXom((p) => (p || []).filter((x) => (now - (x.vaqt || now)) < 7 * D));
       setIshHaqiYozuvlariXom((p) => (p || []).filter((x) => (now - (x.vaqt || now)) < 400 * D));
       setNarxTarixi((p) => (p || []).filter((x) => (now - (x.vaqt || now)) < 180 * D));
@@ -393,7 +420,7 @@ export function AppDataProvider({ children }) {
     }
     // Yakundan keyin ertangi sanaga yozilganlar — yana bugungi kunga qaytadi
     const bugungaQaytar = sanaKochir(keyingiSana(yakunBekor.kun), yakunBekor.kun, yakunBekor.vaqt || 0);
-    setKartalarXom(bugungaQaytar); setBraklarXom(bugungaQaytar); setOptomlarXom(bugungaQaytar); setQarzlarXom(bugungaQaytar); setKunlikXarajatlarXom(bugungaQaytar);
+    yozuvlarniKochir(bugungaQaytar);
     setLockedDayStats(oldin.lockedDayStats || null);
     setOxirgiYakunlashVaqti(oldin.oxirgiYakunlashVaqti || 0);
     setBoshlangichQoldiq(oldin.boshlangichQoldiq || {});
@@ -589,6 +616,11 @@ export function AppDataProvider({ children }) {
     omborTasdiq: [omborTasdiqlar, setOmborTasdiqlar],
     ingredient: [customMahsulotlar, setCustomMahsulotlar],
     ishHaqi: [ishHaqiYozuvlari, setIshHaqiYozuvlari],
+    restoranSavdo: [restoranSavdolar, setRestoranSavdolar],
+    restoranNon: [restoranNon, setRestoranNon],
+    restoranXarajat: [restoranXarajatlar, setRestoranXarajatlar],
+    taom: [restoranTaomlar, setRestoranTaomlar],
+    stol: [restoranStollar, setRestoranStollar],
   };
 
   // Elementni ro'yxatdan olib tashlaydi va "Tarixdagilar"ga yozadi (asl o'rni bilan).
@@ -608,6 +640,15 @@ export function AppDataProvider({ children }) {
         boshlangichQoldiq: (boshlangichQoldiq || {})[k], ozIshlabQoplar: (ozIshlabQoplar || {})[k],
         tashqariSonlar: (tashqariSonlar || {})[k], sotilmaganNon: (sotilmaganNon || {})[k], qoldaYaroqsiz: (qoldaYaroqsiz || {})[k],
       } };
+    }
+    // Qarzga yopilgan restoran cheki va uning qarzi — bitta savdoning ikki tomoni: birga o'chadi, birga qaytadi
+    if (tur === "restoranSavdo" && element.qarzId) {
+      const qarz = (qarzlar || []).find((q) => q.id === element.qarzId);
+      if (qarz) { qoshimcha = { ...qoshimcha, qarz }; setQarzlar((p) => (p || []).filter((q) => q.id !== qarz.id)); }
+    }
+    if (tur === "qarz" && element.manba === "restoran") {
+      const savdo = (restoranSavdolar || []).find((c) => c.qarzId === id);
+      if (savdo) { qoshimcha = { ...qoshimcha, savdo }; setRestoranSavdolar((p) => (p || []).filter((c) => c.id !== savdo.id)); }
     }
     set((p) => (p || []).filter((x) => x.id !== id));
     setOchirilganlar((p) => [
@@ -677,7 +718,7 @@ export function AppDataProvider({ children }) {
         kunYakunla({ snap: e.snap, lock: e.lock, sorov: e.sorov, forma: e.forma || {}, vaqt: e.vaqtAsl || undefined });
         if (e.vaqtAsl) {
           const ertagaOtkaz = sanaKochir(e.kun, keyingiSana(e.kun), e.vaqtAsl);
-          setKartalarXom(ertagaOtkaz); setBraklarXom(ertagaOtkaz); setOptomlarXom(ertagaOtkaz); setQarzlarXom(ertagaOtkaz); setKunlikXarajatlarXom(ertagaOtkaz);
+          yozuvlarniKochir(ertagaOtkaz);
         }
         return true;
       }
@@ -699,12 +740,12 @@ export function AppDataProvider({ children }) {
         const keyingi = keyingiSana(e.kun);
         if (!sanaYopiqmi(keyingi)) {
           const k = sanaKochir(e.kun, keyingi, e.vaqtAsl);
-          setKartalarXom(k); setBraklarXom(k); setOptomlarXom(k); setQarzlarXom(k); setKunlikXarajatlarXom(k);
+          yozuvlarniKochir(k);
         } else {
           const ga = yozuvSanasi(), hozir = Date.now();
           const mos = (x) => x && x.sana === e.kun && (x.vaqt || 0) > e.vaqtAsl;
           const yangila = (arr) => ((arr || []).some(mos) ? arr.map((x) => (mos(x) ? { ...x, sana: ga, vaqt: hozir, asliVaqt: x.vaqt } : x)) : arr);
-          setKartalarXom(yangila); setBraklarXom(yangila); setOptomlarXom(yangila); setKunlikXarajatlarXom(yangila);
+          yozuvlarniKochir(yangila, false);
           // Qarz vaqti qarz yoshini belgilaydi — o'zgarmaydi; hisobga kirishi uchun alohida hisobVaqt
           // qo'yiladi (to'lovlari ham ko'chadi)
           setQarzlarXom((arr) => {
@@ -753,13 +794,14 @@ export function AppDataProvider({ children }) {
     // oldin o'chirilgan yoki hisobotdan keyin kiritilgan) — hech bir hisobotga tushmay qolardi, shuning uchun
     // u joriy ochiq ish kuniga (yozuvSanasi) o'tadi. Hisobotga kirgani (hisobotdan keyin o'chirilgan) — o'z
     // sanasida qaytadi (aks holda ikki marta sanalardi).
-    let element = y.element;
+    const kunigaMosla = (el) => {
+      if (!el?.sana || !sanaYopiqmi(el.sana)) return el;
+      const hv = (hisobotlarTarixi || []).find((h) => h.sana === el.sana)?.vaqt || 0;
+      const hisobotdaBor = hv > 0 && (el.vaqt || 0) <= hv && (y.vaqt || 0) > hv;
+      return hisobotdaBor ? el : { ...el, sana: yozuvSanasi(), vaqt: Date.now(), ...(el.vaqt ? { asliVaqt: el.vaqt } : {}) };
+    };
     // (Qarz bundan mustasno: uning vaqti qarz yoshi va to'lov tartibini belgilaydi — o'z sanasida qaytadi)
-    if (["karta", "optom", "xarajat", "brak"].includes(y.tur) && element?.sana && sanaYopiqmi(element.sana)) {
-      const hv = (hisobotlarTarixi || []).find((h) => h.sana === element.sana)?.vaqt || 0;
-      const hisobotdaBor = hv > 0 && (element.vaqt || 0) <= hv && (y.vaqt || 0) > hv;
-      if (!hisobotdaBor) element = { ...element, sana: yozuvSanasi(), vaqt: Date.now(), ...(element.vaqt ? { asliVaqt: element.vaqt } : {}) };
-    }
+    const element = ["karta", "optom", "xarajat", "brak", "restoranSavdo", "restoranNon", "restoranXarajat"].includes(y.tur) ? kunigaMosla(y.element) : y.element;
     const q = y.qoshimcha || {};
     const kirit = (set, el, indeks) => set((p) => {
       const a = [...(p || [])];
@@ -768,6 +810,8 @@ export function AppDataProvider({ children }) {
       return a;
     });
     kirit(KOLLEKSIYA[y.tur][1], element, q.indeks);
+    if (y.tur === "restoranSavdo" && q.qarz) kirit(setQarzlar, q.qarz);
+    if (y.tur === "qarz" && q.savdo) kirit(setRestoranSavdolar, kunigaMosla(q.savdo), 0);
     // Non shu kuni qaytarilsa — shu kungi kiritmalari ham qaytadi (bo'sh bo'lmaganlari)
     if (y.tur === "non" && q.kunlik && q.kun === bugunSana()) {
       const k = String(y.element.id);
@@ -802,6 +846,31 @@ export function AppDataProvider({ children }) {
     }
     setOchirilganlar((p) => (p || []).filter((x) => x.id !== yozuvId));
     return true;
+  };
+
+  // ── Restoran: stol buyurtmasi va chekni yopish ──
+  const restoranBuyurtmaQoy = (stolId, savat) => setRestoranBuyurtmalar((p) => {
+    const q = { ...(p || {}) };
+    const toza = (savat || []).filter((x) => x.soni > 0);
+    if (toza.length) q[stolId] = { ...(q[stolId] || { ochildi: Date.now() }), savat: toza }; else delete q[stolId];
+    return q;
+  });
+  // Chek yopiladi: savdo yoziladi, stol bo'shaydi; qarzga bo'lsa — umumiy Qarzlar ro'yxatiga ham tushadi
+  const restoranChekYop = ({ stolId, stol, savat, chegirma, tolov, ism, soat }) => {
+    const vaqt = Date.now(), sana = yozuvSanasi();
+    const qarzdor = tolov === "qarz" ? String(ism || "").trim() || ISM_SUKUT : "";
+    const chek = chekYasa({ id: vaqt, sana, soat, vaqt, stol, savat, chegirma, tolov, ism: qarzdor, taomlar: restoranTaomlar, narxlar: mahsulotNarxlari });
+    if (tolov === "qarz") {
+      chek.qarzId = vaqt + 1;
+      setQarzlar((p) => [...(p || []), {
+        id: chek.qarzId, manba: "restoran", ism: qarzdor, sana, soat, vaqt,
+        savat: chek.savat.map((x) => ({ nonNomi: x.nom, soni: x.soni, narx: x.narx })), summa: chek.summa, chegirma: chek.chegirma,
+        izoh: `Restoran · ${stol}`, tolangan: false, tolanganVaqt: null, tolovlar: [],
+      }]);
+    }
+    setRestoranSavdolar((p) => [chek, ...(p || [])]);
+    restoranBuyurtmaQoy(stolId, []);
+    return chek;
   };
 
   const butunlayOchir = (yozuvId) => setOchirilganlar((p) => (p || []).filter((x) => x.id !== yozuvId));
@@ -965,6 +1034,13 @@ export function AppDataProvider({ children }) {
     xomashyoIkonlari: [xomashyoIkonlari, setXomashyoIkonlari, "object"],
     ertalabTekshiruv: [ertalabTekshiruv, setErtalabTekshiruv, "objectOrNull"],
     kiritmaKuni: [kiritmaKuni, setKiritmaKuni, "string"],
+    restoranTaomlar: [restoranTaomlar, setRestoranTaomlar, "array"],
+    restoranStollar: [restoranStollar, setRestoranStollar, "array"],
+    restoranBuyurtmalar: [restoranBuyurtmalar, setRestoranBuyurtmalar, "object"],
+    restoranSavdolar: [restoranSavdolar, setRestoranSavdolar, "array"],
+    restoranNon: [restoranNon, setRestoranNon, "array"],
+    restoranXarajatlar: [restoranXarajatlar, setRestoranXarajatlar, "array"],
+    restoranSozlama: [restoranSozlama, setRestoranSozlama, "object"],
   };
 
   // Joriy bazaning to'liq nusxasi
@@ -1066,6 +1142,9 @@ export function AppDataProvider({ children }) {
     boshlangichQoldiq, setBoshlangichQoldiq,
     qoldaYaroqsiz, setQoldaYaroqsiz,
     kunlikXarajatlar, setKunlikXarajatlar,
+    restoranTaomlar, setRestoranTaomlar, restoranStollar, setRestoranStollar,
+    restoranBuyurtmalar, restoranBuyurtmaQoy, restoranChekYop, restoranSavdolar,
+    restoranNon, setRestoranNon, restoranXarajatlar, setRestoranXarajatlar, restoranSozlama, setRestoranSozlama,
     oxirgiYakunlashVaqti, setOxirgiYakunlashVaqti,
     lockedDayStats, setLockedDayStats,
     kunYakunlangan, kunYakunlanganmi, yozuvSanasi, sanaYopiqmi, kunYakunla, yakunBekor, yakunBekorMumkin, yakunBekorMumkinmi, kunYakuniniBekor,

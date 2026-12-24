@@ -12,6 +12,7 @@ import { NonIkon } from "./XomashyoIkon";
 import { formatSom } from "../logic/hisob";
 import { sanaChiroyli } from "../logic/davr";
 import { kunlikHtml, pdfUlash } from "../logic/ulashish";
+import { RestoranXulosa } from "./RestoranXulosa";
 import { C, T, S, R, temaStil } from "../theme";
 
 const ikki = (n) => String(n).padStart(2, "0");
@@ -36,7 +37,7 @@ export function KunHisoboti({ h }) {
     [`Sut (${String(son(h.sutLitr)).replace(".", ",")} l)`, h.sutXarajat],
   ].filter(([, v]) => son(v) > 0);
   // Daromad ichidagi qismlar — faqat ma'lumot uchun (alohida ayrilmaydi)
-  const malumot = [["Karta to'lovlari (daromad ichida)", a.kartaSum], ["Optom savdo (daromad ichida)", a.optomSum]].filter(([, v]) => son(v) > 0);
+  const malumot = [["Karta to'lovlari (daromad ichida)", a.kartaSum], ["Optom savdo (daromad ichida)", a.optomSum], ["Restoranga berilgan non (daromad ichida)", h.restoranDaromad]].filter(([, v]) => son(v) > 0);
 
   return (
     <View>
@@ -82,10 +83,12 @@ export function KunHisoboti({ h }) {
         {malumot.map(([nom, v]) => <Qator key={nom} nom={nom} qiymat={`${formatSom(v)} so'm`} />)}
       </Card>
 
+      {h.restoran && <RestoranXulosa r={h.restoran} novvoyxona={son(h.sofFoyda)} style={styles.card} />}
+
       {(h.ishchiHaqlari || []).length > 0 && (
         <Card style={styles.card}>
           <Sarlavha icon="people-outline" matn="Ishchilar haqi" />
-          {h.ishchiHaqlari.map((w) => <Qator key={w.id} nom={`${w.ism}${w.brak > 0 ? ` (brak −${formatSom(w.brak)})` : ""}`} qiymat={`${formatSom(w.net)} so'm`} />)}
+          {h.ishchiHaqlari.map((w) => <Qator key={w.id} nom={`${w.ism}${w.restoran ? " · Restoran" : ""}${w.brak > 0 ? ` (brak −${formatSom(w.brak)})` : ""}`} qiymat={`${formatSom(w.net)} so'm`} />)}
         </Card>
       )}
 

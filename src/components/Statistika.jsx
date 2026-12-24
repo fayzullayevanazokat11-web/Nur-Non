@@ -39,6 +39,9 @@ const KORSATKICHLAR = [
   { k: "kunOxiri", nom: "Kun oxiri", birlik: "so'm", ol: (h) => (parseFloat(h.daromad) || 0) - (parseFloat(h.ishchiHaq) || 0), oy: (a) => a.daromad - a.ishchiHaq },
   { k: "daromad",  nom: "Daromad",   birlik: "so'm", ol: (h) => parseFloat(h.daromad) || 0, oy: (a) => a.daromad },
   { k: "sotilgan", nom: "Sotilgan non", birlik: "dona", ol: (h) => parseFloat(h.sotilganNon) || 0, oy: (a) => a.sotilganNon },
+  // Restoran — faqat restoran hisoboti bo'lsa ko'rinadi
+  { k: "restoranTushum", nom: "Restoran tushumi", birlik: "so'm", restoran: true, ol: (h) => parseFloat(h.restoran?.tushum) || 0, oy: (a) => a.restoranTushum || 0 },
+  { k: "restoranFoyda",  nom: "Restoran foydasi", birlik: "so'm", restoran: true, ol: (h) => parseFloat(h.restoran?.sofFoyda) || 0, oy: (a) => a.restoranFoyda || 0 },
 ];
 const DAVRLAR = [{ k: 7, nom: "7 kun" }, { k: 30, nom: "30 kun" }];
 
@@ -51,6 +54,8 @@ export function Statistika({ hisobotlar, nonlar, arxiv, akkaunt }) {
   useTiklash(() => setTanlangan(null));
   const [kenglik, setKenglik] = useState(0);
   const kor = KORSATKICHLAR.find((x) => x.k === korK);
+
+  const restoranBor = useMemo(() => (hisobotlar || []).some((h) => h.restoran) || Object.values(arxiv || {}).some((a) => a.restoranTushum), [hisobotlar, arxiv]);
 
   // Davrdagi hisobotlar — sana bo'yicha eskidan yangiga
   const kunlar = useMemo(() => {
@@ -149,7 +154,7 @@ export function Statistika({ hisobotlar, nonlar, arxiv, akkaunt }) {
         )}
       </View>
       <View style={styles.chips}>
-        {KORSATKICHLAR.map((x) => (
+        {KORSATKICHLAR.filter((x) => !x.restoran || restoranBor).map((x) => (
           <Pressable key={x.k} onPress={() => setKorK(x.k)} style={[styles.chip, korK === x.k && styles.chipActive]}>
             <Text style={[styles.chipTxt, korK === x.k && styles.chipTxtActive]}>{x.nom}</Text>
           </Pressable>

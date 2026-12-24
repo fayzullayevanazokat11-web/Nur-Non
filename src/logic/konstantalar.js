@@ -6,8 +6,15 @@ export const LAVOZIMLAR = [
   { id: "yordamchi",   label: "Yordamchi",    emoji: "🙋" },
   { id: "kassir",      label: "Kassir",       emoji: "🧾" },
   { id: "checha",      label: "Checha (Pazanda)", emoji: "👩" },
+  // Restoran xodimlari — haqi restoran hisobidan ayriladi (novvoyxona sof foydasiga ta'sir qilmaydi)
+  { id: "oshpaz",      label: "Oshpaz",       emoji: "👨‍🍳", bolim: "restoran" },
+  { id: "ofitsiant",   label: "Ofitsiant",    emoji: "🍽️", bolim: "restoran" },
+  { id: "restoranYordamchi", label: "Restoran yordamchisi", emoji: "🧽", bolim: "restoran" },
   { id: "boshqasi",    label: "Boshqasi",     emoji: "✏️" },
 ];
+const RESTORAN_LAVOZIMLARI = new Set(LAVOZIMLAR.filter((l) => l.bolim === "restoran").map((l) => l.id));
+// Shu kungi lavozimi bo'yicha: novvoy bir kun ofitsiantlik qilsa, o'sha kungi haqi restorandan ketadi
+export const restoranXodimi = (w) => RESTORAN_LAVOZIMLARI.has(w?.lavozimId);
 
 export function getLavozimLabel(w) {
   if (!w) return "Xodim";

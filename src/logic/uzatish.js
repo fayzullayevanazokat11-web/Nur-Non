@@ -125,6 +125,8 @@ const XULOSA = [
   ["kunlikXarajatlar", "xarajat"],
   ["omborlar", "ombor kirimi"],
   ["omborSorovlar", "so'rovnoma"],
+  ["restoranTaomlar", "restoran taomi"],
+  ["restoranSavdolar", "restoran cheki"],
   ["ochirilganlar", "tarixdagi yozuv"],
 ];
 

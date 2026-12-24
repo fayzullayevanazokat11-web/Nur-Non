@@ -28,7 +28,7 @@ export const joriyOy = () => bugunSana().slice(0, 7); // ish kuni bo'yicha (tund
 export const oyKunlari = (k) => { const [y, m] = String(k).split("-").map(Number); return new Date(y, m, 0).getDate(); };
 
 // ishKunlari — har bir xodim shu oyda necha kun ishlagani (arxivga o'tgandan keyin ham saqlanadi)
-const BOSH = () => ({ kunlar: 0, daromad: 0, sofFoyda: 0, sotilganNon: 0, ishchiHaq: 0, jamiQop: 0, xarajatJami: 0, ishchilar: {}, ishKunlari: {}, idlar: [] });
+const BOSH = () => ({ kunlar: 0, daromad: 0, sofFoyda: 0, sotilganNon: 0, ishchiHaq: 0, jamiQop: 0, xarajatJami: 0, restoranTushum: 0, restoranFoyda: 0, ishchilar: {}, ishKunlari: {}, idlar: [] });
 
 function qoshHisobot(a, h) {
   a.kunlar += 1;
@@ -38,6 +38,8 @@ function qoshHisobot(a, h) {
   a.ishchiHaq += son(h.ishchiHaq);
   a.jamiQop += son(h.jamiQop);
   a.xarajatJami += son(h.xarajatJami);
+  a.restoranTushum = son(a.restoranTushum) + son(h.restoran?.tushum); // eski arxivda bu maydonlar yo'q
+  a.restoranFoyda = son(a.restoranFoyda) + son(h.restoran?.sofFoyda);
   (h.ishchiHaqlari || []).forEach((w) => {
     a.ishchilar[w.id] = (a.ishchilar[w.id] || 0) + son(w.net);
     a.ishKunlari[w.id] = (a.ishKunlari[w.id] || 0) + 1;
